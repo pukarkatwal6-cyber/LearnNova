@@ -1,3 +1,4 @@
+import {suk} from './suk.js';
 import express from 'express';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,7 @@ const app=express();
 app.disable('x-powered-by');
 app.use(express.json({limit:'256kb'}));
 // Local development API only. Do not expose this server publicly: no user auth.
+app.post('/api/suk',suk);
 app.get('/api/health',(_req,res)=>res.json({status:'ok',version:'1.0.0',mode:'local'}));
 app.get('/api/curriculum',(_req,res)=>res.json({subjects,foundations,examSources}));
 app.get('/api/lessons/:id',(req,res)=>{

@@ -5,3 +5,5 @@ node_modules/
 dist/
 *.log
 backend/local-data.json
+
+.v8-check/

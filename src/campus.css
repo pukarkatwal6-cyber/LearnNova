@@ -1,0 +1,11 @@
+﻿.ln{border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+.ln section,.ln article{border:1px solid #8996ab55;border-radius:16px;padding:18px;margin:16px 0}
+.ln form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ln button,.ln input,.ln select,.ln textarea{font:inherit;padding:10px;border:1px solid #8996ab88;border-radius:9px;max-width:100%}
+.ln button{background:#314caa;color:white;margin:4px;cursor:pointer}
+.ln button:hover{background:#23367c}
+.ln textarea{width:100%}
+.ln details,.ln .answer{white-space:pre-wrap;line-height:1.7}
+.ln [role=alert]{color:#c34532}
+
+.ln .katex-display{overflow:auto;padding:6px}
