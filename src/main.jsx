@@ -1,5 +1,5 @@
 import Tutor from './Tutor.jsx';
-import Campus from './Campus.jsx';
+import Campus,{readCampusRole} from './Campus.jsx';
 import React,{useState,useEffect,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {LayoutDashboard,BookOpen,FlaskConical,NotebookPen,GraduationCap,Brain,CalendarDays,Settings,Search,Sun,Moon,Menu,X,Calculator,Code2,Cpu,Users,Sprout,ChevronRight,ChevronLeft,CheckCircle2,Check,Clock,Target,Zap,Trophy,BookMarked,Lightbulb,PenLine,Printer,ExternalLink,Plus,Trash2,ArrowDownToLine,Layers,FileText,CircleHelp,RotateCcw,Cloud} from 'lucide-react';
@@ -17,30 +17,61 @@ import './academic.css';
 const official=lessons.filter(l=>l.subject!=='foundation');
 const nav=[['home','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Brain],['campus','BIT campus & admin',GraduationCap],['planner','Study planner',CalendarDays]];
 const stages=['Understand','Explore','Worked example','Try it','On paper'];
+class RenderBoundary extends React.Component {
+ state={failed:false}
+ static getDerivedStateFromError(){return {failed:true}}
+ render(){
+  if(!this.state.failed)return this.props.children
+  return <section className="panel" role="alert" style={{margin:24}}>
+   <h1>LearnNova could not display this page</h1>
+   <p>Reload to return to the start. If this continues, report the page you were opening and the first browser console error.</p>
+   <button className="primary" onClick={()=>location.reload()}>Reload LearnNova</button>
+  </section>
+ }
+}
 function Root(){
- const [session,Session]=useState(null),[ready,Ready]=useState(!supabase);
+ const [session,Session]=useState(null),[ready,Ready]=useState(!supabase)
+ const [authIssue,setAuthIssue]=useState(false)
  useEffect(()=>{
-  if(!supabase)return;
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,value)=>{Session(value);Ready(true)});
-  return ()=>subscription.unsubscribe();
- },[]);
- if(!ready)return <div className="auth-loading" role="status">Opening LearnNova…</div>;
- return <App key={session?.user?.id||'guest'} session={session}/>;
+  if(!supabase)return
+  let active=true,subscription
+  const timer=setTimeout(()=>setAuthIssue(true),10000)
+  try{
+   subscription=supabase.auth.onAuthStateChange((_event,value)=>{
+    if(!active)return
+    clearTimeout(timer)
+    setAuthIssue(false)
+    Session(value)
+    Ready(true)
+   }).data.subscription
+  }catch{clearTimeout(timer);setAuthIssue(true)}
+  return ()=>{active=false;clearTimeout(timer);subscription?.unsubscribe()}
+ },[])
+ if(!ready&&!authIssue)return <div className="auth-loading" role="status">Opening LearnNova...</div>
+ return <>
+  {authIssue&&<div role="alert" className="panel">Sign-in could not be restored. Guest study is available. <button onClick={()=>location.reload()}>Retry sign-in</button></div>}
+  <App key={session?.user?.id||'guest'} session={session}/>
+ </>
 }
 function App({session}){
- const uid=session?.user?.id;
+ const uid=session?.user?.id
+ const [page,Page]=useState(uid?'account':'home')
  const [staffTitle,setStaffTitle]=useState('')
+ const [campusNotice,setCampusNotice]=useState('')
+ const storage=useMemo(()=>{try{return window.localStorage}catch{return null}},[])
  useEffect(()=>{
   if(!uid||session?.user.is_anonymous||page!=='account')return
   let active=true
-  supabase.rpc('ln_role').then(({data})=>{
-   if(active)setStaffTitle(({super_admin:'Platform Super Admin',admin:'Institution Super Admin',teacher:'Teacher Admin'})[data]||'')
-  })
+  setStaffTitle('')
+  setCampusNotice('')
+  readCampusRole().then(role=>{
+   if(active)setStaffTitle(({super_admin:'Platform Super Admin',admin:'Institution Super Admin',teacher:'Teacher Admin'})[role]||'')
+  }).catch(error=>{if(active)setCampusNotice(error.message)})
   return ()=>{active=false}
- },[uid,page])
+ },[uid,page,session?.user.is_anonymous])
  const [localSaved,LocalSaved]=useState(true);
- const [p,P]=useState(()=>readLocal(localStorage,uid)),[page,Page]=useState(uid?'account':'home'),[sid,Sid]=useState('math'),[lid,Lid]=useState(p.last||'foundation-1'),[menu,MenuOpen]=useState(false),[search,SearchSet]=useState(''),[showSearch,ShowSearch]=useState(false),[lab,Lab]=useState('matrix'),[toast,Toast]=useState(''),[filter,Filter]=useState('all');
- useEffect(()=>{document.documentElement.dataset.theme=p.theme;LocalSaved(writeLocal(localStorage,uid,p))},[p,uid]);
+ const [p,P]=useState(()=>readLocal(storage,uid)),[sid,Sid]=useState('math'),[lid,Lid]=useState(p.last||'foundation-1'),[menu,MenuOpen]=useState(false),[search,SearchSet]=useState(''),[showSearch,ShowSearch]=useState(false),[lab,Lab]=useState('matrix'),[toast,Toast]=useState(''),[filter,Filter]=useState('all');
+ useEffect(()=>{document.documentElement.dataset.theme=p.theme;LocalSaved(writeLocal(storage,uid,p))},[p,uid]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>Toast(''),2800);return()=>clearTimeout(t)}},[toast]);
  const totalXP=xp(p),done=official.filter(l=>p.completed[l.id]).length,mastery=Math.round(done/39*100);
  const lastLesson=getLesson(p.last);
@@ -82,7 +113,7 @@ function App({session}){
  {page==='formulas'&&<FormulaLibrary openLesson={lesson}/>}
  {page==='revision'&&<Revision p={p} award={award} clearMistake={clearMistake} lesson={lesson} go={go}/>}
  {page==='planner'&&<Planner p={p} P={P}/>}
- {page==='account'&&<><PageTitle title="Account & backup" subtitle="Sign in for campus access and personal backups."/>{staffTitle&&<button className="primary" onClick={()=>go("campus")}>Open {staffTitle} dashboard</button>}<Account session={session} p={p} P={P} localSaved={localSaved}/></>}
+ {page==='account'&&<><PageTitle title="Account & backup" subtitle="Sign in for campus access and personal backups."/>{campusNotice&&<p className="panel" role="status">{campusNotice}</p>}{staffTitle&&<button className="primary" onClick={()=>go("campus")}>Open {staffTitle} dashboard</button>}<Account session={session} p={p} P={P} localSaved={localSaved}/></>}
  {page==='settings'&&<><PageTitle title="Settings" subtitle="Display, language and local progress."/><div className="panel settings"><label>Display name<input value={p.name} maxLength={30} onChange={e=>P(o=>({...o,name:e.target.value}))}/></label><label>Appearance<select value={p.theme} onChange={e=>P(o=>({...o,theme:e.target.value}))}><option value="dark">Midnight Emerald</option><option value="light">Ivory & Forest</option></select></label><label>Lesson language<select value={p.lang} onChange={e=>P(o=>({...o,lang:e.target.value}))}><option value="en">English</option><option value="mixed">English + Nepali support</option></select></label><div className="notice"><CircleHelp size={20}/> Progress is stored in this browser. Use Account &amp; backup to save or restore a cloud copy, or export a JSON backup.</div><button className="secondary" onClick={()=>download('learnnova-progress.json',JSON.stringify(p,null,2),'application/json')}><ArrowDownToLine size={18}/> Export progress</button><button className="danger" onClick={()=>{if(confirm('Reset all local learning progress? This cannot be undone.')){P(newProgress(uid));Toast('Progress reset.');go('home')}}}>Reset local progress</button></div></>}
  <footer>LearnNova | Powered by SUK AI · BIT Semester I <span>{localSaved?(uid?'Account progress saved locally':'Guest progress saved locally'):'Browser storage unavailable'}</span></footer>
  </main></div>{toast&&<div role="status" className="toast"><CheckCircle2 size={22}/>{toast}</div>}</div>
@@ -105,4 +136,4 @@ function Exam({p,P,mistake,clearMistake}){const [subject,S]=useState('all'),[mod
 function Revision({p,award,clearMistake,lesson,go}){const [s,S]=useState('all'),[index,I]=useState(0),[flip,F]=useState(false);let list=lessons.filter(l=>s==='all'||l.subject===s).sort((a,b)=>(p.reviews[a.id]||0)-(p.reviews[b.id]||0));let l=list[index%list.length];return <><PageTitle title="Revision" subtitle="Review flashcards and questions you missed."/><div className="two"><section className="panel"><div className="section-head"><h3>Flashcards</h3><span className="tag">{index%list.length+1}/{list.length}</span></div><label>Subject<select value={s} onChange={e=>{S(e.target.value);I(0);F(false)}}><option value="all">All subjects</option>{allSubjects.map(t=><option key={t.id} value={t.id}>{t.short}</option>)}</select></label><button className="flashcard" onClick={()=>F(!flip)}><small>{flip?'ANSWER':'RECALL'}</small><h2>{flip?l.why:l.quiz}</h2><span>{flip?'Click to see question':'Think first, then reveal'}</span></button><div className="actions"><button className="secondary" onClick={()=>{I(index+1);F(false)}}>Skip</button><button className="primary" disabled={!flip} onClick={()=>{award('reviews',l.id);F(false);I(0)}}>Mark reviewed</button></div></section><section className="panel"><div className="section-head"><h3>Mistake notebook</h3><span className="tag">{Object.keys(p.mistakes).length} to review</span></div>{!Object.keys(p.mistakes).length?<div className="empty"><CheckCircle2 size={32}/><h3>No questions to review</h3><p>Incorrect knowledge checks appear here automatically. </p></div>:Object.keys(p.mistakes).map(id=>{const x=getLesson(id);return x&&<div className="mistake-row" key={id}><div><small>{x.subjectName}</small><b>{x.title}</b><p>{x.quiz}</p><small>{p.mistakes[id].count} incorrect attempt(s)</small></div><button className="secondary" onClick={()=>lesson(id)}>Review</button></div>})}</section></div><section className="panel section"><div className="section-head"><h3>Quick formula reference</h3><button className="text-btn" onClick={()=>go('formulas')}>Full formula library <ChevronRight size={16}/></button></div><div className="formula-grid">{[['2×2 determinant','ad − bc'],['Polar coordinates','x = r cos θ; y = r sin θ'],['Vector magnitude','√(x² + y²)'],['Dot product','aₓbₓ + aᵧbᵧ'],['Power rule','d(xⁿ)/dx = n xⁿ⁻¹'],['Power integral','∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1']].map(([t,v])=><div className="mini" key={t}><small>{t}</small><b>{v}</b></div>)}</div></section></>}
 function Planner({p,P}){const [task,T]=useState(''),[date,D]=useState(new Date().toLocaleDateString('en-CA')),[minutes,M]=useState(20);return <><PageTitle title="Study planner" subtitle="Plan your study sessions around classes and breaks."/><div className="two"><section className="panel"><h3>Add a study session</h3><label>Task<input value={task} onChange={e=>T(e.target.value)} placeholder="e.g. Practice determinants"/></label><label>Date<input type="date" value={date} onChange={e=>D(e.target.value)}/></label><label>Minutes<input type="number" min="5" max="120" value={minutes} onChange={e=>M(Number(e.target.value)||0)}/></label><button className="primary" disabled={!task.trim()||!date||minutes<5||minutes>120} onClick={()=>{P(o=>({...o,tasks:[...o.tasks,{id:Date.now(),title:task,date,minutes,done:false}]}));T('')}}><Plus size={18}/> Add session</button></section><section className="panel"><h3>My study sessions</h3>{!p.tasks.length?<div className="empty"><CalendarDays size={32}/><p>No sessions yet. Add one small, manageable goal.</p></div>:p.tasks.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=><div className="planner-task" key={t.id}><input aria-label={'Complete '+t.title} type="checkbox" checked={t.done} onChange={e=>P(o=>({...o,tasks:o.tasks.map(x=>x.id===t.id?{...x,done:e.target.checked}:x)}))}/><div><b className={t.done?'strike':''}>{t.title}</b><small>{t.date} · {t.minutes} min</small></div><button className="icon-btn" aria-label="Delete session" onClick={()=>P(o=>({...o,tasks:o.tasks.filter(x=>x.id!==t.id)}))}><Trash2 size={18}/></button></div>)}</section></div></>}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-createRoot(document.getElementById('root')).render(<Root/>);
+createRoot(document.getElementById('root')).render(<RenderBoundary><Root/></RenderBoundary>);

@@ -10,12 +10,24 @@ const titles = {
   student: 'Student',
 }
 const table = (name) => db.from('ln_' + name)
+const pending = 'BIT campus is awaiting the V8 database upgrade. Your study desk and existing account remain available.'
+export async function readCampusRole(client = db) {
+  try {
+    const {data,error} = await client.rpc('ln_role')
+    if (error && ['PGRST202','PGRST205','42883','42P01'].includes(error.code)) throw Error(pending)
+    if (error || !Object.hasOwn(titles,data)) throw Error()
+    return data
+  } catch (error) {
+    if (error.message === pending) throw error
+    throw Error('Campus access could not be checked. Check your connection or sign in again. Your study desk is still available.')
+  }
+}
 async function check(request) {
   const { data, error } = await request
   if (error)
     throw Error(
       ['PGRST205', 'PGRST202', '42P01'].includes(error.code)
-        ? 'Campus requires both V8 migrations.'
+        ? pending
         : error.message,
     )
   return data
@@ -559,7 +571,7 @@ export default function Campus({ session, go }) {
         await job()
         form?.reset()
       }
-      const role = await check(db.rpc('ln_role'))
+      const role = await readCampusRole()
       const names = ['groups', 'members', 'subjects', 'resources', 'chapters']
       if (['admin', 'super_admin'].includes(role))
         names.push('institutions', 'programs', 'semesters', 'roles')
