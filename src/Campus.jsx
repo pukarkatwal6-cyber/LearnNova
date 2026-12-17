@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { supabase as db } from './supabase.js'
 import Tutor, { ask, MathText } from './Tutor.jsx'
 import './campus.css'
+import { campusRows } from './campusRows.js'
 
 export const titles = {
   super_admin: 'Platform Super Admin',
@@ -277,6 +278,7 @@ export function PlatformDashboard(props) {
                     tutor: !!v.tutor,
                     scanner: !!v.scanner,
                     daily_limit: Number(v.daily_limit),
+                    platform_daily_limit: Number(v.platform_daily_limit),
                   })
                   .eq('singleton', true)
                   .select()
@@ -309,6 +311,11 @@ export function PlatformDashboard(props) {
                   required
                   defaultValue={settings.daily_limit}
                 />
+              </label>
+              <label>
+                Platform requests per UTC day across both features
+                <input name="platform_daily_limit" type="number" min="1" max="100000"
+                  required defaultValue={settings.platform_daily_limit} />
               </label>
             </Form>
           )}
@@ -428,6 +435,7 @@ function Materials({ subject: s, data, staff, session, save, run }) {
             </select>
             <input
               required
+              aria-label="Choose a PDF or image"
               type="file"
               name="file"
               accept="application/pdf,image/png,image/jpeg"
@@ -488,17 +496,37 @@ function Materials({ subject: s, data, staff, session, save, run }) {
                   </button>
                 )}
                 {f.category && (
-                  <details>
-                    <summary>{f.category}</summary>
-                    <MathText text={f.transcript} />
-                    <Tutor documentId={f.id} session={session} />
-                  </details>
+                  <ScanDetails file={f} session={session} />
                 )}
               </div>
             ))}
         </div>
       ))}
     </article>
+  )
+}
+function ScanDetails({ file, session }) {
+  const [open, setOpen] = useState(false)
+  const [scan, setScan] = useState(null)
+  useEffect(() => {
+    if (!open) return
+    let active = true
+    setScan(null)
+    check(table('resources').select('transcript').eq('id', file.id).single())
+      .then(row => { if (active) setScan(row) })
+      .catch(() => { if (active) setScan({ error: true }) })
+    return () => { active = false }
+  }, [open, file])
+  return (
+    <details onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>{file.category}</summary>
+      {open && (!scan ? <p role="status">Loading transcript…</p> :
+        scan.error ? <p role="alert">Transcript unavailable. Close and reopen to retry.</p> :
+        <>
+          <MathText text={scan.transcript || ''} />
+          <Tutor documentId={file.id} session={session} />
+        </>)}
+    </details>
   )
 }
 function Group(props) {
@@ -553,6 +581,7 @@ function Group(props) {
             <input
               required
               name="registration"
+              aria-label="Registration number"
               placeholder="Registration number"
               maxLength={80}
             />
@@ -562,6 +591,7 @@ function Group(props) {
       {tab === 'Students' && (
         <>
           <h4>Students ({roster.length})</h4>
+          {!roster.length && <p>No applications in this group yet.</p>}
           {roster.map((m) => (
             <p key={m.student}>
               {m.registration} | {m.student} | {m.status}
@@ -619,15 +649,22 @@ export function dashboardTitle(portal) {
 }
 function Directory({ selected, pick }) {
   const [users, set] = useState([])
+  const [searching, wait] = useState(false)
+  const [searched, done] = useState(false)
   const [error, report] = useState('')
 
   async function search({ term }) {
+    if (searching) return
+    wait(true)
     report('')
     set([])
     try {
       set(await check(db.rpc('ln_directory', { search_term: term })))
     } catch {
       report('Directory unavailable. Verify your platform access.')
+    } finally {
+      wait(false)
+      done(true)
     }
   }
   return (
@@ -645,6 +682,8 @@ function Directory({ selected, pick }) {
         form.
       </small>
       {error && <p role="alert">{error}</p>}
+      {searching && <p role="status">Searching accounts...</p>}
+      {searched && !searching && !error && !users.length && <p role="status">No matching accounts.</p>}
       {users.map((u) => (
         <p key={u.account_id}>
           {u.address} | {titles[u.access_role]}
@@ -733,6 +772,40 @@ function Reports({ data }) {
     </section>
   )
 }
+function Notifications({ data, uid }) {
+  const key = 'ln-notices-' + uid
+  const [seen, setSeen] = useState(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || '[]')
+      return new Set(Array.isArray(ids) ? ids : [])
+    } catch { return new Set() }
+  })
+  const unread = data.announcements.filter(post => !seen.has(post.id))
+  const [temporary, warn] = useState(false)
+  function markRead() {
+    const ids = data.announcements.map(post => post.id)
+    setSeen(new Set(ids))
+    try { localStorage.setItem(key, JSON.stringify(ids)) }
+    catch { warn(true) }
+  }
+  return (
+    <section aria-label="Campus notifications" className="campus-inbox">
+      <h3>Notifications</h3>
+      <p role="status">{unread.length ? unread.length + ' unread announcements' : 'No unread announcements'}</p>
+      {unread.slice(0, 3).map(post => (
+        <p key={post.id}>
+          <strong>{data.groups.find(g => g.id === post.cohort)?.name}</strong>{' '}
+          {post.body.slice(0, 140)}{post.body.length > 140 ? '...' : ''}
+        </p>
+      ))}
+      {unread.length > 0 && <>
+        <small>Full announcements appear under each group.</small>{' '}
+        <button type="button" onClick={markRead}>Mark all as read on this device</button>
+      </>}
+      {temporary && <p role="alert">Read status is temporary. Browser storage is unavailable.</p>}
+    </section>
+  )
+}
 function News({ data, group, save, staff }) {
   const posts = data.announcements.filter((n) => n.cohort === group.id)
   if (!staff && !posts.length) return null
@@ -754,6 +827,7 @@ function News({ data, group, save, staff }) {
           />
         </Form>
       )}
+      {!posts.length && <p>No announcements for this group yet.</p>}
       {posts.map((n) => (
         <div key={n.id}>
           <small>{new Date(n.published).toLocaleString()}</small>
@@ -850,6 +924,11 @@ export function Management({ props, portal }) {
 }
 
 export default function Campus({ session, go, portal = '' }) {
+  return <CampusView key={JSON.stringify([session?.user?.id, session?.user?.is_anonymous, portal])}
+    session={session} go={go} portal={portal} />
+}
+
+function CampusView({ session, go, portal }) {
   const uid = session?.user?.is_anonymous ? null : session?.user?.id
   const [data, set] = useState(null),
     [busy, wait] = useState(false),
@@ -885,13 +964,11 @@ export default function Campus({ session, go, portal = '' }) {
       if (portal && snapshot?.role !== role) throw Error('Access denied.')
       const entries = await Promise.all(
         names.map(async (n) => {
-          let q = table(n).select('*')
-          if (n === 'audit' || n === 'usage')
-            q = q
-              .order(n === 'audit' ? 'event' : 'day', { ascending: false })
-              .limit(100)
-          if (n === 'announcements')
-            q = q.order('published', { ascending: false })
+          if (n !== 'audit' && n !== 'usage')
+            return [n, await campusRows(table, n, check)]
+          const q = table(n).select('*')
+            .order(n === 'audit' ? 'event' : 'day', { ascending: false })
+            .limit(100)
           return [n, await check(q)]
         }),
       )
@@ -929,7 +1006,7 @@ export default function Campus({ session, go, portal = '' }) {
   if (!data)
     return (
       <section className="panel">
-        <p role={error ? 'alert' : 'status'}>
+        <p aria-live="polite" role={error ? 'alert' : 'status'}>
           {error || 'Checking campus access...'}
         </p>
         {error && <button onClick={() => run()}>Retry</button>}
@@ -951,6 +1028,8 @@ export default function Campus({ session, go, portal = '' }) {
         {titles[data.role]} | {uid}
       </p>
       <button onClick={() => run()}>Refresh</button>
+      {busy && <p role="status">Refreshing campus...</p>}
+      {data.role === 'student' && <Notifications data={data} uid={uid} />}
       {!data.groups.length && <p>No groups available.</p>}
       {data.groups.map((g) => (
         <Group key={g.id} {...props} group={g} />

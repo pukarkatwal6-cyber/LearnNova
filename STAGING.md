@@ -1,0 +1,52 @@
+# LearnNova V8 staging
+
+## Create the isolated project
+
+1. With a Supabase organization owner, open [New project](https://supabase.com/dashboard/new). Create **learnnova-v8-staging** on a no-charge allocation. Stop before accepting any charge. Use a unique database password in your password manager. Do not clone production, import the real backup, reuse production keys or invite real users.
+2. Confirm the project name and project reference in the dashboard. Keep the Data API enabled for the public schema, Storage enabled with RLS and email/password login enabled. In Authentication disable new public signups and anonymous logins. Set Site URL to `http://127.0.0.1:4178/`. Keep outbound mail, OAuth and production integrations disconnected.
+3. In **Authentication > Users > Add user > Create new user**, create exactly the four identities below. Use a different random password for each, save in the password manager, and select Auto Confirm User. Do not send invitations. None of these addresses should receive mail.
+
+| Email | Expected view |
+| --- | --- |
+| lnv8-owner@example.com | Super Admin sees Alpha, Gamma and Beta |
+| lnv8-admin@example.com | Demo North admin sees Alpha and Gamma |
+| lnv8-teacher@example.com | Assigned teacher sees Alpha |
+| lnv8-student@example.com | All group names, Alpha verified, Beta pending, Gamma open for application |
+
+## Initialize once
+
+From the repository root in PowerShell with Node 24 and installed dependencies, run the following. A fresh checkout also needs `npm ci` first.
+
+```
+npm run stage:prepare
+```
+
+Recheck that SQL Editor is in the **new staging project**, using the project owner without impersonation. Run the entire generated [.v8-check/staging-setup.sql](.v8-check/staging-setup.sql) in a single submission. It guards against existing public tables, Storage data and unexpected accounts. It wraps the baseline, four V8 migrations, guarded synthetic owner bootstrap and seed in one transaction. A failure should leave the four independently created Auth identities intact. Stop on errors and inspect the cause. Never remove the guard or run individual seed files. Do not replay after success.
+
+Run [staging/verify.sql](staging/verify.sql) in that same project before changing any fixtures. Expect `PASS - four staging policy scopes`. It uses transaction-local claims and rolls back. This checks database permissions separately from network login. The remaining files under staging include synthetic Auth and Storage definitions for local testing only.
+
+## Connect and launch
+
+The ignored `.env.staging.local` is separate from `.env.local`. A blank template is prepared locally. On another machine create it once with the following command.
+
+```
+if (-not (Test-Path .env.staging.local)) { Copy-Item staging/env.example .env.staging.local }
+```
+
+Fill `STAGING_PROJECT_REF` with only the project ID from the staging URL. Set `STAGING_PUBLISHABLE_KEY` to that project's publishable key from the [Connect panel](https://supabase.com/docs/guides/getting-started/quickstarts/reactjs). Leave both optional AI fields blank initially. Never enter a database password or privileged Supabase key here. Keep all credentials out of chat.
+
+```
+npm run stage
+```
+
+The launcher checks the existing .env.local URL and key for exclusion, rejects missing configuration and builds into a new ignored directory. It uses an isolated browser build, a local Node API and no development backup routes. On a fresh checkout without an existing .env.local for comparison, use the original configured workspace. Stop with Ctrl+C. Restart after edits.
+
+## Hosted acceptance record
+
+Use separate private browser profiles at `http://127.0.0.1:4178/`. Use Account & backup to sign in, test an incorrect password, sign out, reload and sign back in. Check the route after each role change. Record the build revision, time, role and pass/fail without identifiers or tokens.
+
+1. Owner at `/#/super-admin` checks three groups, directory search, enrollment setting, audit events, daily controls and CSV. Both AI switches start off. Record current settings before changes.
+2. Admin at `/#/admin` checks two groups, Academics and Alpha assignments. Confirm Beta is absent and the owner route is denied. Teacher uses the same admin route with one group and no role or academic setup controls.
+3. Student opens BIT campus. Verify Alpha announcements, read status, Demo calculus and no South only content. Both management routes must deny access. Request Gamma verification with a synthetic registration. Admin verifies it, then tests suspension. Disable enrollment and verify a fresh request is refused.
+4. Teacher uploads a harmless synthetic PDF or image to Alpha. Check download as the verified student. Suspend that membership and check a new download, transcript read and question request are refused. Refresh after role changes. Restore the test membership if needed.
+5. Follow [deployment and AI controls](DEPLOYMENT.md) only when authorized. Run the same checks in a second browser. Save results separately from automated tests. Never use production accounts for this checklist.

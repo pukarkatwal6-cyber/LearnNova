@@ -7,3 +7,9 @@ dist/
 backend/local-data.json
 
 .v8-check/
+
+# Keep database archives and local exports out of source control
+*.backup
+*.dump
+*.sql.gz
+*.pgpass

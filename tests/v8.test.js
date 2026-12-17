@@ -16,6 +16,10 @@ test('local Postgres RLS gates verification and files', async (t) => {
  create table storage.buckets(id text,name text,public boolean,file_size_limit int,allowed_mime_types text[]);
  create table storage.objects(bucket_id text,name text); alter table storage.objects enable row level security;
  grant usage on schema auth,storage to authenticated; grant select,insert on storage.objects to authenticated;`)
+  await run(await readFile('database/schema.sql', 'utf8'))
+  await run(`set role authenticated; set test.uid='${a}';
+    insert into student_progress(user_id,progress) values ('${a}','{"lesson":7}');
+    reset role;`)
   await run(await readFile('database/v8.sql', 'utf8'))
   await run(`insert into ln_roles values ('${a}','teacher');
  insert into ln_groups(id,institution,name,teacher) values ('${g}','Campus','I','${a}');
@@ -143,7 +147,13 @@ test('local Postgres RLS gates verification and files', async (t) => {
   assert.equal(await reserve(), false)
   await run('reset role')
   await run(await readFile('database/v8-portals.sql', 'utf8'))
+  await run(await readFile('database/v8-controls.sql', 'utf8'))
   await run('set role authenticated')
+  await as(admin)
+  assert.deepEqual(await rows('select * from student_progress'), [])
+  await as(a)
+  assert.deepEqual(await rows('select progress from student_progress'), [{ progress: { lesson: 7 } }])
+  await as(admin)
   const report = async (portal) =>
     (await db.query('select ln_report($1) summary', [portal])).rows[0].summary
   const forbidden = async (sql) =>

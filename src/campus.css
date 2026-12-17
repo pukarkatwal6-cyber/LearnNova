@@ -50,3 +50,20 @@
 .ln nav button{font-size:14px;padding:8px}
 .ln select{max-width:100%}
 }
+
+.ln .campus-inbox{border-left:4px solid var(--green)}
+.ln [role=status]{line-height:1.55}
+.ln .answer,.ln article p{overflow-wrap:anywhere}
+.ln button,.ln summary,.ln select{min-height:44px}
+.ln summary{padding-block:10px}
+.portal nav button+button{margin-left:0}
+@media(max-width:900px){
+  .portal nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+  .ln form input,.ln form textarea,.ln form select{font-size:16px}
+  .ln article{padding:12px}
+}
+@media(max-width:480px){
+  .ln .metrics div{padding:10px}
+  .ln section,.ln article{padding:10px}
+  .ln form button{width:100%}
+}
