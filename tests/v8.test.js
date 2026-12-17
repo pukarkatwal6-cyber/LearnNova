@@ -1,3 +1,5 @@
+import express from 'express'
+import { reportHandler } from '../backend/reports.js'
 import { PGlite } from '@electric-sql/pglite'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
@@ -139,7 +141,101 @@ test('local Postgres RLS gates verification and files', async (t) => {
   await run('update ln_settings set daily_limit=10')
   await as(b)
   assert.equal(await reserve(), false)
+  await run('reset role')
+  await run(await readFile('database/v8-portals.sql', 'utf8'))
+  await run('set role authenticated')
+  const report = async (portal) =>
+    (await db.query('select ln_report($1) summary', [portal])).rows[0].summary
+  const forbidden = async (sql) =>
+    assert.rejects(db.query(sql), (e) => e.code === '42501')
+  // The fixture maps opaque test identities to isolated PostgreSQL sessions.
+  // Authorization and counts come from the actual migrated functions.
+  const identities = new Map(
+    [root, admin, b, a].map((id) => [crypto.randomUUID(), id]),
+  )
+  const [ownerToken, adminToken, studentToken, teacherToken] = identities.keys()
+  const api = express()
+  api.get(
+    '/api/management/:portal/report.csv',
+    reportHandler(async (token, portal) => {
+      if (!identities.has(token)) return null
+      await as(identities.get(token))
+      return report(portal)
+    }),
+  )
+  const server = api.listen(0, '127.0.0.1')
+  t.after(() => server.close())
+  await new Promise((resolve) => server.once('listening', resolve))
+  const get = (portal, token) =>
+    fetch(
+      'http://127.0.0.1:' +
+        server.address().port +
+        '/api/management/' +
+        portal +
+        '/report.csv?role=super_admin',
+      {
+        headers: {
+          ...(token ? { Authorization: 'Bearer ' + token } : {}),
+          'X-Role': 'super_admin',
+        },
+      },
+    )
+  for (const portal of ['admin', 'super-admin']) {
+    assert.equal((await get(portal)).status, 401)
+    assert.equal((await get(portal, 'invalid')).status, 401)
+    assert.equal((await get(portal, studentToken)).status, 403)
+  }
+  assert.equal((await get('super-admin', adminToken)).status, 403)
+  assert.equal((await get('super-admin', teacherToken)).status, 403)
+  assert.match(await (await get('admin', adminToken)).text(), /Groups,1/)
+  assert.match(await (await get('super-admin', ownerToken)).text(), /Groups,2/)
+  await as(root)
+  assert.equal((await report('super-admin')).Groups, 2)
+  await forbidden("select ln_report('admin')")
+  assert.equal(
+    (await rows("select * from ln_directory('owner@')"))[0].account_id,
+    root,
+  )
+  await run('update ln_settings set enrollment_open=false')
+  await as(other)
+  await forbidden(
+    `insert into ln_members(student,cohort,registration) values ('${other}','${g}','new')`,
+  )
+  await as(admin)
+  assert.equal((await report('admin')).Groups, 1)
+  await forbidden("select ln_report('super-admin')")
+  await forbidden('select * from ln_directory()')
+  for (const role of ['teacher', 'admin', 'super_admin'])
+    await forbidden(
+      `insert into ln_roles values ('${other}','${role}',${role === 'super_admin' ? 'null' : "'Campus'"})`,
+    )
+  await run(`delete from ln_roles where user_id='${a}'; update ln_roles set role='super_admin',institution=null where user_id='${admin}';
+   insert into ln_announcements(cohort,body) values ('${g}','Class update');`)
+  assert.equal((await report('admin')).role, 'admin')
+  await as(a)
+  assert.equal((await report('admin')).role, 'teacher')
+  await as(b)
+  for (const portal of ['admin', 'super-admin'])
+    await forbidden(`select ln_report('${portal}')`)
+  await forbidden('select * from ln_directory()')
+  await forbidden(`insert into ln_roles values ('${b}','admin','Campus')`)
+  await forbidden(
+    `insert into ln_announcements(cohort,body) values ('${g}','forged')`,
+  )
+  assert.equal((await rows('select * from ln_announcements')).length, 0)
+  await as(admin)
+  await run("update ln_members set status='verified'")
+  await as(b)
+  assert.equal((await rows('select * from ln_announcements')).length, 1)
+  await as(root)
+  await run(`delete from ln_roles where user_id='${admin}'`)
+  await as(admin)
+  await forbidden("select ln_report('admin')")
+  assert.equal((await get('admin', adminToken)).status, 403)
   await run('reset role; set role anon')
+  await forbidden("select ln_report('admin')")
+  await forbidden("select ln_report('super-admin')")
+  await forbidden('select * from ln_directory()')
   await denied('select * from ln_resources')
   await denied("select ln_reserve('tutor')")
 })

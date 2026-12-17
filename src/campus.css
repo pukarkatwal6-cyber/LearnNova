@@ -18,3 +18,35 @@
 .ln button:disabled{opacity:.65;cursor:wait}
 .ln :focus-visible{outline:3px solid #228989;outline-offset:2px}
 .ln section>p{margin:10px 0;line-height:1.55}
+
+.sidebar{max-width:100vw;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sidebar>*{min-width:0;flex-shrink:0}
+.sidebar .profile>div:nth-child(2){min-width:0;flex:1}
+.sidebar .profile small,.sidebar .profile b,.sidebar .navlink{white-space:normal;overflow-wrap:anywhere}
+.sidebar .navlink svg{flex-shrink:0}
+.sidebar .portal-link{color:var(--green);text-decoration:none}
+.workspace,.main,.ln,.ln fieldset,.ln form>*{min-width:0}
+.ln{margin:0;max-width:100%;color:var(--ink)}
+.ln input,.ln select,.ln textarea{background:var(--bg);color:var(--ink);border-color:var(--border)}
+.ln button,.ln .secondary{color:var(--ink);background:var(--panel-soft);text-decoration:none;border:1px solid var(--border);margin:3px 0;overflow-wrap:anywhere}
+.ln button:hover,.ln nav button[aria-pressed=true],.ln form button{background:var(--green-dim);color:var(--green);border-color:var(--green)}
+.ln section,.ln article{background:var(--panel);border-color:var(--border)}
+.ln button+button{margin-left:6px}
+.ln summary,.ln small,.ln dt{color:var(--muted)}
+.ln [role=alert]{color:var(--danger)}
+.ln.portal{width:min(1120px,100%);margin:auto;padding:clamp(12px,4vw,42px)}
+.portal header,.portal nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.portal header{margin:28px 0 14px;justify-content:space-between}
+.portal h1{font-size:clamp(26px,4vw,42px);margin:6px 0}
+.portal nav{border-block:1px solid var(--border);padding:12px 0;margin-bottom:20px}
+.portal nav button{margin:0}
+.portal fieldset{border:0;margin:0;padding:0}
+.metrics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+.metrics div{background:var(--panel-soft);padding:16px;border-radius:12px}
+.metrics dd{margin:6px 0 0;color:var(--green);font-size:26px}
+@media(max-width:680px){
+.ln article,.ln section{padding:12px}
+.ln form>*{width:100%}
+.ln nav button{font-size:14px;padding:8px}
+.ln select{max-width:100%}
+}

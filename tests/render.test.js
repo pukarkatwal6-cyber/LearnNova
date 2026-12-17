@@ -18,6 +18,9 @@ test('math, escaped text and guest navigation targets', async (t) => {
     await vite.ssrLoadModule('/src/Tutor.jsx')
   const {
     default: Campus,
+    Management,
+    readCampusRole,
+    portalFor,
     PlatformDashboard,
     InstitutionDashboard,
     TeacherDashboard,
@@ -41,10 +44,47 @@ test('math, escaped text and guest navigation targets', async (t) => {
   assert.match(render(InstitutionDashboard), /Create program/)
   assert.doesNotMatch(
     render(InstitutionDashboard),
-    /Create institution|Platform Super Admin/,
+    /Create institution|Platform Super Admin|Grant access|Revoke/,
   )
   assert.match(render(TeacherDashboard), /My teaching groups/)
   assert.doesNotMatch(render(TeacherDashboard), /Grant access/)
+  for (const role of [
+    undefined,
+    null,
+    'guest',
+    'student',
+    'unknown',
+    'admin',
+    'teacher',
+    'super_admin',
+  ]) {
+    for (const portal of ['admin', 'super-admin']) {
+      const valid =
+        portal === 'admin'
+          ? role === 'admin' || role === 'teacher'
+          : role === 'super_admin'
+      const view = renderToStaticMarkup(
+        createElement(Management, {
+          portal,
+          props: { data: { ...data, role, report: {} } },
+        }),
+      )
+      assert.equal(portalFor(role) === portal, valid)
+      assert.equal(view.includes('Access denied'), !valid)
+      assert.equal(
+        view.includes('Users &amp; roles'),
+        valid && role === 'super_admin',
+      )
+    }
+  }
+  await assert.rejects(
+    readCampusRole({
+      rpc: async () => {
+        throw Error('offline')
+      },
+    }),
+    /could not be checked/,
+  )
   const html = renderToStaticMarkup(
     createElement(MathText, { text: '<img> $x^2$' }),
   )

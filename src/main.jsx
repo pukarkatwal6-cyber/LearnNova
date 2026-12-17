@@ -1,5 +1,5 @@
 import Tutor from './Tutor.jsx';
-import Campus,{readCampusRole} from './Campus.jsx';
+import Campus,{readCampusRole,portalFor,dashboardTitle,titles} from './Campus.jsx';
 import React,{useState,useEffect,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {LayoutDashboard,BookOpen,FlaskConical,NotebookPen,GraduationCap,Brain,CalendarDays,Settings,Search,Sun,Moon,Menu,X,Calculator,Code2,Cpu,Users,Sprout,ChevronRight,ChevronLeft,CheckCircle2,Check,Clock,Target,Zap,Trophy,BookMarked,Lightbulb,PenLine,Printer,ExternalLink,Plus,Trash2,ArrowDownToLine,Layers,FileText,CircleHelp,RotateCcw,Cloud} from 'lucide-react';
@@ -15,7 +15,7 @@ import {PastPapers,FormulaLibrary} from './StudyResources.jsx';
 import './style.css';
 import './academic.css';
 const official=lessons.filter(l=>l.subject!=='foundation');
-const nav=[['home','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Brain],['campus','BIT campus & admin',GraduationCap],['planner','Study planner',CalendarDays]];
+const nav=[['home','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Brain],['campus','BIT campus',GraduationCap],['planner','Study planner',CalendarDays]];
 const stages=['Understand','Explore','Worked example','Try it','On paper'];
 class RenderBoundary extends React.Component {
  state={failed:false}
@@ -53,25 +53,46 @@ function Root(){
   <App key={session?.user?.id||'guest'} session={session}/>
  </>
 }
+function useCampusAccess(uid,anonymous,portal){
+ const [access,set]=useState(null)
+ useEffect(()=>{
+  if(!uid||anonymous)return
+  let version=0
+  function verify(){
+   const current=++version
+   set(null)
+   readCampusRole().then(role=>{
+    if(current===version)set({portal,role})
+   }).catch(error=>{
+    if(current===version)set({portal,error:error.message})
+   })
+  }
+  verify()
+  if(!portal)window.addEventListener('focus',verify)
+  return ()=>{version++;window.removeEventListener('focus',verify)}
+ },[uid,anonymous,portal])
+ return !anonymous&&access?.portal===portal?access:null
+}
+function currentPortal(){
+ return location.hash.match(/^#\/(super-admin|admin)\/?$/)?.[1]||''
+}
 function App({session}){
  const uid=session?.user?.id
  const [page,Page]=useState(uid?'account':'home')
- const [staffTitle,setStaffTitle]=useState('')
- const [campusNotice,setCampusNotice]=useState('')
  const storage=useMemo(()=>{try{return window.localStorage}catch{return null}},[])
- useEffect(()=>{
-  if(!uid||session?.user.is_anonymous||page!=='account')return
-  let active=true
-  setStaffTitle('')
-  setCampusNotice('')
-  readCampusRole().then(role=>{
-   if(active)setStaffTitle(({super_admin:'Platform Super Admin',admin:'Institution Super Admin',teacher:'Teacher Admin'})[role]||'')
-  }).catch(error=>{if(active)setCampusNotice(error.message)})
-  return ()=>{active=false}
- },[uid,page,session?.user.is_anonymous])
  const [localSaved,LocalSaved]=useState(true);
  const [p,P]=useState(()=>readLocal(storage,uid)),[sid,Sid]=useState('math'),[lid,Lid]=useState(p.last||'foundation-1'),[menu,MenuOpen]=useState(false),[search,SearchSet]=useState(''),[showSearch,ShowSearch]=useState(false),[lab,Lab]=useState('matrix'),[toast,Toast]=useState(''),[filter,Filter]=useState('all');
- useEffect(()=>{document.documentElement.dataset.theme=p.theme;LocalSaved(writeLocal(storage,uid,p))},[p,uid]);
+ const [portal,switchPortal]=useState(currentPortal)
+ useEffect(()=>{
+  function navigate(){switchPortal(currentPortal()); MenuOpen(false);window.scrollTo(0,0)}
+  window.addEventListener('hashchange',navigate)
+  return ()=>window.removeEventListener('hashchange',navigate)
+ },[])
+ const access=useCampusAccess(uid,session?.user?.is_anonymous,portal)
+ const campusNotice=access?.error
+ const destination=portalFor(access?.role)
+ const sessionLabel=access?.role?titles[access.role]:campusNotice?'Role unavailable':'Checking access...'
+ useEffect(()=>{document.documentElement.dataset.theme=p.theme;LocalSaved(writeLocal(storage,uid,p))},[p,uid,storage]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>Toast(''),2800);return()=>clearTimeout(t)}},[toast]);
  const totalXP=xp(p),done=official.filter(l=>p.completed[l.id]).length,mastery=Math.round(done/39*100);
  const lastLesson=getLesson(p.last);
@@ -88,6 +109,15 @@ function App({session}){
  const currentSubject=allSubjects.find(s=>s.id===sid);
  const hits=search.trim()?lessons.filter(l=>(l.title+' '+l.subjectName+' '+l.topics.join(' ')).toLowerCase().includes(search.toLowerCase())).slice(0,8):[];
  const heading=page==='subject'?currentSubject.short:page==='lesson'?current.subjectName:page==='lab'?'Interactive labs':nav.find(n=>n[0]===page)?.[1]||(page==='account'?'Account & backup':'Settings');
+ if(portal){
+  const checking=uid&&!session?.user?.is_anonymous&&!access
+  return <main className="ln portal">
+   <a className="secondary" href="#/study">Return to study portal</a>
+   {destination===portal?<Campus session={session} portal={portal} key={portal} go={go}/>:
+   <section className="panel"><h1>{checking?'Checking permissions...':'Access denied'}</h1>
+   <p>{checking?'Verifying your account.':campusNotice||'This page requires authorized staff access.'}</p></section>}
+  </main>
+ }
  return <div className="app-shell">
  {menu&&<div className="mobile-scrim" onClick={()=>MenuOpen(false)}/>}
  <aside className={'sidebar '+(menu?'mobile-open':'')}>
@@ -95,7 +125,7 @@ function App({session}){
  <div className="semester"><div><strong>BIT · Semester I</strong><small>5 courses · 39 units</small></div></div>
  <div className="nav-caption">Study</div>
  <nav>{nav.map(([k,n,I])=><button key={k} className={'navlink '+((page===k||(k==='subjects'&&['subject','lesson'].includes(page))||(k==='labs'&&page==='lab'))?'active':'')} onClick={()=>go(k)}><I size={19}/><span>{n}</span>{k==='revision'&&Object.keys(p.mistakes).length>0&&<span className="count">{Object.keys(p.mistakes).length}</span>}</button>)}</nav>
- <div className="side-bottom"><button className={'navlink '+(page==='account'?'active':'')} onClick={()=>go('account')}><Cloud size={19}/> Account &amp; backup</button><button className="navlink" onClick={()=>go('settings')}><Settings size={19}/> Settings</button><div className="profile"><div className="avatar">{p.name.slice(0,1).toUpperCase()||'L'}</div><div><b>{p.name||'Learner'}</b><small>{uid?'Signed in':'Guest · BIT student'}</small></div><button className="icon-btn" aria-label="Settings" onClick={()=>go('settings')}><Settings size={17}/></button></div></div>
+ <div className="side-bottom">{destination&&<a className="navlink portal-link" href={"#/"+destination}><Layers size={19}/>{dashboardTitle(destination)}</a>}<button className={'navlink '+(page==='account'?'active':'')} onClick={()=>go('account')}><Cloud size={19}/> Account &amp; backup</button><button className="navlink" onClick={()=>go('settings')}><Settings size={19}/> Settings</button><div className="profile"><div className="avatar">{p.name.slice(0,1).toUpperCase()||'L'}</div><div><b>{p.name||'Learner'}</b><small>{uid?sessionLabel:'Guest · BIT student'}</small></div><button className="icon-btn" aria-label="Settings" onClick={()=>go('settings')}><Settings size={17}/></button></div></div>
  </aside>
  <div className="workspace">
  <header className="topbar"><div className="breadcrumb"><button className="icon-btn mobile-menu" aria-label="Open menu" onClick={()=>MenuOpen(true)}><Menu/></button><span className="breadcrumb-root">LearnNova</span><span className="breadcrumb-slash">/</span><strong>{heading}</strong></div><div className="header-actions"><div className="search-wrap"><div className="search-field"><Search size={18}/><input aria-label="Search curriculum" placeholder="Search lessons..." value={search} onFocus={()=>ShowSearch(true)} onChange={e=>{SearchSet(e.target.value);ShowSearch(true)}} onKeyDown={e=>{if(e.key==='Escape')ShowSearch(false);if(e.key==='Enter'&&hits.length){lesson(hits[0].id);SearchSet('')}}}/>{search&&<button className="icon-btn" aria-label="Clear search" onClick={()=>{SearchSet('');ShowSearch(false)}}><X size={16}/></button>}</div>{showSearch&&search&&<div className="search-results">{hits.length?hits.map(l=><button key={l.id} onClick={()=>{lesson(l.id);SearchSet('')}}><b>{l.title}</b><small>{l.subjectName}</small></button>):<p>No matching lessons.</p>}</div>}</div><button className="icon-btn theme-switch" aria-label="Toggle theme" onClick={()=>P(o=>({...o,theme:o.theme==='dark'?'light':'dark'}))}>{p.theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button></div></header>
@@ -113,7 +143,7 @@ function App({session}){
  {page==='formulas'&&<FormulaLibrary openLesson={lesson}/>}
  {page==='revision'&&<Revision p={p} award={award} clearMistake={clearMistake} lesson={lesson} go={go}/>}
  {page==='planner'&&<Planner p={p} P={P}/>}
- {page==='account'&&<><PageTitle title="Account & backup" subtitle="Sign in for campus access and personal backups."/>{campusNotice&&<p className="panel" role="status">{campusNotice}</p>}{staffTitle&&<button className="primary" onClick={()=>go("campus")}>Open {staffTitle} dashboard</button>}<Account session={session} p={p} P={P} localSaved={localSaved}/></>}
+ {page==='account'&&<><PageTitle title="Account & backup" subtitle="Sign in for campus access and personal backups."/>{campusNotice&&<p className="panel" role="status">{campusNotice}</p>}{uid&&<p role="status">Account role | {sessionLabel}</p>}<Account session={session} p={p} P={P} localSaved={localSaved}/></>}
  {page==='settings'&&<><PageTitle title="Settings" subtitle="Display, language and local progress."/><div className="panel settings"><label>Display name<input value={p.name} maxLength={30} onChange={e=>P(o=>({...o,name:e.target.value}))}/></label><label>Appearance<select value={p.theme} onChange={e=>P(o=>({...o,theme:e.target.value}))}><option value="dark">Midnight Emerald</option><option value="light">Ivory & Forest</option></select></label><label>Lesson language<select value={p.lang} onChange={e=>P(o=>({...o,lang:e.target.value}))}><option value="en">English</option><option value="mixed">English + Nepali support</option></select></label><div className="notice"><CircleHelp size={20}/> Progress is stored in this browser. Use Account &amp; backup to save or restore a cloud copy, or export a JSON backup.</div><button className="secondary" onClick={()=>download('learnnova-progress.json',JSON.stringify(p,null,2),'application/json')}><ArrowDownToLine size={18}/> Export progress</button><button className="danger" onClick={()=>{if(confirm('Reset all local learning progress? This cannot be undone.')){P(newProgress(uid));Toast('Progress reset.');go('home')}}}>Reset local progress</button></div></>}
  <footer>LearnNova | Powered by SUK AI · BIT Semester I <span>{localSaved?(uid?'Account progress saved locally':'Guest progress saved locally'):'Browser storage unavailable'}</span></footer>
  </main></div>{toast&&<div role="status" className="toast"><CheckCircle2 size={22}/>{toast}</div>}</div>

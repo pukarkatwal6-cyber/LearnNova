@@ -3,23 +3,31 @@ import { supabase as db } from './supabase.js'
 import Tutor, { ask, MathText } from './Tutor.jsx'
 import './campus.css'
 
-const titles = {
+export const titles = {
   super_admin: 'Platform Super Admin',
-  admin: 'Institution Super Admin',
+  admin: 'Institution Admin',
   teacher: 'Teacher Admin',
   student: 'Student',
 }
 const table = (name) => db.from('ln_' + name)
-const pending = 'BIT campus is awaiting the V8 database upgrade. Your study desk and existing account remain available.'
+const pending =
+  'BIT campus is awaiting the V8 database upgrade. Your study desk and existing account remain available.'
 export async function readCampusRole(client = db) {
   try {
-    const {data,error} = await client.rpc('ln_role')
-    if (error && ['PGRST202','PGRST205','42883','42P01'].includes(error.code)) throw Error(pending)
-    if (error || !Object.hasOwn(titles,data)) throw Error()
+    const { data, error } = await client.rpc('ln_portal_role')
+    if (
+      error &&
+      ['PGRST202', 'PGRST205', '42883', '42P01'].includes(error.code)
+    )
+      throw Error(pending)
+    if (error || typeof data !== 'string' || !Object.hasOwn(titles, data))
+      throw Error()
     return data
   } catch (error) {
     if (error.message === pending) throw error
-    throw Error('Campus access could not be checked. Check your connection or sign in again. Your study desk is still available.')
+    throw Error(
+      'Campus access could not be checked. Check your connection or sign in again. Your study desk is still available.',
+    )
   }
 }
 async function check(request) {
@@ -56,11 +64,10 @@ function Form({ label, action, children, field }) {
     </form>
   )
 }
-function Access({ data, uid, save, scope }) {
-  const roles = data.roles.filter(
-    (r) => scope === undefined || r.institution === scope,
-  )
+function Access({ data, uid, save, selected }) {
+  const roles = data.roles
   const platform = data.role === 'super_admin'
+  if (!platform) return null
   return (
     <section>
       <h3>Administrator access</h3>
@@ -72,17 +79,18 @@ function Access({ data, uid, save, scope }) {
         label="Grant access"
         action={save((v) => {
           if (v.user_id === uid) throw Error('You cannot change your own role.')
-          if (v.role !== 'super_admin' && !(scope || v.institution))
+          if (v.role !== 'super_admin' && !v.institution)
             throw Error('Choose an institution.')
           return table('roles').insert({
             ...v,
-            institution:
-              v.role === 'super_admin' ? null : scope || v.institution,
+            institution: v.role === 'super_admin' ? null : v.institution,
           })
         })}
       >
         <input
           name="user_id"
+          key={selected}
+          defaultValue={selected}
           aria-label="Account UUID"
           placeholder="Account UUID"
           required
@@ -91,7 +99,7 @@ function Access({ data, uid, save, scope }) {
           <option value="teacher">Teacher Admin</option>
           {platform && (
             <>
-              <option value="admin">Institution Super Admin</option>
+              <option value="admin">Institution Admin</option>
               <option value="super_admin">Platform Super Admin</option>
             </>
           )}
@@ -204,95 +212,134 @@ function AcademicSetup({ data, save, institution }) {
 export function PlatformDashboard(props) {
   const { data, save } = props
   const settings = data.settings[0]
+  const [selected, pick] = useState('')
+  const show = (t) => !props.tab || props.tab === t
   return (
     <>
-      <Access {...props} />
-      <section>
-        <h3>Institutions</h3>
-        <Form
-          field="Institution name"
-          label="Create institution"
-          action={save((v) => table('institutions').insert(v))}
-        />
-      </section>
-      {data.institutions.map((i) => (
-        <AcademicSetup {...props} key={i.name} institution={i.name} />
-      ))}
-      <section>
-        <h3>SUK AI controls</h3>
-        <p>
-          Daily allowance per account, per feature, in UTC. Counts include
-          authorized attempts that fail at the provider.
-        </p>
-        {settings && (
-          <Form
-            key={JSON.stringify(settings)}
-            label="Save AI settings"
-            action={save((v) =>
-              table('settings')
-                .update({
-                  tutor: !!v.tutor,
-                  scanner: !!v.scanner,
-                  daily_limit: Number(v.daily_limit),
-                })
-                .eq('singleton', true)
-                .select()
-                .single(),
-            )}
-          >
-            <label>
-              <input
-                name="tutor"
-                type="checkbox"
-                defaultChecked={settings.tutor}
-              />{' '}
-              Tutor
-            </label>
-            <label>
-              <input
-                name="scanner"
-                type="checkbox"
-                defaultChecked={settings.scanner}
-              />{' '}
-              Scanner
-            </label>
-            <label>
-              Daily requests{' '}
-              <input
-                name="daily_limit"
-                type="number"
-                min="1"
-                max="500"
-                required
-                defaultValue={settings.daily_limit}
-              />
-            </label>
-          </Form>
-        )}
-        <details>
-          <summary>Usage | latest 100 account totals</summary>
-          {data.usage.map((u) => (
-            <p key={u.day + u.account + u.kind}>
-              {u.day} | {u.account} | {u.kind} | {u.requests}
-            </p>
+      {show('Users & roles') && (
+        <>
+          <Directory selected={selected} pick={pick} />
+          <Access {...props} selected={selected} />
+        </>
+      )}
+      {show('Academics') && (
+        <>
+          <section>
+            <h3>Institutions</h3>
+            <Form
+              field="Institution name"
+              label="Create institution"
+              action={save((v) => table('institutions').insert(v))}
+            />
+          </section>
+          {data.institutions.map((i) => (
+            <AcademicSetup {...props} key={i.name} institution={i.name} />
           ))}
-        </details>
-      </section>
-      <section>
-        <h3>Administrative audit | latest 100 events</h3>
-        {data.audit.map((a) => (
-          <details key={a.event}>
-            <summary>
-              {new Date(a.occurred).toLocaleString()} | {a.operation} {a.entity}
-            </summary>
-            Actor {a.actor || 'Database operator'}
-            <br />
-            Before {JSON.stringify(a.previous)}
-            <br />
-            After {JSON.stringify(a.current_record)}
+        </>
+      )}
+      {show('System & AI') && (
+        <section>
+          <h3>System settings</h3>
+          {settings && (
+            <Form
+              key={String(settings.enrollment_open)}
+              label="Save enrollment"
+              action={save((v) =>
+                table('settings')
+                  .update({ enrollment_open: !!v.open })
+                  .eq('singleton', true)
+                  .select()
+                  .single(),
+              )}
+            >
+              <label>
+                <input
+                  type="checkbox"
+                  name="open"
+                  defaultChecked={settings.enrollment_open}
+                />{' '}
+                Accept new student applications
+              </label>
+            </Form>
+          )}
+          <h3>SUK AI controls</h3>
+          <p>
+            Daily allowance per account, per feature, in UTC. Counts include
+            authorized attempts that fail at the provider.
+          </p>
+          {settings && (
+            <Form
+              key={JSON.stringify(settings)}
+              label="Save AI settings"
+              action={save((v) =>
+                table('settings')
+                  .update({
+                    tutor: !!v.tutor,
+                    scanner: !!v.scanner,
+                    daily_limit: Number(v.daily_limit),
+                  })
+                  .eq('singleton', true)
+                  .select()
+                  .single(),
+              )}
+            >
+              <label>
+                <input
+                  name="tutor"
+                  type="checkbox"
+                  defaultChecked={settings.tutor}
+                />{' '}
+                Tutor
+              </label>
+              <label>
+                <input
+                  name="scanner"
+                  type="checkbox"
+                  defaultChecked={settings.scanner}
+                />{' '}
+                Scanner
+              </label>
+              <label>
+                Daily requests{' '}
+                <input
+                  name="daily_limit"
+                  type="number"
+                  min="1"
+                  max="500"
+                  required
+                  defaultValue={settings.daily_limit}
+                />
+              </label>
+            </Form>
+          )}
+          <details>
+            <summary>Usage | latest 100 account totals</summary>
+            {data.usage.map((u) => (
+              <p key={u.day + u.account + u.kind}>
+                {u.day} | {u.account} | {u.kind} | {u.requests}
+              </p>
+            ))}
           </details>
-        ))}
-      </section>
+        </section>
+      )}
+      {show('Audit log') && (
+        <section>
+          <h3>Administrative audit | latest 100 events</h3>
+          {data.audit.map((a) => (
+            <details key={a.event}>
+              <summary>
+                {new Date(a.occurred).toLocaleString()} | {a.operation}{' '}
+                {a.entity}
+              </summary>
+              Actor {a.actor || 'Database operator'}
+              <br />
+              Before {JSON.stringify(a.previous)}
+              <br />
+              After {JSON.stringify(a.current_record)}
+            </details>
+          ))}
+        </section>
+      )}
     </>
   )
 }
@@ -302,7 +349,6 @@ export function InstitutionDashboard(props) {
     return <p>Ask the platform administrator to assign an institution.</p>
   return (
     <>
-      <Access {...props} scope={institution} />
       <AcademicSetup {...props} institution={institution} />
     </>
   )
@@ -457,7 +503,7 @@ function Materials({ subject: s, data, staff, session, save, run }) {
 }
 function Group(props) {
   const { data, group: g, save, uid } = props
-  const staff = data.role !== 'student'
+  const { staff, tab } = props
   const roster = data.members.filter((m) => m.cohort === g.id)
   const status = roster.find((m) => m.student === uid)?.status
   return (
@@ -465,7 +511,7 @@ function Group(props) {
       <h3>
         {g.institution} | {g.program} | {g.semester} | {g.name}
       </h3>
-      {['super_admin', 'admin'].includes(data.role) && (
+      {tab === 'Students' && ['super_admin', 'admin'].includes(data.role) && (
         <Form
           label="Assign teacher"
           action={save((v) =>
@@ -494,6 +540,7 @@ function Group(props) {
         </Form>
       )}
       {!staff &&
+        data.role === 'student' &&
         (status ? (
           <p>Verification | {status}</p>
         ) : (
@@ -511,7 +558,8 @@ function Group(props) {
             />
           </Form>
         ))}
-      {staff && (
+      {(!staff || tab === 'Announcements') && <News {...props} />}
+      {tab === 'Students' && (
         <>
           <h4>Students ({roster.length})</h4>
           {roster.map((m) => (
@@ -541,6 +589,10 @@ function Group(props) {
                 ))}
             </p>
           ))}
+        </>
+      )}
+      {tab === 'Materials' && (
+        <>
           <Form
             field="Subject name"
             label="Add subject"
@@ -550,32 +602,287 @@ function Group(props) {
           />
         </>
       )}
-      {data.subjects
-        .filter((s) => s.cohort === g.id)
-        .map((s) => (
-          <Materials {...props} key={s.id} subject={s} />
-        ))}
+      {(!staff || tab === 'Materials') &&
+        data.subjects
+          .filter((s) => s.cohort === g.id)
+          .map((s) => <Materials {...props} key={s.id} subject={s} />)}
     </section>
   )
 }
-export default function Campus({ session, go }) {
-  const uid = session?.user.is_anonymous ? null : session?.user.id
+export function portalFor(role) {
+  if (role === 'super_admin') return 'super-admin'
+  if (role === 'teacher' || role === 'admin') return 'admin'
+  return ''
+}
+export function dashboardTitle(portal) {
+  return portal === 'super-admin' ? 'Super Admin Dashboard' : 'Admin Dashboard'
+}
+function Directory({ selected, pick }) {
+  const [users, set] = useState([])
+  const [error, report] = useState('')
+
+  async function search({ term }) {
+    report('')
+    set([])
+    try {
+      set(await check(db.rpc('ln_directory', { search_term: term })))
+    } catch {
+      report('Directory unavailable. Verify your platform access.')
+    }
+  }
+  return (
+    <section>
+      <h3>User directory</h3>
+      <Form label="Find users" action={search}>
+        <input
+          name="term"
+          placeholder="Email or account ID"
+          aria-label="Search users"
+        />
+      </Form>
+      <small>
+        Up to 100 accounts per search. Select a UUID to copy it into the grant
+        form.
+      </small>
+      {error && <p role="alert">{error}</p>}
+      {users.map((u) => (
+        <p key={u.account_id}>
+          {u.address} | {titles[u.access_role]}
+          <button
+            type="button"
+            onClick={() => {
+              pick(u.account_id)
+            }}
+          >
+            {u.account_id}
+          </button>
+        </p>
+      ))}
+      {selected && <p role="status">Selected {selected}</p>}
+    </section>
+  )
+}
+function ExportReport({ role }) {
+  const [error, report] = useState('')
+  async function download() {
+    report('')
+    try {
+      const {
+        data: { session },
+      } = await db.auth.getSession()
+      if (!session) throw Error()
+      const response = await fetch(
+        '/api/management/' + portalFor(role) + '/report.csv',
+        {
+          headers: { Authorization: 'Bearer ' + session.access_token },
+          cache: 'no-store',
+        },
+      )
+      if (
+        !response.ok ||
+        !response.headers.get('content-type')?.startsWith('text/csv')
+      )
+        throw Error()
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(await response.blob())
+      a.download = 'learnnova-report.csv'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+    } catch {
+      report('Report export unavailable. Check your access and the API server.')
+    }
+  }
+  return (
+    <>
+      <button onClick={download}>Download CSV</button>
+      {error && <p role="alert">{error}</p>}
+    </>
+  )
+}
+function Reports({ data }) {
+  return (
+    <section>
+      <h3>
+        {data.role === 'super_admin' ? 'Platform analytics' : 'Group reports'}
+      </h3>
+      <p>
+        Students are counted once. Verification totals count memberships across
+        your groups.
+      </p>
+      <ExportReport role={data.role} />
+      <dl className="metrics">
+        {Object.entries(data.report)
+          .filter(([key]) => key !== 'role')
+          .map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+      </dl>
+      {data.groups.map((g) => {
+        const roster = data.members.filter((m) => m.cohort === g.id)
+        return (
+          <p key={g.id}>
+            {g.institution} / {g.semester} / {g.name} |{' '}
+            {roster.filter((m) => m.status === 'verified').length} verified of{' '}
+            {roster.length} applications
+          </p>
+        )
+      })}
+    </section>
+  )
+}
+function News({ data, group, save, staff }) {
+  const posts = data.announcements.filter((n) => n.cohort === group.id)
+  if (!staff && !posts.length) return null
+  return (
+    <article>
+      <h4>Announcements</h4>
+      {staff && (
+        <Form
+          label="Publish"
+          action={save((v) =>
+            table('announcements').insert({ ...v, cohort: group.id }),
+          )}
+        >
+          <textarea
+            required
+            name="body"
+            aria-label="Announcement"
+            maxLength={2000}
+          />
+        </Form>
+      )}
+      {posts.map((n) => (
+        <div key={n.id}>
+          <small>{new Date(n.published).toLocaleString()}</small>
+          <p>{n.body}</p>
+          {staff && (
+            <button
+              onClick={() =>
+                save(() =>
+                  table('announcements')
+                    .delete()
+                    .eq('id', n.id)
+                    .select()
+                    .single(),
+                )()
+              }
+            >
+              Withdraw
+            </button>
+          )}
+        </div>
+      ))}
+    </article>
+  )
+}
+const groupTabs = ['Students', 'Materials', 'Announcements']
+export function Management({ props, portal }) {
+  const { data, run, busy } = props
+  const [tab, choose] = useState('Overview')
+  const [group, filter] = useState('')
+  if (!portal || portalFor(data.role) !== portal)
+    return <p role="alert">Access denied.</p>
+  const platform = data.role === 'super_admin'
+  const tabs = [
+    'Overview',
+    ...groupTabs,
+    ...(data.role === 'teacher' ? [] : ['Academics']),
+    ...(platform ? ['Users & roles', 'System & AI', 'Audit log'] : []),
+  ]
+  return (
+    <div className="management">
+      <header>
+        <div>
+          <small>LearnNova / {titles[data.role]}</small>
+          <h1>{dashboardTitle(portal)}</h1>
+        </div>
+        <button onClick={() => run()}>Refresh</button>
+      </header>
+      <nav aria-label="Management">
+        {tabs.map((item) => (
+          <button
+            aria-pressed={tab === item}
+            key={item}
+            onClick={() => choose(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </nav>
+      <fieldset disabled={busy}>
+        {tab === 'Overview' && (
+          <>
+            <Reports data={data} />
+            {data.role === 'teacher' && <TeacherDashboard {...props} />}
+          </>
+        )}
+        {platform && <PlatformDashboard {...props} tab={tab} />}
+        {data.role === 'admin' && tab === 'Academics' && (
+          <InstitutionDashboard {...props} />
+        )}
+        {groupTabs.includes(tab) && (
+          <>
+            <label>
+              Group{' '}
+              <select value={group} onChange={(e) => filter(e.target.value)}>
+                <option value="">All groups</option>
+                {data.groups.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.institution} / {g.semester} / {g.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {!data.groups.length && <p>No authorized groups.</p>}
+            {data.groups
+              .filter((g) => !group || group === g.id)
+              .map((g) => (
+                <Group {...props} key={g.id} group={g} tab={tab} />
+              ))}
+          </>
+        )}
+      </fieldset>
+    </div>
+  )
+}
+
+export default function Campus({ session, go, portal = '' }) {
+  const uid = session?.user?.is_anonymous ? null : session?.user?.id
   const [data, set] = useState(null),
     [busy, wait] = useState(false),
     [error, report] = useState('')
+  const generation = React.useRef(0)
   async function run(job, form) {
+    const version = ++generation.current
     wait(true)
     report('')
+
     try {
       if (job) {
         await job()
         form?.reset()
       }
       const role = await readCampusRole()
-      const names = ['groups', 'members', 'subjects', 'resources', 'chapters']
-      if (['admin', 'super_admin'].includes(role))
+      if (portal && portalFor(role) !== portal) throw Error('Access denied.')
+      const names = [
+        'groups',
+        'members',
+        'subjects',
+        'resources',
+        'chapters',
+        'announcements',
+      ]
+      if (portal && ['admin', 'super_admin'].includes(role))
         names.push('institutions', 'programs', 'semesters', 'roles')
-      if (role === 'super_admin') names.push('audit', 'settings', 'usage')
+      if (portal && role === 'super_admin')
+        names.push('audit', 'settings', 'usage')
+      const snapshot = portal
+        ? await check(db.rpc('ln_report', { portal }))
+        : null
+      if (portal && snapshot?.role !== role) throw Error('Access denied.')
       const entries = await Promise.all(
         names.map(async (n) => {
           let q = table(n).select('*')
@@ -583,15 +890,20 @@ export default function Campus({ session, go }) {
             q = q
               .order(n === 'audit' ? 'event' : 'day', { ascending: false })
               .limit(100)
+          if (n === 'announcements')
+            q = q.order('published', { ascending: false })
           return [n, await check(q)]
         }),
       )
-      set({ role, ...Object.fromEntries(entries) })
+      if (version === generation.current)
+        set({ role, report: snapshot, ...Object.fromEntries(entries) })
     } catch (e) {
-      set(null)
-      report(e.message)
+      if (version === generation.current) {
+        set(null)
+        report(e.message)
+      }
     } finally {
-      wait(false)
+      if (version === generation.current) wait(false)
     }
   }
   useEffect(() => {
@@ -599,8 +911,11 @@ export default function Campus({ session, go }) {
     const refresh = () => run()
     refresh()
     window.addEventListener('focus', refresh)
-    return () => window.removeEventListener('focus', refresh)
-  }, [uid])
+    return () => {
+      generation.current++
+      window.removeEventListener('focus', refresh)
+    }
+  }, [uid, portal])
   if (!uid)
     return (
       <p className="panel">
@@ -610,21 +925,34 @@ export default function Campus({ session, go }) {
     )
   const save = (request) => (values, form) =>
     run(() => check(request(values)), form)
-  const props = { data, save, run, uid, session }
-  const Dashboard = {
-    super_admin: PlatformDashboard,
-    admin: InstitutionDashboard,
-    teacher: TeacherDashboard,
-  }[data?.role]
+  const props = { data, save, run, uid, session, busy, staff: !!portal }
+  if (!data)
+    return (
+      <section className="panel">
+        <p role={error ? 'alert' : 'status'}>
+          {error || 'Checking campus access...'}
+        </p>
+        {error && <button onClick={() => run()}>Retry</button>}
+      </section>
+    )
+  if (portal)
+    return (
+      <>
+        {busy && <p role="status">Checking access...</p>}
+        <div hidden={busy}>
+          <Management key={data.role} props={props} portal={portal} />
+        </div>
+      </>
+    )
   return (
     <fieldset className="ln" disabled={busy}>
-      <h2>{titles[data?.role] || 'BIT campus'} dashboard</h2>
-      <small>Your account ID | {uid}</small>
-      <button onClick={() => run()}>{busy ? 'Loading...' : 'Refresh'}</button>
-      {error && <p role="alert">{error}</p>}
-      {Dashboard && <Dashboard {...props} />}
-      {data && !data.groups.length && <p>No groups available.</p>}
-      {data?.groups.map((g) => (
+      <h2>BIT campus</h2>
+      <p>
+        {titles[data.role]} | {uid}
+      </p>
+      <button onClick={() => run()}>Refresh</button>
+      {!data.groups.length && <p>No groups available.</p>}
+      {data.groups.map((g) => (
         <Group key={g.id} {...props} group={g} />
       ))}
     </fieldset>
