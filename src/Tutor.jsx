@@ -21,22 +21,23 @@ export function MathText({text}){
  catch{return part}
  })
 }
-export default function Tutor({session,lesson}){
+export default function Tutor({session,lesson,documentId}){
  const [busy,set]=useState(false),[reply,show]=useState(null)
  async function submit(e){
  e.preventDefault()
  const values=Object.fromEntries(new FormData(e.currentTarget))
+ if(documentId)values.documentId=documentId
  set(true);show(null)
  try{show(await ask(values))}catch(e){show({error:e.message})}finally{set(false)}
  }
  return <section className="panel ln"><h2>SUK AI Tutor</h2>
- <p>Ask about a BIT lesson. Include the course topic in English for better matches. Questions go to Gemini. Leave out personal information.</p>
+ {documentId?<p>Your question and matching excerpts from this file go to Gemini. Leave out personal information.</p>:<p>Ask about a BIT lesson. Include the course topic in English for better matches. Questions go to Gemini. Leave out personal information.</p>}
  {!session?<p>Sign in under Account & backup to ask a question.</p>:<form onSubmit={submit}>
- <select name="subject" aria-label="Course">{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}<option value="foundation">Foundations</option></select>
+ {!documentId&&<select name="subject" aria-label="Course">{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}<option value="foundation">Foundations</option></select>}
  <select name="language" aria-label="Answer language"><option>English</option><option>Nepali</option><option>Hindi</option></select>
  <textarea name="question" required maxLength={1500} rows={4} aria-label="Question"/>
  <button disabled={busy}>{busy?'Reading lessons…':'Ask SUK AI'}</button></form>}
  {reply?.error&&<p role="alert">{reply.error}</p>}
- {reply?.answer&&<div className="answer"><MathText text={reply.answer}/><h4>Retrieved lessons · check the answer</h4>
- {reply.sources.map(s=><button key={s.id} onClick={()=>lesson(s.id)}>{s.title}</button>)}</div>}</section>
+ {reply?.answer&&<div className="answer"><MathText text={reply.answer}/><h4>Retrieved sources | check the answer</h4>
+ {reply.sources.map(s=>s.passage?<details key={s.start_at}><summary>{s.title} | character {s.start_at}</summary>{s.passage}</details>:<button key={s.id} onClick={()=>lesson(s.id)}>{s.title}</button>)}</div>}</section>
 }

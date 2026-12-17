@@ -60,6 +60,26 @@ create policy study on public.ln_resources for select using(exists(select from p
 create policy manage on public.ln_resources for all using(exists(select from public.ln_subjects where id=subject and public.ln_staff(cohort))) with check(owner_id=auth.uid() and exists(select from public.ln_subjects where id=subject and public.ln_staff(cohort)));
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values('ln-v8','ln-v8',false,10485760,array['application/pdf','image/jpeg','image/png']);
-create policy ln_download on storage.objects for select to authenticated using(bucket_id='ln-v8' and exists(select from public.ln_resources r where r.id::text=storage.objects.name));
-create policy ln_upload on storage.objects for insert to authenticated with check(bucket_id='ln-v8' and exists(select from public.ln_resources r join public.ln_subjects s on s.id=r.subject where r.id::text=storage.objects.name and r.owner_id=auth.uid() and public.ln_staff(s.cohort)));
+create policy ln_download on storage.objects for select to authenticated using(bucket_id='ln-v8' and exists(select from public.ln_resources r where (r.subject::text || '/' || r.id::text)=storage.objects.name));
+create policy ln_upload on storage.objects for insert to authenticated with check(bucket_id='ln-v8' and exists(select from public.ln_resources r join public.ln_subjects s on s.id=r.subject where (r.subject::text || '/' || r.id::text)=storage.objects.name and r.owner_id=auth.uid() and public.ln_staff(s.cohort)));
+
+-- Invoker privileges keep all search results subject to membership policies.
+create function public.ln_passages(document_id uuid, terms text[])
+returns table(title text, passage text, start_at int, hits bigint)
+language sql stable security invoker set search_path='' as $$
+ with chunks as (
+ select r.title, substr(r.transcript,p,1200) as passage,p as start_at
+ from public.ln_resources r
+ cross join lateral generate_series(1,least(length(r.transcript),120000),1000) p
+ where r.id=document_id
+ )
+ select c.*,score.hits from chunks c
+ cross join lateral (
+ select count(distinct term) hits from unnest(terms[1:24]) term
+ where length(term) between 2 and 80 and strpos(lower(c.passage),lower(term))>0
+ ) score
+ where score.hits>0 order by score.hits desc,start_at limit 4
+$$;
+revoke execute on function public.ln_passages(uuid,text[]) from public,anon;
+grant execute on function public.ln_passages(uuid,text[]) to authenticated;
 commit;

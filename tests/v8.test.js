@@ -19,12 +19,20 @@ test('local Postgres RLS gates verification and files',async t=>{
  set role authenticated; set test.uid='${a}';
  insert into ln_subjects values ('${s}','${g}','Math');
  insert into ln_resources(id,subject,title) values ('${r}','${s}','Notes');
- insert into storage.objects values ('ln-v8','${r}');
+ update ln_resources set transcript=repeat('a',1050)||'integral calculus' where id='${r}';
+ insert into storage.objects values ('ln-v8','${s}/${r}');
  set test.uid='${b}'; insert into ln_members(student,cohort,registration) values ('${b}','${g}','12');
  update ln_members set status='verified';`)
  await assert.rejects(run(`insert into ln_roles values ('${b}','admin')`),/row-level security/)
  const count=async()=> (await db.query('select * from storage.objects')).rows.length
+ const search=async()=> (await db.query(`select * from ln_passages('${r}',array['integral','calculus'])`)).rows
+ assert.deepEqual(await search(),[])
  assert.equal(await count(),0)
  await run(`set test.uid='${a}'; update ln_members set status='verified'; set test.uid='${b}'`)
  assert.equal(await count(),1)
+ assert.ok((await search())[0].passage.includes('integral'))
+ await assert.rejects(run("insert into storage.objects values ('ln-v8','other')"),/row-level security/)
+ await run(`set test.uid='${a}'; update ln_members set status='rejected'; set test.uid='${b}'`)
+ assert.equal(await count(),0)
+ assert.deepEqual(await search(),[])
 })

@@ -14,6 +14,9 @@ test('math, escaped text and guest navigation targets',async t=>{
  const html=renderToStaticMarkup(createElement(MathText,{text:'<img> $x^2$'}))
  assert.match(html,/class="katex"/)
  assert.match(html,/&lt;img&gt;/)
+ const doc=renderToStaticMarkup(createElement(Tutor,{session:{},documentId:'doc'}))
+ assert.match(doc,/matching excerpts/)
+ assert.doesNotMatch(doc,/name="subject"/)
  for(const Page of [Tutor,Campus])assert.match(renderToStaticMarkup(createElement(Page,{})),/Sign in/)
 })
 test('HTTP endpoint fails closed without a provider key',async t=>{

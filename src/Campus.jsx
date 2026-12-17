@@ -1,4 +1,4 @@
-import {ask,MathText} from './Tutor.jsx'
+import Tutor,{ask,MathText} from './Tutor.jsx'
 ﻿import React,{useEffect,useState} from 'react'
 import {supabase as db} from './supabase.js'
 import './campus.css'
@@ -41,7 +41,7 @@ export default function Campus({session}){
   if(!['application/pdf','image/png','image/jpeg'].includes(file.type)||file.size>10485760||!file.size)throw Error('Choose a PDF, PNG or JPEG up to 10 MB.')
   const id=crypto.randomUUID()
   await check(table('resources').insert({id,title:file.name,subject}))
-  try{await check(bucket().upload(id,file))}
+  try{await check(bucket().upload(subject+"/"+id,file))}
   catch(e){await check(table('resources').delete().eq('id',id));throw e}
  }
  return <fieldset className="ln" disabled={busy}>
@@ -74,11 +74,11 @@ export default function Campus({session}){
  <Entry fields={[]} label="Upload privately" action={({file},form)=>run(()=>upload(s.id,file),form)}><input required type="file" name="file" accept="application/pdf,image/png,image/jpeg"/></Entry></>}
  {data.files.filter(f=>f.subject===s.id).map(f=><div key={f.id}>
  <button onClick={()=>run(async()=>{
- const blob=await check(bucket().download(f.id))
+ const blob=await check(bucket().download(f.subject+"/"+f.id))
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.title.replace(/[^a-zA-Z0-9_-]/g,"_")+({"application/pdf":".pdf","image/jpeg":".jpg","image/png":".png"}[blob.type]||".bin");a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  })}>Download · {f.title}</button>
  {staff&&uid===f.owner_id&&<button onClick={()=>{if(window.confirm("Send this document to Gemini for transcription and classification? The result will be visible to the group."))run(()=>ask({resource:f.id}))}}>Scan & classify</button>}
- {f.category&&<details><summary>{f.category}</summary><MathText text={f.transcript}/></details>}
+ {f.category&&<details><summary>{f.category}</summary><MathText text={f.transcript}/><Tutor documentId={f.id} session={session}/></details>}
  </div>)}</article>)}</section>})}</fieldset>
 }

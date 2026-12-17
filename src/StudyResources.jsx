@@ -1,3 +1,5 @@
+import {MathText} from './Tutor.jsx'
+import {equations} from './equations.js'
 import React,{useMemo,useState} from 'react';
 import {BookOpen,ChevronRight,Download,FileText,ExternalLink,Printer,Search,Copy,Check} from 'lucide-react';
 import {formulaGroups,formulaCount,findFormulas} from './formulas.js';
@@ -29,7 +31,7 @@ export function FormulaLibrary({openLesson}){
  <div className="formula-results">
  {groups.length===0&&<div className="panel empty"><Search size={28}/><h3>No formulas found</h3><p>Try a shorter term, or select all topics.</p><button className="secondary" onClick={()=>{Q('');T('all')}}>Reset search</button></div>}
  {groups.map(g=><section className="formula-group" key={g.id}><div className="formula-group-heading"><h2>{g.title}</h2><button className="text-btn" onClick={()=>openLesson(g.id)}>Related lesson <ChevronRight size={16}/></button></div>
- {g.items.map(item=><article className="formula-entry" key={item.name}><div className="formula-entry-name"><h3>{item.name}</h3><button className="icon-btn formula-copy" aria-label={'Copy '+item.name} title="Copy formula" onClick={()=>copy(item)}>{copied===item.name?<Check size={17}/>:<Copy size={17}/>}</button></div><div className="formula-equation">{item.formula}</div><p>{item.use}</p><div className="formula-example"><b>Example</b> {item.example}</div></article>)}
+ {g.items.map(item=><article className="formula-entry" key={item.name}><div className="formula-entry-name"><h3>{item.name}</h3><button className="icon-btn formula-copy" aria-label={'Copy '+item.name} title="Copy formula" onClick={()=>copy(item)}>{copied===item.name?<Check size={17}/>:<Copy size={17}/>}</button></div><div className="formula-equation" style={{overflowX:"auto"}}>{equations.get(item.formula)?.map((tex,i)=><div key={i}><MathText text={"$"+tex+"$"}/></div>)||item.formula}</div><p>{item.use}</p><div className="formula-example"><b>Example</b> {item.example}</div></article>)}
  </section>)}
  </div></div><p role="status" className="resource-note">{copied&&copied.startsWith('Clipboard')?copied:copied?'Formula copied.':''}</p><p className="resource-note">This is a core revision reference, not an exhaustive textbook. For questions involving different conventions or special cases, consult the lesson or instructor.</p></div>
 }
