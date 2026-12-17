@@ -15,7 +15,7 @@ import {PastPapers,FormulaLibrary} from './StudyResources.jsx';
 import './style.css';
 import './academic.css';
 const official=lessons.filter(l=>l.subject!=='foundation');
-const nav=[['home','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Brain],['campus','BIT campus',GraduationCap],['planner','Study planner',CalendarDays]];
+const nav=[['home','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Brain],['campus','BIT campus & admin',GraduationCap],['planner','Study planner',CalendarDays]];
 const stages=['Understand','Explore','Worked example','Try it','On paper'];
 function Root(){
  const [session,Session]=useState(null),[ready,Ready]=useState(!supabase);
@@ -29,6 +29,15 @@ function Root(){
 }
 function App({session}){
  const uid=session?.user?.id;
+ const [staffTitle,setStaffTitle]=useState('')
+ useEffect(()=>{
+  if(!uid||session?.user.is_anonymous||page!=='account')return
+  let active=true
+  supabase.rpc('ln_role').then(({data})=>{
+   if(active)setStaffTitle(({super_admin:'Platform Super Admin',admin:'Institution Super Admin',teacher:'Teacher Admin'})[data]||'')
+  })
+  return ()=>{active=false}
+ },[uid,page])
  const [localSaved,LocalSaved]=useState(true);
  const [p,P]=useState(()=>readLocal(localStorage,uid)),[page,Page]=useState(uid?'account':'home'),[sid,Sid]=useState('math'),[lid,Lid]=useState(p.last||'foundation-1'),[menu,MenuOpen]=useState(false),[search,SearchSet]=useState(''),[showSearch,ShowSearch]=useState(false),[lab,Lab]=useState('matrix'),[toast,Toast]=useState(''),[filter,Filter]=useState('all');
  useEffect(()=>{document.documentElement.dataset.theme=p.theme;LocalSaved(writeLocal(localStorage,uid,p))},[p,uid]);
@@ -61,7 +70,7 @@ function App({session}){
  <header className="topbar"><div className="breadcrumb"><button className="icon-btn mobile-menu" aria-label="Open menu" onClick={()=>MenuOpen(true)}><Menu/></button><span className="breadcrumb-root">LearnNova</span><span className="breadcrumb-slash">/</span><strong>{heading}</strong></div><div className="header-actions"><div className="search-wrap"><div className="search-field"><Search size={18}/><input aria-label="Search curriculum" placeholder="Search lessons..." value={search} onFocus={()=>ShowSearch(true)} onChange={e=>{SearchSet(e.target.value);ShowSearch(true)}} onKeyDown={e=>{if(e.key==='Escape')ShowSearch(false);if(e.key==='Enter'&&hits.length){lesson(hits[0].id);SearchSet('')}}}/>{search&&<button className="icon-btn" aria-label="Clear search" onClick={()=>{SearchSet('');ShowSearch(false)}}><X size={16}/></button>}</div>{showSearch&&search&&<div className="search-results">{hits.length?hits.map(l=><button key={l.id} onClick={()=>{lesson(l.id);SearchSet('')}}><b>{l.title}</b><small>{l.subjectName}</small></button>):<p>No matching lessons.</p>}</div>}</div><button className="icon-btn theme-switch" aria-label="Toggle theme" onClick={()=>P(o=>({...o,theme:o.theme==='dark'?'light':'dark'}))}>{p.theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button></div></header>
  <main className="main">
  {page==="suk"&&<Tutor session={session} lesson={lesson}/>}
- {page==="campus"&&<Campus session={session}/>}
+ {page==="campus"&&<Campus session={session} go={go}/>}
  {page==='home'&&<StudyDesk p={p} next={next} done={done} totalXP={totalXP} mastery={mastery} openSubject={subject} openLesson={lesson} go={go}/>}
  {page==='subjects'&&<><PageTitle title="Courses" subtitle="Semester I syllabus, with a preparatory maths course."/><CourseList p={p} openSubject={subject} includeFoundation/><p className="syllabus-footnote">The 39 syllabus units follow your uploaded outline. Each unit currently includes an introductory lesson and practice; further topics are listed within the unit.</p></>}
  {page==='subject'&&<><button className="text-btn back" onClick={()=>go('subjects')}><ChevronLeft size={18}/> All subjects</button><PageTitle title={currentSubject.name} subtitle={currentSubject.description}/><div className="subject-lab-shortcut"><button className="secondary" onClick={()=>openSubjectLabs(sid)}><FlaskConical size={18}/> Subject labs &amp; videos</button>{sid==='math'&&<><button className="secondary" onClick={()=>go('formulas')}><Calculator size={17}/> Math formulas</button><button className="secondary" onClick={()=>go('exam')}><FileText size={17}/> Past questions</button></>}</div><div className="unit-summary panel"><div><span className="eyebrow">{currentSubject.lab}</span><h2>{currentSubject.units.filter((_,i)=>p.completed[sid+'-'+(i+1)]).length} / {currentSubject.units.length} introductions completed</h2><div className="progress"><i style={{width:100*currentSubject.units.filter((_,i)=>p.completed[sid+'-'+(i+1)]).length/currentSubject.units.length+'%'}}/></div></div><button className="primary" onClick={()=>lesson(sid+'-'+((currentSubject.units.findIndex((_,i)=>!p.completed[sid+'-'+(i+1)])+1)||1))}>Start next lesson</button></div><div className="unit-list">{currentSubject.units.map((u,i)=><button key={i} className="unit-row" onClick={()=>lesson(sid+'-'+(i+1))}><div className={'unit-num '+(p.completed[sid+'-'+(i+1)]?'done':'')}>{p.completed[sid+'-'+(i+1)]?<Check size={20}/>:String(i+1).padStart(2,'0')}</div><div><div className="unit-top"><h3>{u.title}</h3>{u.lab&&<span className="tag"><FlaskConical size={13}/> Interactive</span>}</div><p>{u.topics.join(' · ')}</p><small>Intro lesson · Worked example · Paper practice</small></div><ChevronRight size={20}/></button>)}</div></>}
@@ -73,7 +82,7 @@ function App({session}){
  {page==='formulas'&&<FormulaLibrary openLesson={lesson}/>}
  {page==='revision'&&<Revision p={p} award={award} clearMistake={clearMistake} lesson={lesson} go={go}/>}
  {page==='planner'&&<Planner p={p} P={P}/>}
- {page==='account'&&<><PageTitle title="Account & backup" subtitle="Optional student sign-in and cloud backups."/><Account session={session} p={p} P={P} localSaved={localSaved}/></>}
+ {page==='account'&&<><PageTitle title="Account & backup" subtitle="Sign in for campus access and personal backups."/>{staffTitle&&<button className="primary" onClick={()=>go("campus")}>Open {staffTitle} dashboard</button>}<Account session={session} p={p} P={P} localSaved={localSaved}/></>}
  {page==='settings'&&<><PageTitle title="Settings" subtitle="Display, language and local progress."/><div className="panel settings"><label>Display name<input value={p.name} maxLength={30} onChange={e=>P(o=>({...o,name:e.target.value}))}/></label><label>Appearance<select value={p.theme} onChange={e=>P(o=>({...o,theme:e.target.value}))}><option value="dark">Midnight Emerald</option><option value="light">Ivory & Forest</option></select></label><label>Lesson language<select value={p.lang} onChange={e=>P(o=>({...o,lang:e.target.value}))}><option value="en">English</option><option value="mixed">English + Nepali support</option></select></label><div className="notice"><CircleHelp size={20}/> Progress is stored in this browser. Use Account &amp; backup to save or restore a cloud copy, or export a JSON backup.</div><button className="secondary" onClick={()=>download('learnnova-progress.json',JSON.stringify(p,null,2),'application/json')}><ArrowDownToLine size={18}/> Export progress</button><button className="danger" onClick={()=>{if(confirm('Reset all local learning progress? This cannot be undone.')){P(newProgress(uid));Toast('Progress reset.');go('home')}}}>Reset local progress</button></div></>}
  <footer>LearnNova | Powered by SUK AI · BIT Semester I <span>{localSaved?(uid?'Account progress saved locally':'Guest progress saved locally'):'Browser storage unavailable'}</span></footer>
  </main></div>{toast&&<div role="status" className="toast"><CheckCircle2 size={22}/>{toast}</div>}</div>

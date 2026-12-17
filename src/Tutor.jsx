@@ -31,7 +31,7 @@ export default function Tutor({session,lesson,documentId}){
  try{show(await ask(values))}catch(e){show({error:e.message})}finally{set(false)}
  }
  return <section className="panel ln"><h2>SUK AI Tutor</h2>
- {documentId?<p>Your question and matching excerpts from this file go to Gemini. Leave out personal information.</p>:<p>Ask about a BIT lesson. Include the course topic in English for better matches. Questions go to Gemini. Leave out personal information.</p>}
+ {documentId?<p>Your question and matching excerpts from this file go to Gemini. Leave out personal information.</p>:<p>Verified students and authorized staff can ask about a BIT lesson. Include the course topic in English for better matches. Questions go to Gemini. Leave out personal information.</p>}
  {!session?<p>Sign in under Account & backup to ask a question.</p>:<form onSubmit={submit}>
  {!documentId&&<select name="subject" aria-label="Course">{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}<option value="foundation">Foundations</option></select>}
  <select name="language" aria-label="Answer language"><option>English</option><option>Nepali</option><option>Hindi</option></select>

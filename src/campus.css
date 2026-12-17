@@ -9,3 +9,12 @@
 .ln [role=alert]{color:#c34532}
 
 .ln .katex-display{overflow:auto;padding:6px}
+
+.ln h3,.ln h4,.ln h5{margin:12px 0}
+.ln h5{font-size:1rem}
+.ln details{margin:10px 0}
+.ln summary{cursor:pointer}
+.ln form{align-items:center}
+.ln button:disabled{opacity:.65;cursor:wait}
+.ln :focus-visible{outline:3px solid #228989;outline-offset:2px}
+.ln section>p{margin:10px 0;line-height:1.55}

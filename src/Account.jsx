@@ -15,7 +15,7 @@ function AuthForm(){
    if(mode==='signup'&&!data.session){Notice('Check your inbox for a confirmation link, then return here to sign in.');Mode('signin');}
   }catch(e){ErrorSet(e?.message||'Unable to connect. Please try again.');}finally{Busy(false);}
  }
- return <section className="panel account-panel"><div className="account-heading"><LockKeyhole size={22}/><h2>{mode==='signin'?'Sign in':'Create a student account'}</h2></div><p>Use an email address and password to access a personal progress backup. You can also study without an account.</p><form className="account-form" onSubmit={submit}>
+ return <section className="panel account-panel"><div className="account-heading"><LockKeyhole size={22}/><h2>{mode==='signin'?'Sign in':'Create a student account'}</h2></div><p>Sign in with your Supabase account, then open BIT campus & admin. Your permissions determine which dashboard opens.</p><form className="account-form" onSubmit={submit}>
  <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e=>Email(e.target.value)} placeholder="you@example.com"/></label>
  <label>Password<input type="password" required minLength={mode==='signup'?8:undefined} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} onChange={e=>Password(e.target.value)}/></label>
  <button className="primary" disabled={busy}>{busy?'Please wait…':mode==='signin'?'Sign in':'Create account'}</button>
