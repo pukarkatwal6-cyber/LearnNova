@@ -1,0 +1,4577 @@
+{
+  "statuses": [
+    "Official and verified",
+    "Teacher-approved",
+    "Supplementary",
+    "Provisional",
+    "Missing",
+    "Requires academic review"
+  ],
+  "notes": "Null version means unconfirmed. Empty units mean unmapped. Unit numbers refer to the provisional outline. External path relative to user home. Private hosted materials excluded.",
+  "records": [
+    {
+      "subject": "Mathematics I",
+      "name": "Matrix algebra",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Equality, addition, scaling, products, special matrices, determinants, adjoint, inverse, Cramer rule, homogeneous and nonhomogeneous systems"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Coordinate systems",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Cartesian plane and space, polar, cylindrical and spherical conversions"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Coordinate geometry",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conics, translation of axes, polar equations"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vectors and solid geometry",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Resolution, dot and cross products, multiple products, lines, planes, spheres, cylinders, cones, quadrics"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Differentiation applications",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Geometry, related rates, Rolle and mean value theorems, indeterminate forms, extrema, Taylor and Maclaurin expansions, curvature, asymptotes"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Definite integral applications",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Area, solids of revolution, surface area, arc length, polar area and volume"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Several variables",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 15",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Limits, continuity, first and second partial derivatives, homogeneous functions, Euler theorem"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Adopted syllabus and version",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Approved teaching pack",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Exam blueprint and marking scheme",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Authenticated past papers and solutions",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Problem solving",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Analysis, algorithms, flowcharts, C history, program structure, compilation, execution, debugging, testing, documentation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Elements of C",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Tokens, escapes, variables, types, literals, statements, comments"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Input and output",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conversion specifications, formatted and unformatted input and output"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Operators and expressions",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Arithmetic, relational, logical, assignment, conditional, bitwise, increment and decrement"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Control statements",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Branches, loops, exit, break, continue, goto"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Arrays",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Declaration, initialization, sorting, multiple dimensions, strings and string functions"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Functions",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Storage classes, library and user functions, passing values and addresses, recursion, arrays"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Pointers",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Addressing, dereferencing, arithmetic, arrays, strings, dynamic allocation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Structures and unions",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Record arrays, passing records, pointers to records, nesting, unions"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "File handling",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 21",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        10
+      ],
+      "topics": [
+        "File operations and record handling, continued on page 22"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Graphics",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 22",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        11
+      ],
+      "topics": [
+        "Initialization and drawing functions"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Adopted syllabus and version",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Approved teaching pack",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Exam blueprint and marking scheme",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Authenticated past papers and solutions",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Introduction to computers",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Components, generations, classification by purpose, size and technology, uses across sectors"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Organization and peripherals",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "System block diagram, input and output devices"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer storage",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Memory hierarchy, RAM and ROM types, magnetic and optical media"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Software",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Software categories, operating system functions and types, programming languages"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Databases",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Data and information, DBMS, models, warehouse, marts, mining, OLAP"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Networks and internet",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Network uses, types, topology, media, software, intranet and extranet, web, email, online services and protocols"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Information security",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 12",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Threats, computer crime, viruses, law and ethics"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer hardware",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 13",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Motherboard ports and slots, daughterboards, CMOS, power supply, processors"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Technology trends",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 13",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Cloud computing, AI, big data, IoT, robotics, virtual and augmented reality, blockchain"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Adopted syllabus and version",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Approved teaching pack",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Exam blueprint and marking scheme",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Authenticated past papers and solutions",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Introduction to sociology",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Origins, economics, political science, computer science and applications"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Social and cultural change",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Innovation and diffusion, evolutionary, functional and conflict theories, drivers, media, resistance, technology impacts"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Development",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Approaches, indicators, planning, state and international actors"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Transformation",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Modernization, globalization, migration, digital government and commerce"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Nepali society and culture",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "History, demographics, gender, caste, ethnicity, integration, differentiation, stratification and social control"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "IT ethics",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Professional conduct, dilemmas, discipline and corporate responsibility"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Emotional intelligence",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 19",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Self awareness, regulation, motivation, empathy, competencies, leadership, interpreting and managing emotion, optimism and pessimism"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Adopted syllabus and version",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Approved teaching pack",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Exam blueprint and marking scheme",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Authenticated past papers and solutions",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Oral communication",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 17",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Planning, organizing, rehearsing, group presentation and seminar papers"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Reading",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 17",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Intensive and extensive reading, prepositions, voice, tense, reported speech, concord, error analysis, stress, skimming, scanning, notes and summaries"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Writing",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, PDF page 17",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Fax, email, memos, meeting notices, agendas, minutes, persuasive texts, official letters, applications, CVs, proposals, informative and recommendation reports"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Adopted syllabus and version",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Approved teaching pack",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Exam blueprint and marking scheme",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Authenticated past papers and solutions",
+      "path": null,
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Requested from college",
+      "status": "Missing",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "BCA exercise list",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Pages 22–23, BCA heading",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Programming exercises, no confirmed BIT mapping"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Seven practical areas",
+      "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Pages 13–14",
+      "status": "Provisional",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Windows",
+        "DOS",
+        "documents",
+        "spreadsheets",
+        "presentation",
+        "internet",
+        "hardware"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Mathematics paper collection",
+      "path": "public/resources/bit-math-i-past-papers.pdf",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "User-supplied scan, duplicate at .v8-check/resources/bit-math-i-past-papers.pdf",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "PU BIT Past Questions Nepal",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://bitwebsitee.vercel.app/semester/1",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Chautari Times – Bachelor Exam Papers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://www.chautaritimes.com/p/bachelor-level-exam-question-papers.html",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "PU BIT Past Questions Nepal",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://bitwebsitee.vercel.app/semester/1",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Chautari Times – Bachelor Exam Papers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://www.chautaritimes.com/p/bachelor-level-exam-question-papers.html",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "PU BIT Past Questions Nepal",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://bitwebsitee.vercel.app/semester/1",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Chautari Times – Bachelor Exam Papers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://www.chautaritimes.com/p/bachelor-level-exam-question-papers.html",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "PU BIT Past Questions Nepal",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://bitwebsitee.vercel.app/semester/1",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Chautari Times – Bachelor Exam Papers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://www.chautaritimes.com/p/bachelor-level-exam-question-papers.html",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "PU BIT Past Questions Nepal",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://bitwebsitee.vercel.app/semester/1",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Chautari Times – Bachelor Exam Papers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "https://www.chautaritimes.com/p/bachelor-level-exam-question-papers.html",
+      "status": "Requires academic review",
+      "rights": "Index link only. Paper rights unknown.",
+      "units": [],
+      "topics": []
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Signs and arithmetic",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-1",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Positive and negative numbers",
+        "Order of operations",
+        "Fractions"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Signs and arithmetic — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Positive and negative numbers",
+        "Order of operations",
+        "Fractions"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Fractions and algebra",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-2",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Fraction operations",
+        "Solving simple equations",
+        "Powers and roots"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Fractions and algebra — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Fraction operations",
+        "Solving simple equations",
+        "Powers and roots"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Angles and trigonometry",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Right triangles",
+        "Sine, cosine and tangent",
+        "Common angles"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Angles and trigonometry — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Right triangles",
+        "Sine, cosine and tangent",
+        "Common angles"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Intro to the trigonometric ratios",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/math/trigonometry/basic-trigonometry/basic_trig_ratios/v/basic-trigonometry",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Understand sine, cosine and tangent before using polar coordinates."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Fraction addition",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Fraction addition"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Exponent rules",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Exponent rules"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Quadratic roots",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Quadratic roots"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Pythagoras",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Pythagoras"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Trig ratios",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Trig ratios"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Reciprocal and quotient identities",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Reciprocal and quotient identities"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Pythagorean identities",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Pythagorean identities"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Angle sums",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Angle sums"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Double-angle identities",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Double-angle identities"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Degrees and radians",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Degrees and radians"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Common angles",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Common angles"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Functions and calculus basics",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-4",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Function notation",
+        "Slope and powers",
+        "Differentiation and integration intuition"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Functions and calculus basics — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / foundation-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Function notation",
+        "Slope and powers",
+        "Differentiation and integration intuition"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Coordinate systems",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Rectangular and polar coordinates",
+        "Coordinates in 3D",
+        "Cylindrical and spherical coordinates",
+        "Coordinate transformations"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Coordinate systems — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Rectangular and polar coordinates",
+        "Coordinates in 3D",
+        "Cylindrical and spherical coordinates",
+        "Coordinate transformations"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar coordinates",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Turn and walk on a coordinate plane"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar coordinates",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/math/multivariable-calculus/integrating-multivariable-functions/v/polar-coordinates-1",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Learn how a radius and angle identify a point."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "2D distance",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "2D distance"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "3D distance",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "3D distance"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Midpoint",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Midpoint"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar to rectangular",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Polar to rectangular"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Rectangular to polar",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Rectangular to polar"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Cylindrical coordinates",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Cylindrical coordinates"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Spherical coordinates",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Spherical coordinates"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Rectangular to spherical",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Rectangular to spherical"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Elementary coordinate geometry",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conic sections",
+        "Translation of axes",
+        "Polar equations of conics"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Elementary coordinate geometry — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conic sections",
+        "Translation of axes",
+        "Polar equations of conics"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Conic geometry",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Explore circles and their equations"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Writing the equation of a circle",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/math/algebra-home/alg-conic-sections/alg-standard-equation-circle/v/writing-standard-equation-of-circle",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Connect a circle on the graph to its equation."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Slope and line",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Slope and line"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Distance from point to line",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Distance from point to line"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Circle",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Circle"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Parabola",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Parabola"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Ellipse",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Ellipse"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Hyperbola",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Hyperbola"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Translation of axes",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Translation of axes"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar conic",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Polar conic"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vectors and solid geometry",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Vector basics and operations",
+        "Resolution, dot and cross products",
+        "Lines and planes",
+        "Triple products",
+        "Sphere, cylinder, cone and quadric surfaces"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vectors and solid geometry — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Vector basics and operations",
+        "Resolution, dot and cross products",
+        "Lines and planes",
+        "Triple products",
+        "Sphere, cylinder, cone and quadric surfaces"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vectors",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Break a vector into components"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vectors",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "3Blue1Brown / https://www.youtube.com/watch?v=fNk_zzaMoSs",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Build a visual intuition for vectors and their components."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vector magnitude",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Vector magnitude"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Resultant and subtraction",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Resultant and subtraction"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Dot product",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Dot product"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Angle and projection",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Angle and projection"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Cross product",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Cross product"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Area and triple product",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Area and triple product"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Vector triple product",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Vector triple product"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Line in 3D",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Line in 3D"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Plane and distance",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Plane and distance"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Standard surfaces",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Standard surfaces"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Applications of differentiation",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Geometric applications",
+        "Related rates",
+        "Rolle and mean value theorems",
+        "Indeterminate forms",
+        "Maxima and minima",
+        "Taylor and Maclaurin series",
+        "Curvature and asymptotes"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Applications of differentiation — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Geometric applications",
+        "Related rates",
+        "Rolle and mean value theorems",
+        "Indeterminate forms",
+        "Maxima and minima",
+        "Taylor and Maclaurin series",
+        "Curvature and asymptotes"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Derivatives",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "See the changing tangent slope"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Exploring derivatives as a concept",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/v/derivative-as-a-concept",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Understand a derivative as the slope of a curve."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Power rule and constant",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Power rule and constant"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Product and quotient rules",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Product and quotient rules"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Chain rule",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Chain rule"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Trig derivatives",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Trig derivatives"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Exponential and logarithmic",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Exponential and logarithmic"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Inverse trig derivatives",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Inverse trig derivatives"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Tangent and normal",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Tangent and normal"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Related rates",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Related rates"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Rolle and mean value",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Rolle and mean value"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "L’Hôpital’s rule",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "L’Hôpital’s rule"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Stationary points",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Stationary points"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Taylor and Maclaurin",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Taylor and Maclaurin"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Standard Maclaurin series",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Standard Maclaurin series"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Curvature and radius",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Curvature and radius"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Linear asymptote",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Linear asymptote"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Applications of the definite integral",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Areas bounded by curves",
+        "Solids of revolution",
+        "Arc length",
+        "Areas and volumes in polar coordinates"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Applications of the definite integral — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Areas bounded by curves",
+        "Solids of revolution",
+        "Arc length",
+        "Areas and volumes in polar coordinates"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Definite integrals",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "See an area accumulate"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Introducing definite integrals",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/math/integral-calculus/ic-integration/ic-integral-calc-intro/v/definite-integrals-intro",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "See how integrals relate to area and accumulation."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Power and log integrals",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Power and log integrals"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Standard integrals",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Standard integrals"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Substitution and parts",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Substitution and parts"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Fundamental theorem",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Fundamental theorem"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Area between curves",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Area between curves"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Disk / washer volume",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Disk / washer volume"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Cylindrical shells",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Cylindrical shells"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Arc length",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Arc length"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Surface of revolution",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Surface of revolution"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar area and arc",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Polar area and arc"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar volume about x-axis",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Polar volume about x-axis"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Functions of several variables",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Multivariable functions",
+        "Limits and continuity",
+        "First and second partial derivatives",
+        "Homogeneous functions and Euler theorem"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Functions of several variables — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Multivariable functions",
+        "Limits and continuity",
+        "First and second partial derivatives",
+        "Homogeneous functions and Euler theorem"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Partial derivatives",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Partial derivatives"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Second partials",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Second partials"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Total differential",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Total differential"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Multivariable chain rule",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Multivariable chain rule"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Gradient and directional derivative",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Gradient and directional derivative"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Euler’s theorem",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Euler’s theorem"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Second-order Euler identity",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Second-order Euler identity"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Continuity",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Continuity"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Multiple integrals",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Double integrals",
+        "Areas using double integration",
+        "Triple integrals",
+        "Change of variables"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Multiple integrals — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Double integrals",
+        "Areas using double integration",
+        "Triple integrals",
+        "Change of variables"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Double integral",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Double integral"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Area and volume",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Area and volume"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Triple integral",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Triple integral"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Jacobian change of variables",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Jacobian change of variables"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Polar area element",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Polar area element"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Cylindrical volume element",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Cylindrical volume element"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Spherical volume element",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [],
+      "topics": [
+        "Spherical volume element"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Matrix algebra",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Definition and equality",
+        "Addition, multiplication and scalar multiplication",
+        "Special matrices and determinants",
+        "Adjoint and inverse",
+        "Cramer rule",
+        "Linear systems"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Matrix algebra — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Definition and equality",
+        "Addition, multiplication and scalar multiplication",
+        "Special matrices and determinants",
+        "Adjoint and inverse",
+        "Cramer rule",
+        "Linear systems"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Determinants",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Calculate 2×2 and 3×3 matrices"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "The determinant",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "3Blue1Brown / https://www.youtube.com/watch?v=Ip3X9LOh2dk",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "See visually what determinants mean."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "3 × 3 determinant",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Khan Academy / https://www.khanacademy.org/math/linear-algebra/matrix-transformations/matrix-transformations/inverse-of-matrices/v/linear-algebra-3x3-determinant",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Follow a numerical calculation step by step."
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Addition and multiplication",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Addition and multiplication"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Transpose",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Transpose"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "2×2 determinant",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "2×2 determinant"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "3×3 determinant",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "3×3 determinant"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Minors and cofactors",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Minors and cofactors"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Adjugate and inverse",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Adjugate and inverse"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "2×2 inverse",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "2×2 inverse"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Determinant properties",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Determinant properties"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Cramer’s rule",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Cramer’s rule"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Gauss–Jordan elimination",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Gauss–Jordan elimination"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Rank and solutions",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Rank and solutions"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Special matrices",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Special matrices"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
+      "name": "Power-related special matrices",
+      "path": "src/formulas.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / math-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Power-related special matrices"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Problem solving with computers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Algorithms and flowcharts",
+        "Coding, compiling, executing",
+        "History and structure of C",
+        "Debugging, testing and documentation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Problem solving with computers — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Algorithms and flowcharts",
+        "Coding, compiling, executing",
+        "History and structure of C",
+        "Debugging, testing and documentation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Elements of C",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Tokens",
+        "Escape sequences and delimiters",
+        "Variables and data types",
+        "Constants and literals",
+        "Expressions, statements and comments"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Elements of C — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Tokens",
+        "Escape sequences and delimiters",
+        "Variables and data types",
+        "Constants and literals",
+        "Expressions, statements and comments"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Input and output",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conversion specifications",
+        "Input/output operations",
+        "Formatted input and output"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Input and output — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Conversion specifications",
+        "Input/output operations",
+        "Formatted input and output"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Operators and expressions",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Arithmetic, relational and logical operators",
+        "Assignment and ternary operators",
+        "Bitwise operators",
+        "Increment, decrement and comma"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Operators and expressions — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Arithmetic, relational and logical operators",
+        "Assignment and ternary operators",
+        "Bitwise operators",
+        "Increment, decrement and comma"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Control statements",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Branching and conditions",
+        "Loops",
+        "Exit function",
+        "break versus exit"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Control statements — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Branching and conditions",
+        "Loops",
+        "Exit function",
+        "break versus exit"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "C loops",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-5",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Trace every iteration"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "For and while loops",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Neso Academy / https://www.youtube.com/watch?v=qUPXsPtWGoY",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Understand repeating statements and loop conditions."
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Arrays",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Declaration and initialization",
+        "Sorting",
+        "Multidimensional arrays"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Arrays — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Declaration and initialization",
+        "Sorting",
+        "Multidimensional arrays"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "C arrays",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-6",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Index and sort values"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Definition of array",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Neso Academy / https://www.youtube.com/watch?v=55l-aZ7_F24",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Learn how related values are stored and indexed."
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Functions",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Library and user-defined functions",
+        "Recursion",
+        "Declaration",
+        "Local and global variables",
+        "Array arguments",
+        "Passing by value and address"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Functions — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Library and user-defined functions",
+        "Recursion",
+        "Declaration",
+        "Local and global variables",
+        "Array arguments",
+        "Passing by value and address"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Pointers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Address and dereference",
+        "Pointer arithmetic",
+        "Arrays and pointers",
+        "Pointers to pointers",
+        "Strings and dynamic allocation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Pointers — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Address and dereference",
+        "Pointer arithmetic",
+        "Arrays and pointers",
+        "Pointers to pointers",
+        "Strings and dynamic allocation"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "C pointers",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-8",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Understand address and value"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Introduction to pointers in C",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Jenny’s Lectures CS IT / https://www.youtube.com/watch?v=IuDJeGqEZ3A",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        8
+      ],
+      "topics": [
+        "Understand the difference between an address and a value."
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Structures and unions",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-9",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Structure declarations",
+        "Arrays and nested structures",
+        "Passing structures",
+        "Unions",
+        "Pointers to structures"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Structures and unions — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-9",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Structure declarations",
+        "Arrays and nested structures",
+        "Passing structures",
+        "Unions",
+        "Pointers to structures"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Files and file handling",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-10",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        10
+      ],
+      "topics": [
+        "Opening and closing files",
+        "File modes",
+        "File input and output functions",
+        "Random access",
+        "Printing a file"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Files and file handling — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-10",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        10
+      ],
+      "topics": [
+        "Opening and closing files",
+        "File modes",
+        "File input and output functions",
+        "Random access",
+        "Printing a file"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Introduction to graphics",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-11",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        11
+      ],
+      "topics": [
+        "Graphics modes",
+        "Initialization and graphics functions"
+      ]
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Introduction to graphics — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / c-11",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        11
+      ],
+      "topics": [
+        "Graphics modes",
+        "Initialization and graphics functions"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "History of computers",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Early calculating devices",
+        "Abacus, Pascaline and Difference Engine",
+        "Turing machine, Colossus, ENIAC, UNIVAC, EDVAC",
+        "Generations, IBM, microprocessors, LSI and VLSI"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "History of computers — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Early calculating devices",
+        "Abacus, Pascaline and Difference Engine",
+        "Turing machine, Colossus, ENIAC, UNIVAC, EDVAC",
+        "Generations, IBM, microprocessors, LSI and VLSI"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Introduction to computer systems",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "topics": [
+        "Classification and architecture",
+        "Memory and storage",
+        "Input and output devices"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Introduction to computer systems — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "topics": [
+        "Classification and architecture",
+        "Memory and storage",
+        "Input and output devices"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer architecture",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-2",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "topics": [
+        "Explore CPU, memory and devices"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "The central processing unit",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Crash Course Computer Science / https://www.youtube.com/watch?v=FZGugFqdr60",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "topics": [
+        "Explore how the CPU processes instructions."
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer software",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Operating systems",
+        "Programming languages",
+        "Software characteristics and trends"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer software — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Operating systems",
+        "Programming languages",
+        "Software characteristics and trends"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Data and DBMS",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Data processing",
+        "Databases and database management systems"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Data and DBMS — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Data processing",
+        "Databases and database management systems"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Database explorer",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-4",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Filter table records"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "What is a database?",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "IBM Technology / https://www.youtube.com/watch?v=hRulZhTtUTg",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Learn why databases organize information."
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Telecommunications",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Networks",
+        "Communication systems",
+        "Distributed systems"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Telecommunications — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Networks",
+        "Communication systems",
+        "Distributed systems"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Network journey",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-5",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Follow a request to a server"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Computer networks",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Crash Course Computer Science / https://www.youtube.com/watch?v=3QhU9jd03a0",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Learn about packets, switches and how networks connect."
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Internet and intranet",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Internet and WWW",
+        "Electronic mail",
+        "Intranet"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Internet and intranet — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Internet and WWW",
+        "Electronic mail",
+        "Intranet"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Multimedia and virtual reality",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Multimedia elements and tools",
+        "Virtual reality"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Multimedia and virtual reality — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        9
+      ],
+      "topics": [
+        "Multimedia elements and tools",
+        "Virtual reality"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "New technologies in IT",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5,
+        6
+      ],
+      "topics": [
+        "E-commerce and hypermedia",
+        "Data warehouse and data mart",
+        "Data mining and OLAP"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "New technologies in IT — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-8",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5,
+        6
+      ],
+      "topics": [
+        "E-commerce and hypermedia",
+        "Data warehouse and data mart",
+        "Data mining and OLAP"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Applications of IT",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-9",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Business and industry",
+        "Home, education and entertainment",
+        "Science, medicine and engineering"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Applications of IT — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-9",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Business and industry",
+        "Home, education and entertainment",
+        "Science, medicine and engineering"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Information security",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-10",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Computer crime and cyber laws",
+        "Privacy",
+        "Information security"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
+      "name": "Information security — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / it-10",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Computer crime and cyber laws",
+        "Privacy",
+        "Information security"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Introduction to sociology",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Definition and evolution",
+        "Relationships with economics, political science and computer science",
+        "Applications of sociology"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Introduction to sociology — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Definition and evolution",
+        "Relationships with economics, political science and computer science",
+        "Applications of sociology"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "What is sociology?",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Crash Course Sociology / https://www.youtube.com/watch?v=YnCJU6PaCio",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Understand the subject and its basic perspective."
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Social and cultural change",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Innovation, invention, diffusion, discovery",
+        "Evolutionary, functional and conflict theories",
+        "Factors and resistance",
+        "Media, technology and consequences"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Social and cultural change — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Innovation, invention, diffusion, discovery",
+        "Evolutionary, functional and conflict theories",
+        "Factors and resistance",
+        "Media, technology and consequences"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Understanding development",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Definitions and approaches",
+        "Indicators",
+        "Developing countries",
+        "Planning and institutional roles"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Understanding development — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Definitions and approaches",
+        "Indicators",
+        "Developing countries",
+        "Planning and institutional roles"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Process of transformation",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Modernization",
+        "Globalization",
+        "Migration",
+        "E-governance and e-commerce"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Process of transformation — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-4",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        4
+      ],
+      "topics": [
+        "Modernization",
+        "Globalization",
+        "Migration",
+        "E-governance and e-commerce"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Nepali society and culture",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Historical development and demographics",
+        "Gender, caste and ethnicity",
+        "Integration and differentiation",
+        "Stratification, social problems and control"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Nepali society and culture — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-5",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Historical development and demographics",
+        "Gender, caste and ethnicity",
+        "Integration and differentiation",
+        "Stratification, social problems and control"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Ethical issues in IT",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Profession and code of conduct",
+        "Ethical dilemmas",
+        "Disciplinary action",
+        "Corporate social responsibility"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Ethical issues in IT — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-6",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Profession and code of conduct",
+        "Ethical dilemmas",
+        "Disciplinary action",
+        "Corporate social responsibility"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Ethical choices",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-6",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Practice a privacy dilemma"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Personally identifiable information (PII)",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Common Sense Education / https://www.youtube.com/watch?v=yZj5nmLYiW4",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Recognize why personal information needs protection."
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Emotional intelligence",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Self-awareness and self-management",
+        "Self-regulation, motivation and empathy",
+        "Domains and competencies",
+        "Emotional leadership",
+        "Understanding and managing emotions",
+        "Optimism and pessimism"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
+      "name": "Emotional intelligence — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / soc-7",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        7
+      ],
+      "topics": [
+        "Self-awareness and self-management",
+        "Self-regulation, motivation and empathy",
+        "Domains and competencies",
+        "Emotional leadership",
+        "Understanding and managing emotions",
+        "Optimism and pessimism"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Oral communication",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Effective speaking",
+        "Posture, gestures, voice and eye contact",
+        "Group discussions",
+        "Notice, agenda and minutes",
+        "Meetings",
+        "Technical talks and presentations"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Oral communication — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-1",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Effective speaking",
+        "Posture, gestures, voice and eye contact",
+        "Group discussions",
+        "Notice, agenda and minutes",
+        "Meetings",
+        "Technical talks and presentations"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Effective presentations",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "NPTEL / IIT / https://www.youtube.com/watch?v=M0jkrPkUbTg",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Prepare and deliver a clear presentation."
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Reading: intensive and extensive",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Intensive reading",
+        "Comprehension",
+        "Note-making and summaries",
+        "Contextual grammar",
+        "Extensive reading"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Reading: intensive and extensive — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-2",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Intensive reading",
+        "Comprehension",
+        "Note-making and summaries",
+        "Contextual grammar",
+        "Extensive reading"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Reading academic texts",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "University of Reading / https://www.youtube.com/watch?v=6pPqGH6PMcE",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        2
+      ],
+      "topics": [
+        "Practice purposeful, active academic reading."
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Writing",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Unity, coherence, conciseness and clarity",
+        "Descriptive and technical writing",
+        "Tables, charts and processes",
+        "Official and business letters",
+        "Applications and résumé",
+        "Proposals and reports"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Writing — quiz and written exercise",
+      "path": "src/curriculum.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-3",
+      "status": "Requires academic review",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Unity, coherence, conciseness and clarity",
+        "Descriptive and technical writing",
+        "Tables, charts and processes",
+        "Official and business letters",
+        "Applications and résumé",
+        "Proposals and reports"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Writing studio",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "LearnNova local catalog / comm-3",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Rewrite a vague message"
+      ]
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Writing professional emails",
+      "path": "src/learningResources.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "NC State CCEE / https://www.youtube.com/watch?v=H_6pgDknY6k",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Use a clear subject, purpose and respectful request."
+      ]
+    }
+  ]
+}

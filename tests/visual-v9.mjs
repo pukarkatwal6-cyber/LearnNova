@@ -50,6 +50,20 @@ try{
      await nav('Home')
     }
     if(label==='Courses'){
+     for(let i=0;i<5;i++){
+      await page.locator('.course-line').nth(i).click()
+      const guide=page.locator('.course-guide')
+      await guide.locator('summary').first().click()
+      await guide.locator('.guide-unit > summary').first().click()
+      const first=guide.locator('.guide-check').first()
+      await first.locator('summary').click()
+      await first.getByRole('radio').first().check()
+      await first.getByRole('button',{name:'Try again'}).waitFor()
+      await check('guide-'+i,width===1440||width===390)
+      await first.getByRole('button',{name:'Try again'}).click()
+      assert.equal(await first.locator('input:checked').count(),0)
+      await nav('Courses')
+     }
      await page.locator('.course-line').nth(1).click()
      await check('subject',width===1440||width===390)
      await page.locator('.unit-row').first().click()

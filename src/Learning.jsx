@@ -3,6 +3,7 @@ import {useSaved} from './Workspaces.jsx'
 import React,{useState} from 'react'
 import {ArrowRight,BookOpen,Calculator,Check,ChevronRight,Code2,FileText,FlaskConical,MessagesSquare,Monitor,Play,Search,Sprout,Users,CalendarDays,Target,Clock,Brain,GraduationCap,Layers,NotebookPen} from 'lucide-react'
 import {subjects,foundations} from './curriculum.js'
+import CourseGuide from './CourseGuide.jsx'
 
 const icons={c:Code2,math:Calculator,it:Monitor,comm:MessagesSquare,soc:Users,foundation:Sprout}
 export function Meter({value,label='Completion'}){
@@ -81,6 +82,7 @@ export function Subject({s,p,go,lesson,labs}){
     <Jump icon={Layers} onClick={()=>go('subjects')}>All subjects</Jump>
    </div>
   </div>
+  <CourseGuide key={s.id} subject={s.id} open={lesson}/>
   <div className="shelf"><h2>Course units</h2><span className="tag">{s.lab}</span></div>
   <div className="unit-grid">{s.units.map((u,i)=><button key={i} className="unit-row" onClick={()=>lesson(id(i))}>
     <span className="shelf"><b className="tag">{p.completed[id(i)]?<Check size={16}/>:null}Unit {i+1}</b>{u.lab&&<FlaskConical size={19}/>}<ChevronRight className="round-arrow"/></span>

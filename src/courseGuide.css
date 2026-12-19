@@ -1,0 +1,9 @@
+.course-guide { margin-block:1rem; overflow-wrap:anywhere; color:var(--ink) }
+.course-guide summary { cursor:pointer; font-weight:700; padding:.8rem .25rem; color:var(--green) }
+.guide-unit { border-top:1px solid var(--border) }
+.guide-check { background:var(--panel-soft); padding:1rem; border-radius:1rem; margin:.6rem 0 }
+.guide-check fieldset { min-width:0; border:0; padding:0; margin:.5rem 0 }
+.guide-check legend { font-weight:600; max-width:100% }
+.guide-check label { display:flex; align-items:center; gap:.6rem; min-height:44px; cursor:pointer }
+.guide-check input[type=radio] { width:1.15rem; height:1.15rem; flex:none; accent-color:var(--green) }
+.guide-check button { white-space:normal; max-width:100%; height:auto; min-height:44px }
