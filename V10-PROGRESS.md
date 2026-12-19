@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Protected owner save after 8b2141f
+
+The reported owner stage follows the accepted password update, fresh sign-in, verified owner role and global logout. Windows ACL copying reproduced access denied (5) on an empty file. The original role file remained user-only and passed an exclusive-open check. New files are created with a protected current-user-only DACL. The local preflight and separate Windows fixture passed, including intentional locking and stale-content refusal. 58 tests passed and the static release scan passed. Owner-only verification is available without a second rotation. Hosted audit confirmation, operator recovery, subsequent roles and backup gates still pending. No hosted accounts contacted during this fix.
+
 ## Windows recovery prompts after 4b9ab8c
 
 The configured reference loads once and production exclusion passed. The original prompt required a byte-identical raw reference. The historical exit cause at the owner UUID could not be reconstructed. The new flow validates each field immediately and the operator can retry input before authorization. Windows PowerShell pseudo-terminal rehearsal passed with four synthetic accounts including malformed reference and UUID recovery. Simulated input checks cover Windows newlines, bracketed paste, masking, Ctrl+C, mismatches and explicit confirmation. The actual clipboard was not read. All 57 tests passed. No live recovery or hosted sign-in performed. Real staging incident and backup holds remain in force.

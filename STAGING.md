@@ -88,6 +88,17 @@ The project prompt accepts the exact lowercase 20-character reference or its HTT
 4. A full run invokes the hosted verification script. After a partial run, finish all four accounts before running npm.cmd run test:hosted. Verify the resulting authorization checks and sign-out status. The hosted test itself revokes only the temporary sessions it creates.
 5. Check the staging Auth audit logs for password updates and logout events for each user. Investigate unfamiliar activity and monitor through the configured access-token expiry window. A successful global logout invalidates refresh sessions, but existing access tokens may be usable until expiry. Record only role, UTC time and pass/fail in a private incident log.
 
+### Owner recovery after a protected local save failure
+
+In this workflow the protected local save stage follows a successful sign-in, expected UUID and super_admin role, and accepted global logout. A failed save does not reverse a hosted change. Check the staging Auth log for user_updated_password and logout at the time of the attempt. Keep the newly accepted password in your manager. Do not repeat rotate.
+
+1. Close the role file without saving stale editor contents. Stop any other recovery utility. Run node staging/recover-accounts.mjs --check-save from a private Windows PowerShell terminal. This checks local permissions, file sharing and replacement of two synthetic siblings only. It does not access the network or replace the real role file.
+2. Run node staging/recover-accounts.mjs --verify-owner. Enter the existing staging reference, owner UUID and the same newly accepted password twice. This path cannot request an administrator update. It validates a fresh sign-in, identity and super_admin role, calls global logout, then updates the owner field and checks the protected local file. It exits before other roles or hosted suite execution. Never provide a server key in this mode.
+3. If the new password is already present, cancel and check the entry with node staging/compare-local.mjs owner. Do not choose a different password to force a retry. For access or lock errors, close applications holding handles and rerun --check-save. Never grant wider access or delete the original.
+4. Only after owner recovery succeeds, use the normal recovery mode and skip owner when completing other authorized rotations. Run npm.cmd run test:hosted only after all four compromised passwords have been replaced.
+
+Windows regression test: node tests/protected-save-windows.mjs runs with synthetic credentials under .v8-check. It checks lock denial, stale-file refusal and same-directory replacement followed by ACL and content verification.
+
 ### Troubleshoot a failed sign-in
 
 An HTTP 400 invalid-credentials result comes from staging authentication before the role check. A health, browser, account navigation or form failure happens before authentication. A role, dashboard, help or route failure after authentication is separate. The hosted test signs out only its own test session. Never infer global revocation from it.

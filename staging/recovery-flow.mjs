@@ -9,7 +9,7 @@ export function reference(value){
  return match?.[1]||match?.[2]
 }
 
-export async function recover({ask,log,stage,url,read,save,makeAdmin,makeAuth}){
+export async function recover({ownerOnly=false,ask,log,stage,url,read,save,makeAdmin,makeAuth}){
  const original=Object.values(roleFields(read()))
  const expected=new URL(url).hostname.split('.')[0]
  let admin,count=0
@@ -28,10 +28,10 @@ export async function recover({ask,log,stage,url,read,save,makeAdmin,makeAuth}){
   break
  }
  log('Staging reference matched. Production excluded.')
- for(const role of accounts){
+ for(const role of ownerOnly?['owner']:accounts){
   const at=name=>stage(role+' / '+name)
   at('mode selection')
-  const mode=(await field(role+' mode [rotate / verify / skip]:',
+  const mode=ownerOnly?'verify':(await field(role+' mode [rotate / verify / skip]:',
    v=>['rotate','verify','skip'].includes(v.trim().toLowerCase()),'Type rotate, verify or skip.')).trim().toLowerCase()
   if(mode==='skip')continue
   at('user ID')

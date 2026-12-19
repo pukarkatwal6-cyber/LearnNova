@@ -1,50 +1,32 @@
 // Interactive Windows operator tool. No credentials in arguments, browser or output.
 import {terminal,InputError} from './recovery-input.mjs'
 import {recover} from './recovery-flow.mjs'
-import {execFileSync,spawnSync} from 'node:child_process'
-import {randomUUID} from 'node:crypto'
-import {readFileSync,renameSync,openSync,writeFileSync,closeSync,fsyncSync,lstatSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {preflight,read,save} from './protected-save.mjs'
 import {fileURLToPath} from 'node:url'
 import {createClient} from '@supabase/supabase-js'
 import {load} from './config.mjs'
 
-const file='.env.staging.roles.local'
-const read=()=>readFileSync(file,'utf8')
 const check=value=>{if(!value)throw Error('Stopped')}
-function local(script,...args){
- execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-File','staging/'+script+'.ps1',...args],
-  {windowsHide:true,stdio:'ignore'})
-}
-function save(raw,next){
- local('check-local')
- check(read()===raw)
- const nonce=randomUUID()
- local('private-temp',nonce)
- const tmp='.env.staging.roles.'+nonce+'.local'
- const stat=lstatSync(tmp)
- check(stat.isFile()&&stat.size===0&&stat.nlink===1)
- const fd=openSync(tmp,'r+')
- try{writeFileSync(fd,next,'utf8');fsyncSync(fd)}finally{closeSync(fd)}
- check(readFileSync(tmp,'utf8')===next&&read()===raw)
- renameSync(tmp,file)
- local('check-local')
- check(read()===next)
-}
-
+const ownerOnly=process.argv[2]==='--verify-owner'
+const probeOnly=process.argv[2]==='--check-save'
 let phase='terminal and staging safeguards',input,status
 try{
  process.chdir(fileURLToPath(new URL('../',import.meta.url)))
- if(process.platform!=='win32'||process.argv.length!==2)throw new InputError('Run node staging/recover-accounts.mjs in an interactive Windows terminal with no arguments.')
+ if(process.platform!=='win32'||!(process.argv.length===2||process.argv.length===3&&(ownerOnly||probeOnly)))throw new InputError('Run node staging/recover-accounts.mjs in an interactive Windows terminal with no arguments, --check-save or --verify-owner.')
  if(process.env.DEBUG||process.env.PWDEBUG||process.env.NODE_DEBUG||process.env.NODE_OPTIONS||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')
   throw new InputError('Debug output or unsafe runtime settings detected. Use a clean Windows terminal.')
  phase='staging configuration'
  const {url,key}=load()
  phase='private role-file check'
- local('check-local')
+ preflight()
+ console.log('Private ACL, exclusive access and atomic save probe passed.')
+ if(probeOnly)process.exit(0)
  input=terminal()
  console.log('Staging recovery. Reference, mode and final confirmation are visible. All other entries are masked.')
  console.log('Paste one field at a time with Ctrl+Shift+V or right-click, then Enter. Ctrl+C cancels.')
- console.log('rotate changes a password after confirmation. verify checks an already changed password. skip leaves the account untouched.')
+ if(ownerOnly)console.log('Owner verification only. No password updates, admin key or other account checks. A successful login is followed by global logout and local save.')
+ else console.log('rotate changes a password after confirmation. verify checks an already changed password. skip leaves the account untouched.')
  const options={auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
   global:{fetch:async(resource,init)=>{
    const address=new URL(typeof resource==='string'?resource:resource.url||resource)
@@ -53,7 +35,7 @@ try{
    status=response.status
    return response
   }}}
- const complete=await recover({ask:input.ask,log:line=>console.log(line),url,read,save,
+ const complete=await recover({ownerOnly,ask:input.ask,log:line=>console.log(line),url,read,save,
   stage:name=>{phase=name;status=undefined},
   makeAdmin(secret){
    const api=createClient(url,secret,options).auth.admin
@@ -81,7 +63,8 @@ try{
  })
  input.close()
  input=null
- if(complete){
+ if(ownerOnly)console.log('Owner verified and saved. No other role was contacted.')
+ else if(complete){
   phase='hosted verification'
   console.log('Running fresh V10 authentication and access tests.')
   const result=spawnSync(process.execPath,['tests/hosted-v9.mjs'],{stdio:'inherit',windowsHide:true})
@@ -98,6 +81,7 @@ try{
   'server role':'Check the server role assignment privately. No role was changed.'
  }
  const detail=error instanceof InputError?error.message:help[phase.split(' / ').at(-1)]||'Check the stage above. Review Auth events before retrying a change.'
+ if(phase.endsWith('/ protected local save'))console.error('Hosted sign-in, identity, role and global logout succeeded before this local error. Do not rotate again.')
  console.error('Stopped at',phase,status?'HTTP '+status:'',detail)
  process.exitCode=1
 }finally{input?.close()}
