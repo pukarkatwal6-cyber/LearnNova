@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Account recovery after 4beb55b
+
+All four staging passwords require fresh rotation. Do not test the exposed credentials. STAGING.md documents the interactive, staging-only operator workflow for identity checks, explicit per-role confirmation, fresh authentication, global logout, protected file replacement and hosted retest. 53 local tests passed. Build and 75-file release scan passed. Windows synthetic file replacement retained one private access rule. Hosted rotation, audit evidence, session expiry and fresh hosted results still require operator verification. Keep recovery and migration holds in place.
+
 ## Staging authentication after b93038a
 
 Port 4178 initially refused connections outside and inside the sandbox. The hosted test now builds a dedicated loopback instance, checks its health, distinguishes sign-in, server role, page and logout failures, and resolves V10 manual links. One hosted run accepted the teacher and verified role, dashboard, wrong-route denial and test-session logout. Three other roles returned invalid credentials before authorization. Parsing and private ACL checks passed. Actual password-change audit events and global session revocations remain unverified. Do not retry unchanged credentials. See STAGING.md.

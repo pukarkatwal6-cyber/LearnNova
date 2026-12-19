@@ -72,6 +72,18 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
 4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
 
+### Recover four exposed staging passwords
+
+Use a trusted private Windows terminal. Close the role file in every editor first to prevent stale saves. Restrict any leaked screenshots, review staging Auth logs and confirm the project, user IDs and expected test identities. Use the existing administrator session with MFA where available. Never post values, private logs or screenshots.
+
+Run node staging/recover-accounts.mjs from the repository root. The terminal hides each entry, including confirmations. Compare the staging reference with the dashboard before entering it. The helper excludes the configured production project. It uses only the four fixed test identities. It does not create or delete accounts, change claims, grant permissions or execute migrations.
+
+1. For each role, beginning with owner, choose rotate. Use only the existing staging server secret in the masked local prompt. Do not enter it in a browser, chat, dotenv file, command argument or frontend build. If an authorized staging secret is unavailable, stop and use your organization’s approved administrator recovery process.
+2. Copy that existing user’s UUID from Authentication → Users. Generate a new random password in a password manager for that role. Use 32 random characters from uppercase, lowercase, digits and supported punctuation such as ! or +. Enter it twice. Check the role before typing the per-account confirmation. The update changes only the password. See [Supabase admin update](https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid).
+3. The helper checks a fresh login and the server-reported role, requests global logout, then replaces just the matching field in the restricted local file. The server update and local write are separate. If interrupted, inspect the audit events before doing anything else. Keep the new value in your manager. If the remote update succeeded but the local file did not change, use verify with that new value. Verify never changes a hosted password but performs sign-in and global logout. Use skip only for previously completed accounts.
+4. A full run invokes the hosted verification script. After a partial run, finish all four accounts before running npm.cmd run test:hosted. Verify the resulting authorization checks and sign-out status. The hosted test itself revokes only the temporary sessions it creates.
+5. Check the staging Auth audit logs for password updates and logout events for each user. Investigate unfamiliar activity and monitor through the configured access-token expiry window. A successful global logout invalidates refresh sessions, but existing access tokens may be usable until expiry. Record only role, UTC time and pass/fail in a private incident log.
+
 ### Troubleshoot a failed sign-in
 
 An HTTP 400 invalid-credentials result comes from staging authentication before the role check. A health, browser, account navigation or form failure happens before authentication. A role, dashboard, help or route failure after authentication is separate. The hosted test signs out only its own test session. Never infer global revocation from it.
