@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Five-subject preview after 498329f
+
+46 automated tests passed. Production build, browser, simulated portal and visual suites (two themes, four widths), registry and matrix checks passed. Local dist scan across 75 files found no selected secret markers or staging revoke control. Added a fourth family per subject, bounded duplicate reduction, missed-topic suggestions and offline SUK guidance. Live provider remains on hold. V10-RELEASE.md covers operator actions, rollout and rollback. No staging migration requested, staging access and recovery evidence outstanding. Preserve unrelated tatus.
+
 ## Accelerated preview starting at 4cbb4a3 on learnnova-v10
 
 December 19, 2026, 22:00 Nepal target. Baseline and revised build plus 45 tests passed. Curriculum migration now requires PostgreSQL 15+ and derives normalized revision-scoped unit, topic, subtopic, concept, lesson, check and learner evidence rows. Synthetic future subject tests cover private alternative keys, replay, rollback and suspended access. Existing draft keys remain valid. Exact checks are case sensitive. Delayed checks signal repeated success only. Reflections are ungraded. No verified mastery claim.

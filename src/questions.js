@@ -77,6 +77,53 @@ add('comm','Subject agreement',(i,a,b,hard)=>{
  'The head noun “'+head+'” takes “'+(plural?'are':'is')+'”.',
  '“The list of changes is short.” The subject is list. Changes belongs to the modifying phrase.',Math.floor(i/2))
 })
+add('c','Pointer offsets',(i,a,b,hard)=>{
+ const cells=[a,b,a+b,a+2*b]
+ const offset=1+i%3
+ return number('int x[] = {'+cells.join(', ')+'};\nint *p = x;\nWhat value does '+(hard?'*(p + '+offset+') - *p':'*(p + '+offset+')')+' produce?',
+ cells[offset]-(hard?a:0),'A pointer increment advances by one element of the pointed-to type.',
+ 'p points at x[0]. Moving '+offset+' elements reaches x['+offset+'] = '+cells[offset]+(hard?'. Subtract x[0] = '+a+' to obtain '+(cells[offset]-a):'')+'.',
+ 'A sensor buffer {8, 11, 17} starts at p. *(p + 2) reads 17. The change since the first reading is 17 − 8 = 9. Never dereference past the final element.')
+})
+add('math','Area under a line',(i,a,b,hard)=>{
+ const start=hard?b:0,end=start+2+i%9
+ const value=(end-start)*(2*a+start+end)/2
+ return number('Find the area under y = x + '+a+' between x = '+start+' and x = '+end+'.',value,
+ 'The line is positive here. Sketch the two endpoint heights and a trapezoid.',
+ 'Heights are '+(start+a)+' and '+(end+a)+'. Average them and multiply by width '+(end-start)+' to obtain '+value+'.',
+ 'A rate increases linearly from 3 to 7 litres per minute over two minutes. The average rate is 5, so the accumulated volume is 10 litres. Integration gives the same result.')
+})
+add('it','Hardware bottlenecks',(i,a,b,hard)=>{
+ const j=i%3
+ return choice('On a lab computer, '+['memory is full and the disk is busy paging','a calculation keeps all CPU cores busy with spare memory','local files open quickly but the network link is saturated'][j]+'. '+(hard?'Storage has free capacity. ':'')+'Which resource should you investigate first?',
+ ['RAM capacity','Processor time','Network bandwidth'],j,'Look for the resource at its limit, then check whether another component caused the symptom.',
+ ['Paging moves memory pages to storage. Check the working set before adding RAM.','A compute-bound task may benefit from less work per iteration. Profile it first.','A busy link can delay remote transfers even when the local disk is fast.'][j],
+ 'A slow spreadsheet with repeated page faults may need more working memory. Compare memory use before and after closing another application, holding the workbook constant.',Math.floor(i/2))
+})
+add('soc','Access and inclusion',(i,a,b,hard)=>{
+ const service=['course registration','library renewal','scholarship applications','attendance appeals'][i%4]
+ return {prompt:'A campus moves '+service+' online. '+a+' respondents share a device and '+b+' report unreliable connectivity. Groups may overlap. Propose an inclusive process.'+(hard?' Defend a trade-off between staff workload and access.':''),criteria:['Distinguish access to a device from reliable use','Avoid double-counting respondents','Name an alternative channel and a measurable outcome'],
+ example:'A kiosk can improve device access yet exclude commuters if it closes early. Test evening access and compare completion rates by travel distance.',
+ solution:'Keep an assisted desk for '+service+' and permit offline forms. Ask how many people face both barriers before adding counts. Compare successful completion rates across channels and check whether waiting times increase.'}
+})
+add('comm','Briefing an audience',(i,a,b,hard)=>{
+ const topic=['a room change','a revised reading list','a workshop delay','a lab booking change'][i%4]
+ return {prompt:'Prepare a '+(hard?30:60)+'-second spoken briefing about '+topic+' for '+a+' new students. Include one action and a way to confirm understanding.',
+ criteria:['Lead with the change and its effect','Give an actionable instruction in plain language','Rehearse aloud with a timer and check comprehension'],
+ example:'“Today’s tutorial moves to Room 4. Follow the blue signs before 10. Which room will you go to?” The last question reveals misunderstandings.',
+ solution:'For '+topic+', explain what changed, when it takes effect, and what listeners should do next. Ask someone to repeat the next step. Written self-review cannot assess delivery.'}
+})
+export function nextSeed(subject,family,level,recent,current){
+ const prompt=i=>question(subject,family,level,i).prompt
+ const seen=new Set([prompt(current),...recent.slice(0,10).map(e=>prompt(e.seed))])
+ const first=recent.reduce((max,x)=>Math.max(max,x.seed),current)+1
+ let fallback=first
+ for(let i=first;i<first+64;i++){
+  if(!seen.has(prompt(i)))return i
+  if(prompt(i)!==prompt(current)&&prompt(fallback)===prompt(current))fallback=i
+ }
+ return fallback
+}
 export function question(subject,family,level,seed){
  const hard=level==='challenge'
  const a=5+seed%(hard?10000:30),b=2+Math.floor(seed/3)%(hard?97:7)

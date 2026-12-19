@@ -24,7 +24,7 @@ export function MathText({text}){
  catch{return part}
  })
 }
-export default function Tutor({session,lesson,documentId,go}){
+export default function Tutor({session,lesson,documentId,go,context}){
  const [busy,set]=useState(false),[reply,show]=useState(null)
  async function submit(e){
  e.preventDefault()
@@ -34,9 +34,10 @@ export default function Tutor({session,lesson,documentId,go}){
  try{show(await ask(values))}catch(e){show({error:e.message})}finally{set(false)}
  }
  return <div className={documentId?'':'tutor-room'}><section className="panel ln vtutor" aria-busy={busy}><h2><Sparkles/>SUK AI Tutor</h2>
+ {context?.example&&<section><h3>{context.topic}</h3><p>{context.example}</p><p>Offline study guide. Explain the first step in your own words, then apply it to a different example.</p></section>}
  {documentId?<p>Your question and matching excerpts from this file go to Gemini. Leave out personal information.</p>:<p>Verified students and authorized staff can ask about a study library lesson. Include the course topic in English for better matches. Questions go to Gemini. Leave out personal information.</p>}
  {!session?<button onClick={()=>go('account')}>Sign in to ask a question</button>:<form onSubmit={submit}>
- {!documentId&&<select name="subject" aria-label="Course">{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}<option value="foundation">Foundations</option></select>}
+ {!documentId&&<select defaultValue={context?.subject} name="subject" aria-label="Course">{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}<option value="foundation">Foundations</option></select>}
  <select name="language" aria-label="Answer language"><option>English</option><option>Nepali</option><option>Hindi</option></select>
  <textarea placeholder="What would you like to understand?" name="question" required maxLength={1500} rows={4} aria-label="Question"/>
  <button disabled={busy}>{busy?'Reading lessons…':'Ask SUK AI'}</button></form>}

@@ -140,7 +140,7 @@ export function Subject({uid,s,p,go,lesson,labs}){
    </div>
   </div>
   <CourseGuide key={s.id} subject={s.id} open={lesson}/>
-  <PracticeEngine key={'practice-'+uid+s.id} uid={uid} subject={s.id}/>
+  <PracticeEngine go={go} key={'practice-'+uid+s.id} uid={uid} subject={s.id}/>
   <div className="shelf"><h2>Course units</h2><span className="tag">{s.lab}</span></div>
   <div className="unit-grid">{s.units.map((u,i)=><button key={i} className="unit-row" onClick={()=>lesson(id(i))}>
     <span className="shelf"><b className="tag">{p.completed[id(i)]?<Check size={16}/>:null}Unit {i+1}</b>{u.lab&&<FlaskConical size={19}/>}<ChevronRight className="round-arrow"/></span>

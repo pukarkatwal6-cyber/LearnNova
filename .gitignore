@@ -10,6 +10,7 @@ backend/local-data.json
 
 # Keep database archives and local exports out of source control
 *.backup
+*.backup.inventory.json
 *.dump
 *.sql.gz
 *.pgpass

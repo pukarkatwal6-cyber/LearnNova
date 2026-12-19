@@ -145,7 +145,7 @@ function App({session,recover,recovery}){
  return <Frame {...frame}>
  {["help","welcome"].includes(page)&&<Guide {...{role,go,destination}} manual={page==="help"}/>}
  {page==="home"&&<Dashboard {...{role,session,p,P,go,lesson,subject,done,next,localSaved}}/>}
- {page==="suk"&&<Tutor go={go} session={session} lesson={lesson}/>}
+ {page==="suk"&&<Tutor context={selection} go={go} session={session} lesson={lesson}/>}
  {page==="campus"&&<Campus session={session} go={go} selection={selection}/>}
  {page==='desk'&&<StudyDesk p={p} next={next} done={done} totalXP={totalXP} mastery={mastery} openSubject={subject} openLesson={lesson} go={go}/>}
  {page==="subjects"&&<Courses uid={uid} p={p} openSubject={subject} go={go}/>}

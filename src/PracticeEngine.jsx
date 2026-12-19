@@ -1,9 +1,9 @@
 import React,{useState} from 'react'
-import {catalog,question,assess} from './questions.js'
+import {catalog,question,assess,nextSeed} from './questions.js'
 import {summarize} from './attempts.js'
 import {useAttempts} from './useAttempts.js'
 
-export default function PracticeEngine({subject,uid}){
+export default function PracticeEngine({subject,uid,go}){
  const [index,setIndex]=useState(0)
  const [answer,setAnswer]=useState('')
  const [attempts,setAttempts]=useState(0)
@@ -16,6 +16,10 @@ export default function PracticeEngine({subject,uid}){
  if(!catalog[subject])return null
  const task=question(subject,family,level,index)
  const recent=history.filter(x=>x.family===family&&x.level===level)
+ const weak=catalog[subject].flatMap(({name},f)=>['guided','challenge'].map(mode=>{
+  const summary=summarize(history.filter(x=>x.family===f&&x.level===mode))
+  return {name,f,mode,...summary}
+ })).filter(x=>x.pending.length&&(x.f!==family||x.mode!==level)).sort((a,b)=>b.pending.length-a.pending.length)[0]
  const {pending,passed,due}=summarize(recent)
  function load(i){
   setIndex(i);setAnswer('');finish(false);setAttempts(0)
@@ -35,6 +39,9 @@ export default function PracticeEngine({subject,uid}){
  return <details className="panel course-guide">
   <summary>Supplementary practice</summary>
   <p>Original exercises · no course credit · {status}</p>
+  {weak&&<button className="secondary" onClick={()=>{choose(weak.f);difficulty(weak.mode);setMisses([]);load(weak.pending[0].seed)}}>
+   Review {weak.name} · {weak.pending.length} missed
+  </button>}
   <label>Practice focus<select value={family} onChange={e=>{choose(+e.target.value);setMisses([]);load(0)}}>
    {catalog[subject].map(({name},i)=><option key={name} value={i}>{name}</option>)}
   </select></label>
@@ -50,6 +57,11 @@ export default function PracticeEngine({subject,uid}){
   </details>}
   <div className="guide-check" key={index}>
    <p style={{whiteSpace:'pre-wrap'}}>{task.prompt}</p>
+   <details key={family+level+index}><summary>Study guidance</summary>
+    <p>{task.hint||task.criteria[0]}</p>
+    <details><summary>Apply the idea</summary><p>{task.example}</p></details>
+    <button className="secondary" onClick={()=>go('suk',{subject,topic:catalog[subject][family].name,example:task.example})}>Open SUK study guide</button>
+   </details>
    <label>Your response
     {task.options?<select disabled={done} value={answer} onChange={e=>setAnswer(e.target.value)}>
      <option value="">Choose an answer</option>{task.options.map(o=><option key={o}>{o}</option>)}
@@ -64,7 +76,7 @@ export default function PracticeEngine({subject,uid}){
     {!done&&attempts>1&&<details><summary>Show reasoning</summary>{task.solution}</details>}
    </div>
    {done&&task.criteria&&<button className="secondary" onClick={()=>finish(false)}>Revise response</button>}
-   <button className="secondary" onClick={()=>load(recent.reduce((n,x)=>Math.max(n,x.seed),index)+1)}>Next exercise</button>
+   <button className="secondary" onClick={()=>load(nextSeed(subject,family,level,recent,index))}>Next exercise</button>
    {misses.some(x=>x!==index)&&<button className="secondary" onClick={()=>load(misses.find(x=>x!==index))}>Retry a missed exercise</button>}
   </div>
  </details>
