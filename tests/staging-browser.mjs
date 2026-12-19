@@ -29,6 +29,7 @@ try {
         }
       }
     }
+    let revoked=false
     const stored=new Set()
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
@@ -56,6 +57,11 @@ try {
           token_type:'bearer', expires_in:3600})
       }
       if (req.headers().authorization !== 'Bearer ' + token) return respond({},401)
+      if(path==='/auth/v1/user'&&req.method()==='PUT')return respond(user)
+      if(path==='/auth/v1/logout'){
+        revoked=url.searchParams.get('scope')==='global'
+        return respond({})
+      }
       if(path.startsWith('/storage/v1/object/')){
         const name=path.split('/ln-campus/')[1]
         if(req.method()==='POST'){
@@ -212,6 +218,17 @@ try {
       await page.goto(origin + '/#/' + (role === 'owner' ? 'admin' : 'super-admin'))
       await page.getByRole('heading',{name:'Access denied'}).waitFor()
       await capture('denied')
+      await page.goto(origin+'/#/study')
+      await page.getByRole('button',{name:'Account & backup'}).click()
+      await page.getByLabel('New password').fill('synthetic-replacement')
+      await page.getByRole('button',{name:'Update password'}).click()
+      await page.getByText('Password updated.',{exact:true}).waitFor()
+      await page.getByRole('button',{name:'Revoke all staging sessions'}).click()
+      await page.getByRole('dialog').getByText('Continue',{exact:true}).click()
+      await page.getByRole('button',{name:'Revoke all staging sessions'}).waitFor({state:'detached'})
+      await page.getByRole('button',{name:'Account & backup'}).click()
+      await page.locator('input[type=email]').waitFor()
+      assert.equal(revoked,true)
       assert.deepEqual(errors,[])
       console.log(role, 'sign-in UI, scoped portal and wrong-route denial passed')
     } catch(e) {

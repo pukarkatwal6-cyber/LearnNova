@@ -2,6 +2,12 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Accelerated preview starting at 4cbb4a3 on learnnova-v10
+
+December 19, 2026, 22:00 Nepal target. Baseline and revised build plus 45 tests passed. Curriculum migration now requires PostgreSQL 15+ and derives normalized revision-scoped unit, topic, subtopic, concept, lesson, check and learner evidence rows. Synthetic future subject tests cover private alternative keys, replay, rollback and suspended access. Existing draft keys remain valid. Exact checks are case sensitive. Delayed checks signal repeated success only. Reflections are ungraded. No verified mastery claim.
+
+Staging-only password update and global logout simulated across four roles. Private role ACL and Git ignore checked. No hosted sign-in or password changes by the agent. Legacy archive check passed. New synthetic PostgreSQL rehearsal passed with both V10 migrations and separate Storage metadata inspection. Actual staging credentials, backup, file-byte recovery and isolated hosted restore remain pending. No remote migration or deployment. See STAGING.md.
+
 ## Personal progress after bb817c8
 
 Local verification on learnnova-v10. 45 tests passed, 0 failed (36 baseline, 37 after curriculum, 42 after practice). Build, registry, matrix, browser, four portal roles and visual navigation at four widths in both themes passed. Browser suites exercised default flags. Final cache handling and summary changes covered by the final unit/build run. No hosted verification, SQL, environment edits, deployment or push.

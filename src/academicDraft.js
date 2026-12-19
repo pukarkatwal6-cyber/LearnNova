@@ -25,7 +25,12 @@ export function validateDraft(raw,group){
  if(!Array.isArray(doc.lessons)||!doc.lessons.length||doc.lessons.length>100)throw Error('Include 1 to 100 lessons.')
  const ids=new Set()
  const lessons=doc.lessons.map(item=>{
-  const entry=fields(item,['id',...lessonFields])
+  const entry=fields(item,['id',...lessonFields],['id',...lessonFields,'accepted'])
+  if(Object.hasOwn(item,'accepted')){
+   const a=item.accepted
+   if(typeof a!=='string'||a.length>1000||a.split('|').length>10||a.split('|').some(x=>!x.trim()||x.trim().length>200))throw Error('Enter up to ten exact answers separated by |.')
+   entry.accepted=a
+  }
   if(!/^[\w-]{1,80}$/.test(entry.id)||ids.has(entry.id))throw Error('Invalid or repeated lesson ID.')
   ids.add(entry.id)
   return entry

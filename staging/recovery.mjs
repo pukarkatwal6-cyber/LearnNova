@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:net'
 import assert from 'node:assert/strict'
+import {inspect} from './inventory.mjs'
 import { bundle } from './bundle.mjs'
 
 // Use only a newly initialized, password-protected loopback cluster.
@@ -63,11 +64,18 @@ try {
     cluster.replaceAll('\\','/').toLowerCase())
   query('postgres', 'create database fixture; create database recovered;')
   query('fixture', readFileSync('staging/mock.sql','utf8') + '\n' + await bundle())
+  query('fixture',readFileSync('database/v9-campus.sql','utf8'))
+  for(const name of ['curriculum','practice'])query('fixture',readFileSync('database/v10-'+name+'.sql','utf8'))
+  query('fixture',"insert into storage.objects(bucket_id,name) select id,'synthetic/fixture.txt' from storage.buckets limit 1")
   const original = verify('fixture')
   assert.match(original.replaceAll('\r',''), /^4\n[1-9]\d*\n[1-9]\d*\n\w+\nstudent\|Demo learner\nDemo calculus\n2\|0$/)
   run('pg_dump', ['-Fc', '-f', file, 'fixture'])
+  const manifest=await inspect(file,bin)
+  assert.ok(manifest.objects.some(x=>x.name==='synthetic/fixture.txt'))
   run('pg_restore', ['--exit-on-error', '--single-transaction', '-d', 'recovered', file])
   assert.equal(verify('recovered'), original)
+  assert.equal(query('recovered',"select count(*) from storage.objects where name='synthetic/fixture.txt'"),'1')
+  assert.equal(query('recovered',"select count(*) from ln_outline cross join ln_practice_events"),'0')
   console.log('Verified synthetic PostgreSQL dump and restore, progress, policies, membership digest, audit counts and scoped views')
 } finally {
   run('pg_ctl', [...options, '-m', 'fast', '-w', 'stop'])

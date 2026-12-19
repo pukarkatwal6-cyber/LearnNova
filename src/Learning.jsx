@@ -36,6 +36,31 @@ export function CourseGrid({p,openSubject,list=subjects,detail=false,saved={},to
   {detail&&<span className="open-course">Open <ArrowRight size={17}/></span>}</button></article>
  })}</div>
 }
+function AssignedCheck({snapshot,lesson}){
+ const [response,set]=useState('')
+ const [busy,lock]=useState(false)
+ const [message,say]=useState('')
+ const [token,renew]=useState(()=>crypto.randomUUID())
+ async function submit(){
+  lock(true)
+  try{
+   const {data,error}=await supabase.rpc('ln_submit_check',{sid:snapshot,lid:lesson.id,token,response})
+   if(error)throw error
+   say(data===null?'Reflection recorded. Compare your work with the criteria.':data?'Correct. Return tomorrow for a delayed check.':'Review the example and try again.')
+   renew(crypto.randomUUID())
+  }catch{say('Save unconfirmed. Retry the same response or refresh assignments.')}
+  finally{lock(false)}
+ }
+ return <fieldset disabled={busy}>
+  <legend>{lesson.engine==='exact'?'Exact answer · case sensitive':'Ungraded reflection'}</legend>
+  <p>{lesson.attempts} previous attempts. {lesson.lastPassed===false?'Retry this check.':lesson.lastPassed?lesson.reviewed?'Passed on separate days.':'Review again tomorrow.':''}</p>
+  <label>{lesson.prompt}<textarea maxLength={3000} value={response} onChange={e=>{set(e.target.value);renew(crypto.randomUUID());say('')}}/></label>
+  {lesson.criteria&&<p>{lesson.criteria}</p>}
+  <button disabled={!response.trim()} onClick={submit}>Submit check</button>
+  <p role="status">{message}</p>
+ </fieldset>
+}
+
 function AssignedCourses(){
  const [items,set]=useState([])
  const [status,say]=useState('')
@@ -59,7 +84,7 @@ function AssignedCourses(){
     <p>{l.topic} / {l.subtopic} / {l.concept}</p>
     <p>{l.objective}</p><p>{l.explanation}</p>
     <h4>Example</h4><p>{l.example}</p>
-    <h4>Practice</h4><p>{l.practice}</p>
+    <h4>Practice</h4><p>{l.practice}</p><AssignedCheck snapshot={item.snapshot} lesson={l}/>
    </article>)}
   </details>)}
  </section>

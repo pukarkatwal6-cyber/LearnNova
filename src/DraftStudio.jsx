@@ -81,13 +81,21 @@ export default function DraftStudio({group}){
    <label>Edit lesson<select value={index} onChange={e=>select(Number(e.target.value))}>
     {draft.lessons.map((l,i)=><option key={l.id} value={i}>{i+1}. {l.lesson||'Untitled'}</option>)}
    </select></label>
+   <label>Exact check answers (case sensitive, separate alternatives with |). Leave empty for ungraded rubric reflection.
+    <input maxLength={1000} value={current.accepted||''} onChange={e=>{
+     const next={...current}
+     if(e.target.value)next.accepted=e.target.value
+     else delete next.accepted
+     update(next)
+    }}/>
+   </label>
    {lessonFields.map(k=><label key={k}>{label(k)}<textarea maxLength={4000} value={current[k]||''} onChange={e=>update({...current,[k]:e.target.value})}/></label>)}
   </>}
   <button type="button" onClick={validate}>Validate draft</button>
   <p role="status">{message}</p>
   {preview&&<>
    <button type="button" onClick={download}>Download reviewed draft</button>
-   {preview.lessons.map(l=><section key={l.id}><h4>{l.unit} · {l.lesson}</h4><p>{l.objective}</p><p>{l.explanation}</p><p>{l.example}</p><p>{l.practice}</p><p>{l.assessment}</p><p>{l.rubric}</p></section>)}
+   {preview.lessons.map(l=><section key={l.id}><h4>{l.unit} · {l.lesson}</h4><p>{l.objective}</p><p>{l.explanation}</p><p>{l.example}</p><p>{l.practice}</p><p>{l.assessment}</p><p>{l.rubric}</p><p>{l.accepted?'Private key · '+l.accepted:'Reflection'}</p></section>)}
   </>}
  </details>
 }

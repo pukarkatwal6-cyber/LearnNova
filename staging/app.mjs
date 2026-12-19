@@ -19,6 +19,9 @@ export async function start({ url, key, aiKey = '', model = '' }, port) {
     configFile: false, envFile: false, envPrefix: 'LN_NO_IMPORT_',
     plugins: [react()], base: './', logLevel: 'error',
     define: {
+      'import.meta.env.LN_STAGING_ROTATION': JSON.stringify('enabled'),
+      'import.meta.env.VITE_V10_CURRICULUM': JSON.stringify(process.env.LN_STAGE_CURRICULUM==='true'?'true':'false'),
+      'import.meta.env.VITE_V10_PRACTICE': JSON.stringify(process.env.LN_STAGE_PRACTICE==='true'?'true':'false'),
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(url),
       'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(key),
     },
