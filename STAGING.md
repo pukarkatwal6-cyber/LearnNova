@@ -57,7 +57,7 @@ Use separate private browser profiles at `http://127.0.0.1:4178/`. Use Account &
 
 Use npm run stage to build and serve the local staging application. The hosted check uses the existing four staging accounts above. Keep passwords out of .env.local, .env.staging.local, chat and command history. The dedicated file .env.staging.roles.local is ignored by Git. Restrict it to your Windows account and fill STAGING_STUDENT_PASSWORD, STAGING_TEACHER_PASSWORD, STAGING_ADMIN_PASSWORD and STAGING_OWNER_PASSWORD using an editor. Leave unavailable entries empty.
 
-With the trusted local staging server running at 127.0.0.1:4178, run npm run test:hosted. This uses separate temporary browser contexts, checks the verified server role and authorized UI, then tests a forbidden portal. No account creation, data edits, AI calls or screenshot collection are part of that check. Missing fields yield a nonzero result. Delete the local credentials file when you no longer need it.
+Run npm.cmd run test:hosted. This builds the current V10 branch on its own temporary loopback port, checks health and closes its server after verification. This uses separate temporary browser contexts, checks the verified server role and authorized UI, then tests a forbidden portal. No account creation, data edits, AI calls or screenshot collection are part of that check. Missing fields yield a nonzero result. Delete the local credentials file when you no longer need it.
 
 The synthetic browser suites remain separate. Run npm run test:visual and npm run test:portals before npm run manuals. The manuals are public static files with synthetic data. Do not substitute screenshots of real accounts. Rebuild staging after regenerating manuals. Run node tests/gallery.mjs to refresh the local screenshot index.
 
@@ -71,6 +71,14 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 2. Use a trusted administrator session and the staging Auth password reset flow for each test identity, starting with the owner. Generate independent random passwords in a password manager. Revoke all sessions for each affected identity. [Supabase sign-out guidance](https://supabase.com/docs/guides/auth/signout) explains why issued access tokens can remain valid until expiry. Monitor through that window.
 3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
 4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
+
+### Troubleshoot a failed sign-in
+
+An HTTP 400 invalid-credentials result comes from staging authentication before the role check. A health, browser, account navigation or form failure happens before authentication. A role, dashboard, help or route failure after authentication is separate. The hosted test signs out only its own test session. Never infer global revocation from it.
+
+Use the verified staging project in Authentication → Users. Compare the intended account with the role mapping in staging/bundle.mjs privately. Inspect [Auth audit logs](https://supabase.com/docs/guides/auth/audit-logs) for user_updated_password at the time of the change. A submitted form alone cannot prove acceptance. Use node staging/compare-local.mjs student in a trusted interactive terminal to compare your saved entry with the parsed field without contacting Supabase. Replace student with the relevant role. Never pass a password as an argument. A match proves only local agreement. Correct a mismatched local field from the password manager. If the hosted change is unconfirmed and the user cannot sign in, involve the authorized project administrator. Do not repeatedly try different passwords.
+
+For a deliberate password update use the staging form, confirm both entries and wait for Password updated. Review the audit event and independently confirm global sign-out. Run powershell.exe -NoProfile -File .\staging\check-local.ps1 and repeat npm.cmd run test:hosted once after resolving the account mismatch.
 
 ### Offline learning in staging
 

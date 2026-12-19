@@ -32,7 +32,7 @@ try {
         }
       }
     }
-    let revoked=false
+    let revoked=false,updates=0
     const stored=new Set()
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
@@ -56,7 +56,11 @@ try {
           token_type:'bearer', expires_in:3600})
       }
       if (req.headers().authorization !== 'Bearer ' + token) return respond({},401)
-      if(path==='/auth/v1/user'&&req.method()==='PUT')return respond(user)
+      if(path==='/auth/v1/user'&&req.method()==='PUT'){
+        updates++
+        if(req.postDataJSON().password!=='synthetic-replacement')errors.push('Unexpected update payload')
+        return respond(user)
+      }
       if(path==='/auth/v1/logout'){
         revoked=url.searchParams.get('scope')==='global'
         return respond({})
@@ -249,8 +253,16 @@ try {
       await page.goto(origin+'/#/study')
       await page.getByRole('button',{name:'Account & backup'}).click()
       await page.getByLabel('New password').fill('synthetic-replacement')
+      await page.getByLabel('Confirm password').fill('synthetic-mismatch')
+      await page.getByRole('button',{name:'Update password'}).click()
+      await page.getByText(/Passwords do not match/).waitFor()
+      assert.equal(updates,0)
+      await page.getByLabel('Confirm password').fill('synthetic-replacement')
       await page.getByRole('button',{name:'Update password'}).click()
       await page.getByText('Password updated.',{exact:true}).waitFor()
+      assert.equal(updates,1)
+      assert.equal(await page.getByLabel('New password').inputValue(),'')
+      assert.equal(await page.getByLabel('Confirm password').inputValue(),'')
       await page.getByRole('button',{name:'Revoke all staging sessions'}).click()
       await page.getByRole('dialog').getByText('Continue',{exact:true}).click()
       await page.getByRole('button',{name:'Revoke all staging sessions'}).waitFor({state:'detached'})

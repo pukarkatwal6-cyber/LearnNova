@@ -12,15 +12,12 @@ Write-Host 'Role file is ignored and user-only.'
 @'
 import {load} from './staging/config.mjs'
 import {readFileSync} from 'node:fs'
-import {parseEnv} from 'node:util'
+import {roleFields} from './staging/role-fields.mjs'
 try{
  load()
  const raw=readFileSync('.env.staging.roles.local','utf8')
- const parsed=parseEnv(raw)
- const names=['OWNER','ADMIN','TEACHER','STUDENT'].map(r=>'STAGING_'+r+'_PASSWORD')
- const values=names.map(k=>parsed[k])
- if(names.some(k=>raw.split(/\r?\n/).filter(line=>line.trim().startsWith(k+'=')).length!==1)||
-    values.some(v=>!v?.trim())||new Set(values).size!==4)throw Error()
+ const values=Object.values(roleFields(raw))
+ if(new Set(values).size!==4)throw Error()
  console.log('Distinct staging target and four separate nonempty password fields. Rotation and revocation require independent verification.')
 }catch{console.error('Check staging target and role file format privately.');process.exitCode=1}
 '@ | node --input-type=module

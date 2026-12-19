@@ -2,6 +2,12 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Staging authentication after b93038a
+
+Port 4178 initially refused connections outside and inside the sandbox. The hosted test now builds a dedicated loopback instance, checks its health, distinguishes sign-in, server role, page and logout failures, and resolves V10 manual links. One hosted run accepted the teacher and verified role, dashboard, wrong-route denial and test-session logout. Three other roles returned invalid credentials before authorization. Parsing and private ACL checks passed. Actual password-change audit events and global session revocations remain unverified. Do not retry unchanged credentials. See STAGING.md.
+
+50 tests passed, simulated four-role flows and browser suite passed, production build and release scan passed. The test fixture checks mismatched confirmations, successful password update and global logout. No hosted password edits or database migrations. Security and recovery gates remain open.
+
 ## Release preparation after 7840c5b
 
 SUK Study Assistant now searches written lessons locally in both staging and release builds. No external tutor or scanner controls. Both app servers reject the former endpoint. 25 practice families across five courses. Rebuilt four illustrated manuals, 28 pages, from synthetic screens and reviewed all page layouts.
