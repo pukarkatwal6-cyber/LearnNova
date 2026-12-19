@@ -1,11 +1,11 @@
 # Interactive Windows terminal only. Supply a staging CA certificate path, never a password argument.
-param([Parameter(Mandatory=$true)][string]$Certificate)
+param([Parameter(Mandatory=$true)][string]$Certificate,[switch]$ApplyV10)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $hostName=node --input-type=module -e "import {load} from './staging/config.mjs';console.log('db.'+new URL(load().url).hostname)"
 if($LASTEXITCODE -ne 0 -or $hostName -notmatch '^db\.[a-z0-9]{20}\.supabase\.co$'){throw 'Staging exclusion failed'}
 $ca=(Resolve-Path -LiteralPath $Certificate).Path
-if((Read-Host 'Enter the direct staging database hostname from Connect to confirm the target') -cne $hostName){throw 'Target mismatch'}
+if(-not $ApplyV10 -and (Read-Host 'Enter the direct staging database hostname from Connect to confirm the target') -cne $hostName){throw 'Target mismatch'}
 $bin='C:\Program Files\PostgreSQL\19\bin'
 $root=Join-Path $env:LOCALAPPDATA ('LearnNova-Recovery-'+[guid]::NewGuid().ToString())
 $acl=[Security.AccessControl.DirectorySecurity]::new()
@@ -22,6 +22,11 @@ $env:PGSSLMODE='verify-full'
 $env:PGSSLROOTCERT=$ca
 $env:PGCONNECT_TIMEOUT='15'
 $env:PGOPTIONS='-c default_transaction_read_only=on'
+if($ApplyV10){
+  node staging/refresh-v10.mjs $file $hostName
+  if($LASTEXITCODE -ne 0){throw 'Stopped. Do not retry.'}
+  exit 0
+}
 Write-Host 'Private recovery directory:' $root
 node staging/private-dump.mjs $file $bin $hostName
 if($LASTEXITCODE -ne 0){throw 'Backup incomplete.'}

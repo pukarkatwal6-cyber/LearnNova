@@ -183,3 +183,21 @@ The focused live result resolves the earlier ddl_access flag. PostgreSQL owns th
 The split V9 operation and subsequent gated V10 transactions are approved for staging only. Hosted execution remains unconfirmed pending the operator's masked local session. From the project root run node staging/apply-campus.mjs once. The first masked prompt takes the staging database password. After SQL commit and postchecks the second takes the current staging server secret for a single Storage API create request. Do not rerun after any error or unknown commit. Preserve sanitized stage output and inspect state before proceeding.
 
 The runner compares the pinned URL, original backup hash and SQL hash, performs 18 live read-only checks, compares selected record, grant and policy fingerprints, checks eight policy definitions by name, mode, command and role, and evaluates the four test identities in database role contexts. It verifies the new private bucket settings after creation. These checks do not replace actual client upload, hosted UI or cross-device tests. Keep uploads paused operationally. The SQL and API operations cannot roll back together. After V9 success obtain a new protected two-bucket recovery snapshot. The V10 SQL plan has been tested locally only. Do not apply it before live V9 and recovery gates pass.
+
+## Post-campus release gate
+
+The operator reported V9 committed with all 18 preflight checks, eight policies, four role contexts, baseline records and private bucket settings verified. Do not reapply V9. The pre-campus recovery folder stays intact.
+
+Run the approved operation once in a private PowerShell terminal from the project root. Keep staging idle until completion.
+
+~~~powershell
+powershell.exe -NoProfile -File .\staging\backup.ps1 -Certificate "$env:USERPROFILE\Downloads\learnnova-staging.crt" -ApplyV10
+~~~
+
+The explicit switch selects the hash-pinned staging origin and approved V10 files. Without that switch the original backup-only flow remains available. The masked database password is used in child processes and is never written to disk by the runner. Require two private buckets, an empty object inventory, verified text recovery and a stable baseline. Any new objects require separate recovery before proceeding. This rehearsal retains the managed-schema and Auth limitations described above.
+
+On failure keep the private recovery folder and any status file. Never rerun an uncertain or partially committed migration. Check actual catalog state before proposing corrective work. Expect PREFLIGHT_OK followed by COMMITTED and VERIFIED for curriculum, then practice. Verify the protected recovery directory, hashes and status before hosted checks.
+
+After verification run node tests/hosted-v10.mjs once. The test uses the seeded Alpha group with a single verified test learner. It creates a synthetic publication, retires it after a duplicate submission check, and retains test records and two practice events under an isolated subject. It compares two separate live sessions on the same machine. Two physical devices and real network interruption still require independent evidence. Run the four-dashboard suite with V10 staging flags enabled only after migration verification. Do not enable production flags.
+
+Release remains on hold pending hosted V10 results, hosted backend and deployment configuration verification, and separate release authorization.
