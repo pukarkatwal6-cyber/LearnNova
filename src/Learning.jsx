@@ -1,5 +1,6 @@
 import {LayoutGrid,List,Bookmark,ChartColumn,CheckCircle2} from 'lucide-react'
 import {useSaved} from './Workspaces.jsx'
+import {supabase} from './supabase.js'
 import React,{useState} from 'react'
 import {ArrowRight,BookOpen,Calculator,Check,ChevronRight,Code2,FileText,FlaskConical,MessagesSquare,Monitor,Play,Search,Sprout,Users,CalendarDays,Target,Clock,Brain,GraduationCap,Layers,NotebookPen} from 'lucide-react'
 import {subjects,foundations} from './curriculum.js'
@@ -35,6 +36,35 @@ export function CourseGrid({p,openSubject,list=subjects,detail=false,saved={},to
   {detail&&<span className="open-course">Open <ArrowRight size={17}/></span>}</button></article>
  })}</div>
 }
+function AssignedCourses(){
+ const [items,set]=useState([])
+ const [status,say]=useState('')
+ async function refresh(){
+  set([])
+  say('Checking assignments…')
+  try{
+   const {data,error}=await supabase.rpc('ln_read_curriculum')
+   if(error)throw error
+   set(data)
+   say(data.length?'':'No current assignments.')
+  }catch{say('Could not refresh assignments.')}
+ }
+ return <section className="panel">
+  <button onClick={refresh}>Load assigned courses</button>
+  <p role="status">{status}</p>
+  {items.map(item=><details key={item.snapshot}>
+   <summary>{item.subject} · {item.edition}</summary>
+   {item.lessons.map(l=><article key={l.id}>
+    <h3>{l.unit} · {l.lesson}</h3>
+    <p>{l.topic} / {l.subtopic} / {l.concept}</p>
+    <p>{l.objective}</p><p>{l.explanation}</p>
+    <h4>Example</h4><p>{l.example}</p>
+    <h4>Practice</h4><p>{l.practice}</p>
+   </article>)}
+  </details>)}
+ </section>
+}
+
 export function Courses({uid,p,openSubject,go}){
  const [q,search]=useState(''),[subject,pick]=useState(''),[type,filter]=useState(''),[rows,setRows]=useState(false)
  const [saved,setSaved]=useSaved('ln-favourites-'+uid,{})
@@ -46,6 +76,7 @@ export function Courses({uid,p,openSubject,go}){
  const count=subjects.reduce((n,s)=>n+courseStats(s,p).count,0),total=subjects.reduce((n,s)=>n+s.units.length,0)
  return <>
   <Intro title="Courses" subtitle="Explore your subjects, study materials and interactive labs."/>
+  {uid&&supabase&&import.meta.env.VITE_V10_CURRICULUM==='true'&&<AssignedCourses/>}
   <section className="summary-grid">
    <Score icon={BookOpen} value={subjects.length} label="Subjects"/>
    <Score icon={Layers} value={total} label="Total units"/>

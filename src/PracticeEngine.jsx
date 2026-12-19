@@ -1,5 +1,6 @@
 import React,{useState} from 'react'
 import {catalog,question,assess} from './questions.js'
+import {summarize} from './attempts.js'
 import {useAttempts} from './useAttempts.js'
 
 export default function PracticeEngine({subject,uid}){
@@ -15,10 +16,7 @@ export default function PracticeEngine({subject,uid}){
  if(!catalog[subject])return null
  const task=question(subject,family,level,index)
  const recent=history.filter(x=>x.family===family&&x.level===level)
- const latest=[...new Map([...recent].reverse().map(x=>[x.seed,x])).values()]
- const pending=latest.filter(x=>!['correct','reflection'].includes(x.result))
- const passed=latest.filter(x=>x.result==='correct').length
- const due=recent.length&&new Date(Date.parse(recent[0].occurred)+(pending.length?1:passed>=3?7:3)*86400000)
+ const {pending,passed,due}=summarize(recent)
  function load(i){
   setIndex(i);setAnswer('');finish(false);setAttempts(0)
  }

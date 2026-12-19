@@ -2,6 +2,14 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Personal progress after bb817c8
+
+Local verification on learnnova-v10. 45 tests passed, 0 failed (36 baseline, 37 after curriculum, 42 after practice). Build, registry, matrix, browser, four portal roles and visual navigation at four widths in both themes passed. Browser suites exercised default flags. Final cache handling and summary changes covered by the final unit/build run. No hosted verification, SQL, environment edits, deployment or push.
+
+Courses has an opt-in assigned-course reader. Supplementary events for signed-in users are cached under account and subject. Guests use session state. Optional database/v10-practice.sql after V9 campus plus VITE_V10_PRACTICE=true enables incremental uploads and paged history retrieval on subject open, focus, reconnect and attempts. Default is device-only. Wait for sync before moving devices. Personal evidence has no institutional content or submitted text. SQL and client derive retry lists, practice accuracy, review dates and guidance from immutable events. No formal mastery or exam inference.
+
+Remaining work includes end-to-end enabled UI and PostgREST tests, multi-tab and interrupted sync, retention and shared-device review, durable family IDs across generator changes, version-specific assigned lesson progress, normalized curriculum dependencies and approval evidence gates. Confirm source materials per V10-MISSING.md. Keep both flags off pending authorization and STAGING.md gates.
+
 ## Practice expansion after 39c30ac
 
 15 supplementary families across five subjects. Guided examples and challenge mode, keyed choices, numeric diagnostics, self-review and account-specific retry history. Original variants can repeat. Numeric templates support continued generation. Family indexes and seeds belong to generator revision 1, append only. Practice is self-reported, never academic credit.

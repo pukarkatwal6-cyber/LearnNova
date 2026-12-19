@@ -1,5 +1,12 @@
 # V10 architecture and release gates
 
+## Current local implementation
+
+The review below records the earlier baseline. See V10-PROGRESS.md for verification. The two optional SQL files are separate from the staging installer. No flag is enabled by default.
+
+- database/v10-curriculum.sql uses immutable per-group subject documents. The group supplies institution, program and semester. Each revision embeds one ordered list of lesson paths from unit through concept. The subject name identifies the stream, the integer revision identifies successive snapshots, and the editorial version is a label. The group lock serializes transitions. Staff open a revision, edit a copy and save a new draft. The author submits it. A different scoped administrator records approval evidence. Publishing retires the active snapshot within the same transaction. Republishing a retired revision restores it. Students request a filtered projection from Courses. Review remains human, including checking visible text for inadvertent answers. The normalized design below remains a target.
+- src/questions.js registers three supplementary families per subject. src/attempts.js and database/v10-practice.sql reconstruct personal practice state by subject, generator revision, family, level and seed. An attempt UUID deduplicates replays. Latest client time wins per seed, so clock skew can affect scheduling. Unresolved mistakes suggest review after one day, three solved seeds extend the interval to seven days, otherwise three days. Reflections carry no score. These intervals are provisional heuristics. Account-scoped local storage is plaintext and subject to browser limits. Only signed-in personal practice can sync. The V9 progress path and IDs are unchanged.
+
 ## Capability and workflow review
 
 This is a code and synthetic-browser assessment. No human usability or academic approval is implied.
