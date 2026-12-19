@@ -16,6 +16,11 @@ test('math, escaped text and guest navigation targets', async (t) => {
   t.after(() => vite.close())
   const { MathText, default: Tutor } =
     await vite.ssrLoadModule('/src/Tutor.jsx')
+  const math = text => renderToStaticMarkup(createElement(MathText, {text}))
+  const mixed = math('\\(x^2\\) and \\[\n\\frac{1}{2}\n\\] and $$y$$')
+  assert.equal(mixed.match(/class="katex"/g).length, 3)
+  assert.equal(mixed.match(/class="katex-display"/g).length, 2)
+  assert.doesNotMatch(math('\x60\x60\x60txt\n$x$\x60\x60\x60 \\(\\frac{\\)'), /katex/)
   const {
     default: Campus,
     Management,

@@ -91,10 +91,14 @@ export async function suk(req, res) {
     } = await db.auth.getUser(token.slice(7))
     if (!user || user.is_anonymous) return fail(401, 'Sign in again.')
     const now = Date.now()
-    for (const [id, q] of quota) if (now > q.end) quota.delete(id)
+    for (const [id, q] of quota) if (now >= q.end) quota.delete(id)
     const q = quota.get(user.id) || { end: now + 60000, count: 0 }
     quota.set(user.id, q)
-    if (++q.count > 6) return fail(429, 'Try again in one minute.')
+    if (++q.count > 6) {
+      const seconds = Math.ceil((q.end - now) / 1000)
+      res.set('Retry-After', String(seconds))
+      return fail(429, 'Request limit reached. Retry in ' + seconds + ' seconds.')
+    }
     const { resource, question, language, subject } = req.body || {}
     const reserve = async (feature, material = null) => {
       const { data, error } = await db.rpc('ln_reserve', { feature, material })

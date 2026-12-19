@@ -72,8 +72,14 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
 4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
 
-### Gemini preflight
+### AI release hold
 
-Keep tutor and scanner disabled until live testing is authorized. In the ignored .env.staging.local file configure STAGING_GEMINI_API_KEY with a separate server-only [Gemini API key](https://ai.google.dev/gemini-api/docs/api-key) restricted to the Generative Language API. Set STAGING_SUK_MODEL to a bare model ID supporting JSON responses, text, images and PDF input. Set provider quotas and budget alerts. Never use a VITE_ prefix for secrets.
+Keep live tutor and scanner disabled. [Google's age requirements](https://ai.google.dev/gemini-api/terms) restrict API users and applications likely to be accessed by minors. Configuration checks do not establish eligibility. Keep secrets out of browser environments, logs and source control. Use offline fixtures for regression testing.
 
-Run `node staging/ai-readiness.mjs` to check local settings without contacting Google. Restart `npm run stage` after configuration changes. Once approved, use Super Admin controls to enable one feature at a time. Test a synthetic tutor prompt, a sample image and a non-sensitive PDF. Verify response rendering, role limits and usage accounting. Disable the feature on failure and keep provider errors and keys private.
+The authenticated burst limit is six attempts per user per 60 seconds per Node process. Restarting the process resets it. Database reservations enforce separate daily user and platform limits. A multi-instance deployment needs shared burst enforcement to guarantee the same aggregate cap.
+
+### Recovery evidence
+
+- Run npm run test:backup for the local archive and npm run test:recovery for the isolated synthetic PostgreSQL rehearsal. Neither establishes hosted recoverability.
+- Record the latest successful staging backup time in UTC, retention window and recovery objectives. Compare the backup age to the tolerated loss window. Check the separate Storage object inventory and backup timestamps because [Supabase database backups](https://supabase.com/docs/guides/platform/backups) exclude file contents.
+- Require explicit approval for a separate isolated restore target. Never restore over staging or production. Keep outbound integrations disabled. Compare row counts, membership and progress digests, RLS policies, grants and audit coverage. Verify private object checksums and access with scoped test identities. Record elapsed recovery time and deviations from the objectives without saving sensitive data.

@@ -17,6 +17,7 @@ test('Scanner and Tutor use caller permissions, daily limits and saved passages'
   let mime = 'application/pdf'
   let sample = Buffer.from('%PDF-1.7 synthetic')
   const calls = []
+  let offline = false
   const unexpected = []
   // The real Supabase JS client sends requests here. No network fallback.
   t.mock.method(globalThis,'fetch',async (input, init={}) => {
@@ -24,6 +25,7 @@ test('Scanner and Tutor use caller permissions, daily limits and saved passages'
     const {origin,pathname:path} = new URL(req.url)
     const body = req.body ? await req.json() : {}
     if (origin === 'https://generativelanguage.googleapis.com') {
+      if (offline) throw new Error('private upstream diagnostic')
       const parts = body.contents[0].parts
       calls.push(parts)
       const output = parts[1] ? {category:'notes',transcript:'Integral calculus practice'} : {answer:parts[0].text.includes('in Nepali')?'\u0909\u0924\u094d\u0924\u0930':parts[0].text.includes('in Hindi')?'\u091c\u0935\u093e\u092c':'Demo answer'}
@@ -51,7 +53,7 @@ test('Scanner and Tutor use caller permissions, daily limits and saved passages'
     return Response.json({},404)
   })
   async function invoke(role,body) {
-    const response = {code:200,status(code){this.code=code;return this},json(data){this.data=data}}
+    const response = {code:200,set(name,value){this[name]=value},status(code){this.code=code;return this},json(data){this.data=data}}
     await suk({get:()=>role && 'Bearer '+role,body},response)
     return response
   }
@@ -84,9 +86,15 @@ test('Scanner and Tutor use caller permissions, daily limits and saved passages'
     assert.equal((await invoke('teacher',scan)).code,200)
     assert.equal(calls.at(-1)[1].inlineData.mimeType,type)
   }
+  offline = true
+  const failure = await invoke('teacher', scan)
+  assert.equal(failure.code, 502)
+  assert.doesNotMatch(JSON.stringify(failure.data), /private upstream diagnostic/)
   await as(email('teacher'))
   await db.exec("update ln_members set status='suspended'")
-  assert.equal((await invoke('student',ask)).code,429)
+  const limited = await invoke('student',ask)
+  assert.equal(limited.code,429)
+  assert.match(limited['Retry-After'], /^(?:[1-9]|[1-5]\d|60)$/)
   const nextMinute = Date.now()+61000
   t.mock.method(Date,'now',()=>nextMinute)
   assert.equal((await invoke('student',ask)).code,422)

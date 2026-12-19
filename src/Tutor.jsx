@@ -16,10 +16,11 @@ export async function ask(body){
 }
 export function MathText({text}){
  if(text.includes('```'))return text.split('```').map((part,i)=>i%2?<pre key={i}><code>{part.replace(/^[a-z]+\n/i,'')}</code></pre>:<MathText key={i} text={part}/>)
- return text.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g).map((part,i)=>{
+ return text.split(/(\\\[[\s\S]+?\\\]|\\\(.+?\\\)|\$\$[^$]+\$\$|(?<!\\)\$(?!\s)(?:\\\$|[^$\n])+?\$)/g).map((part,i)=>{
  if(i%2===0)return part
- const n=part.startsWith('$$')?2:1
- try{return <span key={i} dangerouslySetInnerHTML={{__html:katex.renderToString(part.slice(n,-n),{trust:false,maxExpand:250,maxSize:10,displayMode:n===2})}}/>}
+ const displayMode=part.startsWith('$$')||part.startsWith('\\[')
+ const n=displayMode||part.startsWith('\\(')?2:1
+ try{return <span key={i} dangerouslySetInnerHTML={{__html:katex.renderToString(part.slice(n,-n),{trust:false,maxExpand:250,maxSize:10,displayMode})}}/>}
  catch{return part}
  })
 }
