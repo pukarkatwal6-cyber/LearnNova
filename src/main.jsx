@@ -149,7 +149,7 @@ function App({session,recover,recovery}){
  {page==="campus"&&<Campus session={session} go={go} selection={selection}/>}
  {page==='desk'&&<StudyDesk p={p} next={next} done={done} totalXP={totalXP} mastery={mastery} openSubject={subject} openLesson={lesson} go={go}/>}
  {page==="subjects"&&<Courses uid={uid} p={p} openSubject={subject} go={go}/>}
- {page==="subject"&&<Subject s={currentSubject} p={p} go={go} lesson={lesson} labs={()=>openSubjectLabs(sid)}/>}
+ {page==="subject"&&<Subject uid={uid} s={currentSubject} p={p} go={go} lesson={lesson} labs={()=>openSubjectLabs(sid)}/>}
  {page==='lesson'&&<Lesson {...{uid,lesson,go}} key={current.id} l={current} p={p} P={P} award={award} mistake={mistake} clearMistake={clearMistake} back={()=>subject(current.subject)} next={()=>{const s=allSubjects.find(s=>s.id===current.subject);current.unit<s.units.length?lesson(s.id+'-'+(current.unit+1)):subject(s.id)}}/>}
  {page==='labs'&&<><PageTitle title="Interactive labs" subtitle="Labs and video tutorials, organized by subject."/><LabLibrary filter={filter} setFilter={Filter} openLab={openLab}/></>}
  {page==="lab"&&<LabRoom key={lab} id={lab} open={openLab} {...{lesson,go,uid}}/>}

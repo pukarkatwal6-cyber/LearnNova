@@ -63,7 +63,7 @@ export function Courses({uid,p,openSubject,go}){
   {!list.length&&<p className="empty">No courses match. <button className="text-btn" onClick={()=>{search('');pick('');filter('')}}>Clear filters</button></p>}
  </>
 }
-export function Subject({s,p,go,lesson,labs}){
+export function Subject({uid,s,p,go,lesson,labs}){
  const {count,percent}=courseStats(s,p)
  const id=i=>s.id+'-'+(i+1)
  const next=s.units.findIndex((_,i)=>!p.completed[id(i)])
@@ -84,7 +84,7 @@ export function Subject({s,p,go,lesson,labs}){
    </div>
   </div>
   <CourseGuide key={s.id} subject={s.id} open={lesson}/>
-  <PracticeEngine key={'practice-'+s.id} subject={s.id}/>
+  <PracticeEngine key={'practice-'+uid+s.id} uid={uid} subject={s.id}/>
   <div className="shelf"><h2>Course units</h2><span className="tag">{s.lab}</span></div>
   <div className="unit-grid">{s.units.map((u,i)=><button key={i} className="unit-row" onClick={()=>lesson(id(i))}>
     <span className="shelf"><b className="tag">{p.completed[id(i)]?<Check size={16}/>:null}Unit {i+1}</b>{u.lab&&<FlaskConical size={19}/>}<ChevronRight className="round-arrow"/></span>

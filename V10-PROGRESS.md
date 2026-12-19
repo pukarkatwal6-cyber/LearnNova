@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Practice expansion after 39c30ac
+
+15 supplementary families across five subjects. Guided examples and challenge mode, keyed choices, numeric diagnostics, self-review and account-specific retry history. Original variants can repeat. Numeric templates support continued generation. Family indexes and seeds belong to generator revision 1, append only. Practice is self-reported, never academic credit.
+
 ## Curriculum revisions after 48bbce1
 
 Baseline 36 passing, registry and matrix unchanged. Optional database/v10-curriculum.sql after V9 campus, outside installers. Local synthetic test covers two immutable revisions, teacher submission, independent admin approval with evidence, replacement, rollback, private assessment fields and suspension. Set VITE_V10_CURRICULUM=true only after approved migration and release review. Validate then save, refresh to open or fork. JSON remains optional backup. Group and normalized subject name identify the stream. Renaming creates another stream. Hierarchy is embedded in ordered lesson paths. Shared editions, normalized concept IDs, prerequisites, automated rights verification and review feedback remain open. No hosted changes.
