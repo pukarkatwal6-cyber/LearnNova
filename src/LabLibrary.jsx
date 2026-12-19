@@ -22,8 +22,8 @@ export function LabLibrary({filter,setFilter,openLab}){
  </div>
  <div className="lab-library">{groups.map(({subject,labs,videos})=>{const I=icons[subject.icon];return <section key={subject.id} className="subject-lab-group" style={{'--lab-color':subject.color}}>
  <div className="lab-group-title"><div className="lab-group-icon"><I size={25}/></div><div><h2>{subject.name}</h2><p>{labs.length} interactive {labs.length===1?'lab':'labs'} · {videos.length} recommended videos</p></div></div>
- <div className="lab-resource-columns"><div className="lab-resource-column"><h3>Practice labs</h3><div className="lab-grid">{labs.map(([id,title,desc,lessonId])=><button className="lab-tile subject-lab-tile" key={id} onClick={()=>openLab(id)}>
- <div className="subject-icon"><FlaskConical size={23}/></div><h3>{title}</h3><p>{desc}</p><span>Open lab</span>
+ <div className="lab-collection"><div><div className="lab-grid">{labs.map(([id,title,desc,lessonId])=><button className="lab-tile subject-lab-tile" key={id} onClick={()=>openLab(id)}>
+ <div className="tile-icon"><FlaskConical size={23}/></div><h3>{title}</h3><p>{desc}</p><span className="open-course">Open lab <PlayCircle size={16}/></span>
  </button>)}</div></div>
  <VideoLinks videos={videos} title="Video tutorials"/></div>
  </section>})}</div>

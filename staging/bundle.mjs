@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 
 export const accounts = ['owner', 'admin', 'teacher', 'student']
 export const email = role => 'lnv8-' + role + '@example.com'
-export const migrations = ['schema', 'v8', 'v8-admin', 'v8-portals', 'v8-controls', 'first-platform-admin']
+export const migrations = ['schema', 'v8', 'v8-admin', 'v8-portals', 'v8-controls', 'v9', 'first-platform-admin']
 
 // Compose the canonical files into one transaction. No network or credentials.
 export async function bundle() {
@@ -23,6 +23,7 @@ export async function bundle() {
     parts.push('-- database/' + name + '.sql\n' + body)
   }
   parts.push(await readFile('staging/seed.sql', 'utf8'))
+  parts.push(await readFile('staging/check-access.sql', 'utf8'))
   return ['-- ONLY for a new synthetic staging project', 'begin;', ...parts, 'commit;', ''].join('\n')
 }
 

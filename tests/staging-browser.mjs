@@ -1,3 +1,4 @@
+import {mkdir,readFile} from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { fixture } from '../staging/fixture.mjs'
@@ -6,6 +7,9 @@ import { start } from '../staging/app.mjs'
 
 const fake = 'https://learnnovafixturetest.supabase.co'
 const { db, as } = await fixture()
+await db.exec('grant delete on storage.objects to authenticated')
+await db.exec(await readFile('database/v9-campus.sql','utf8'))
+await mkdir('.v8-check/v9',{recursive:true})
 let server, browser
 try {
   server = await start({url: fake, key: 'sb_publishable_fixture'}, 0)
@@ -15,6 +19,17 @@ try {
     const user = await as(email(role))
     const page = await browser.newPage({serviceWorkers:'block'})
     page.setDefaultTimeout(7000)
+    async function capture(name){
+      for(const theme of ['light','dark']){
+        if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.getByTitle('Toggle theme').click()
+        for(const width of [390,768,1024,1440]){
+          await page.setViewportSize({width,height:900})
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),role+' '+name+' overflow '+width)
+          if(width===1440||width===390)await page.screenshot({path:'.v8-check/v9/'+theme+'-'+width+'-'+role+'-'+name+'.png',animations:'disabled'})
+        }
+      }
+    }
+    const stored=new Set()
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     const token = crypto.randomUUID()
@@ -36,7 +51,34 @@ try {
           token_type:'bearer', expires_in:3600})
       }
       if (req.headers().authorization !== 'Bearer ' + token) return respond({},401)
+      if(path.startsWith('/storage/v1/object/')){
+        const name=path.split('/ln-campus/')[1]
+        if(req.method()==='POST'){
+          await db.query("insert into storage.objects values ('ln-campus',$1)",[name])
+          stored.add(name)
+          return respond({Key:'ln-campus/'+name})
+        }
+        if(req.method()==='GET'&&stored.has(name)){
+          return route.fulfill({body:await readFile('public/campus.png'),contentType:'image/png',headers:{'access-control-allow-origin':origin}})
+        }
+        if(req.method()==='DELETE'){
+          const [key]=req.postDataJSON().prefixes
+          const result=await db.query("delete from storage.objects where bucket_id='ln-campus' and name=$1 returning name",[key])
+          if(result.rows.length)stored.delete(key)
+          return respond(result.rows)
+        }
+      }
+      if(path==='/rest/v1/ln_institutions'&&req.method()==='PATCH'){
+        const {campus_photo}=req.postDataJSON()
+        const name=url.searchParams.get('name').slice(3)
+        const result=await db.query('update ln_institutions set campus_photo=$1 where name=$2 returning name',[campus_photo,name])
+        return respond(result.rows[0])
+      }
       if (path === '/auth/v1/user') return respond(user)
+      if (path === '/rest/v1/rpc/ln_my_campuses')
+        return respond((await db.query('select * from ln_my_campuses()')).rows)
+      if (path === '/rest/v1/student_progress')
+        return respond([{progress:{completed:{'c-1':1700000000000}},updated_at:new Date().toISOString()}])
       if (path === '/rest/v1/rpc/ln_portal_role')
         return respond((await db.query('select ln_portal_role() role')).rows[0].role)
       if (path === '/rest/v1/rpc/ln_directory')
@@ -48,7 +90,7 @@ try {
         const {rows} = await db.query('select * from public.' + table)
         return respond(rows,200,{'content-range': (rows.length ? '0-'+(rows.length-1) : '*')+'/'+rows.length})
       }
-      errors.push(path)
+      errors.push(req.method()+" "+path)
       return respond({},404)
     })
     try {
@@ -67,10 +109,17 @@ try {
       await login.click()
       await password.waitFor({state:'detached'})
       if (role === 'student') {
-        await page.locator('nav button').filter({hasText:'BIT campus'}).click()
+        await page.getByText('1 / 39',{exact:true}).waitFor()
+        await page.getByLabel('Academic group').waitFor()
+        await capture('dashboard')
+        await page.locator('.venrolled .vcards button').first().click()
+        await page.getByText('Integration').first().waitFor()
+        await page.locator('aside nav button').filter({hasText:'Home'}).click()
+        await page.locator('nav button').filter({hasText:'Campus'}).click()
         await page.getByText('Alpha study session').first().waitFor()
         await page.getByRole('button',{name:/Mark all as read/}).click()
         await page.getByText('No unread announcements').waitFor()
+        await capture('enrollment')
         const body = await page.locator('main').innerText()
         assert.match(body,/Demo calculus/)
         assert.match(body,/Verification \| pending/)
@@ -78,7 +127,10 @@ try {
       } else {
         await page.locator('.portal-link').click()
         const panel = page.locator('.management')
+        await panel.locator('.metrics').waitFor()
+        await capture('overview')
         await panel.getByRole('button',{name:'Students'}).click()
+        await capture('students')
         assert.equal(await panel.locator('h3').filter({hasText:'Demo '}).count(),
           {owner:3,admin:2,teacher:1}[role])
         const tabs = await panel.locator('nav').innerText()
@@ -86,6 +138,7 @@ try {
         assert.equal(tabs.includes('Academics'),role!=='teacher')
         if (role === 'owner') {
           await panel.getByRole('button',{name:'Users & roles'}).click()
+          await capture('users')
           await page.getByLabel('Search users').fill(email('teacher'))
           await panel.getByRole('button',{name:'Find users'}).click()
           await panel.getByText(/lnv8-teacher@example.com/).getByRole('button').click()
@@ -95,6 +148,25 @@ try {
           ['Academics','System & AI','Audit log'] : role==='admin' ? ['Academics'] : [])]) {
           await panel.getByRole('button',{name:tab,exact:true}).click()
           await panel.locator('fieldset').first().waitFor()
+          await capture(tab.toLowerCase().replace(/[^a-z]+/g,'-'))
+          if(role==='owner'&&tab==='Academics'){
+           await panel.locator('input[type=file]').setInputFiles('public/campus.png')
+           await panel.locator('img[src^="blob:"]').waitFor()
+           await panel.locator('.vpreview').scrollIntoViewIfNeeded()
+           await capture('preview')
+           await panel.getByText('Cancel preview').click()
+           for(const label of ['Save photograph','Replace photograph']){
+            await panel.locator('input[type=file]').setInputFiles('public/campus.png')
+            await panel.getByText(label,{exact:true}).click()
+            await panel.getByText('Photograph saved.').waitFor()
+            await panel.locator('img.vpreview[src^="blob:"]').waitFor()
+            assert.equal(stored.size,1)
+           }
+           await panel.getByText('Remove and restore default').click()
+           await page.getByRole('dialog').getByText('Continue').click()
+           await panel.getByText('Default photograph restored.').waitFor()
+           assert.equal(stored.size,0)
+          }
         }
       }
       for (const width of [390,768,1440]) {
@@ -103,6 +175,7 @@ try {
       }
       await page.goto(origin + '/#/' + (role === 'owner' ? 'admin' : 'super-admin'))
       await page.getByRole('heading',{name:'Access denied'}).waitFor()
+      await capture('denied')
       assert.deepEqual(errors,[])
       console.log(role, 'sign-in UI, scoped portal and wrong-route denial passed')
     } catch(e) {

@@ -1,0 +1,168 @@
+/* V9 shared palette. Layout-specific exercise and print rules remain in their modules. */
+:root[data-theme=light],:root{
+ --bg:#edf8f4;--panel:#ffffffed;--panel-soft:#eff9f5;--ink:#09252f;--muted:#405c61;--muted2:#4c6769;
+ --border:#c6dfd8;--green:#006c49;--green-dim:#d5f6e7;--gold:#88530c;--gold-dim:#fff1cf;--danger:#a42b33;
+ --shadow:0 8px 28px #04433110;--ambient:#abeed3;--glow:#ccece5;--deep:#005744;--solid:#006b48;
+ color-scheme:light
+}
+:root[data-theme=dark]{
+ --bg:#071523;--panel:#102536f5;--panel-soft:#173346;--ink:#effbf9;--muted:#bed1d7;--muted2:#a8c2cb;
+ --border:#305060;--green:#65edbc;--green-dim:#0d433d;--gold:#ffd988;--gold-dim:#45341d;--danger:#ffadb1;
+ --shadow:0 10px 25px #0002;--ambient:#094b43;--glow:#14334b;--deep:#003b39;--solid:#007553;
+ color-scheme:dark
+}
+body,.v9,dialog{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);color-scheme:inherit}
+body{background:var(--bg)}
+.v9{background:radial-gradient(ellipse at 88% 100%,var(--glow),transparent 48%),radial-gradient(ellipse at 30% 0%,var(--ambient),transparent 36%),var(--bg);background-attachment:fixed}
+.v9 main:before{background:radial-gradient(ellipse 34% 75% at 14% -40%,var(--panel) 74%,var(--ambient) 75%,transparent 130%);pointer-events:none}
+.v9>aside{gap:1em;padding:1.5em 1.24vw;scrollbar-width:thin}
+.v9>aside>*{flex-shrink:0}
+.v9>aside nav{gap:.19em}
+.v9>aside nav button,.v9>aside summary,.v9>aside .portal-link{font-size:1.02em;padding:.64em 1em;gap:.85em;text-align:left;border-radius:13px}
+.v9>aside nav button[aria-current]{background:linear-gradient(110deg,#007957,#00764f 70%,#039868);box-shadow:inset 0 0 0 1px #65ffc566}
+.v9>aside .portal-link{background:#004238;display:block}
+.v9>aside .vbrand{margin-bottom:.4em}
+.v9>aside details{background:#004339de;padding:.4em}
+.v9>aside nav button:nth-last-child(2){border-top:1px solid #ffffff45;margin-top:.5em}
+.v9 .vtop button,.v9 .vcampus button{padding:.15em}
+.v9 .vtop{gap:1em}
+.v9 .vtop .vmenu{display:none}
+.v9 .vfind,.v9 .vfind div,.v9 .vcampus,.v9 .vstats,.v9 .vcards button{background:var(--panel);color:var(--ink);border:1px solid var(--border);box-shadow:var(--shadow)}
+.v9 .vfind kbd,.v9 .vstats p+p,.v9 .vstats article>div+div{border-color:var(--border)}
+.v9 .vfind input::placeholder{color:var(--muted)}
+.v9 .vgreet b,.v9 .vtitle button,.v9 .vstats svg{color:var(--green)}
+.v9 .vstats article b{background:radial-gradient(closest-side,var(--bg) 81%,transparent 83%),conic-gradient(#00bb7d var(--value),var(--border) 0)}
+.v9 .vstats,.v9 .vcards button{padding:1em 1.15em;border-radius:1.14em}
+.v9 .vcards button{display:block;text-align:left;overflow-wrap:anywhere}
+.v9 .vpair .vnext button{background:linear-gradient(105deg,#afff77,#6affbb);color:#003f31;font-size:.9em;padding:.6em 1.55em;border-radius:2em}
+.v9 .vpair .vnext{background-image:linear-gradient(90deg,#004e38 35%,#004f39ca 53%,#00312420),url(/study.png);background-size:100% 100%,auto 100%}
+.v9 .vgreet p,.v9 .vstats p{font-weight:400}
+.v9 .vphoto{pointer-events:none}
+[data-theme=dark] .vphoto{opacity:.5;filter:saturate(.78) brightness(.7)}
+[data-theme=dark] .vgreet{text-shadow:0 1px 7px #001325}
+[data-theme=dark] .v9>aside{background:linear-gradient(160deg,#003432,#042333 62%,#004539)}
+[data-theme=dark] .v9>aside:before{opacity:.38}
+.vinner .vphoto{height:260px;opacity:.23}
+.vinner .vcampus{top:5.8em;max-width:41%;z-index:1}
+.vcrumb{display:flex;align-items:center;gap:8px;min-height:4.8em;font-size:.93em;color:var(--muted);padding-right:40%;overflow-wrap:anywhere}
+.vcrumb .secondary{padding:6px 12px}
+.vcontent{max-width:1400px;margin:0 auto;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.vcontent .ln.portal{padding:0;width:auto}
+.vcontent :is(h1,h2,h3,h4,.paper-header b,.unit-num,.study-stat strong,.semester-progress-value strong),dialog h2{font-family:inherit;font-weight:700;letter-spacing:-.026em;color:var(--ink)}
+.vcontent h1{font-size:clamp(1.75rem,3vw,2.75rem)}
+.vcontent :is(.panel,.resume-study,.semester-progress,.course-list,.paper,.lab-card,.lesson-content,.study-stat,.lab-resource-column,.unit-card,.video-card,.management>fieldset>section,.ln section,.ln article,.formula-card,.pdf-info,.notice,.feedback),dialog,.vskeleton{
+ background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);min-width:0
+}
+.vcontent :is(.resume-study,.semester-progress,.lesson-content,.course-list){overflow:hidden}
+.vcontent :is(.semester-progress,.study-stat,.lesson-content,.notice){padding:clamp(14px,2vw,26px)}
+.vcontent .course-list{margin-top:1em}
+.vcontent :is(.course-line,.lab-card,.unit-card,.video-card):hover{background:var(--green-dim)}
+.vcontent :is(.progress,.progress i){border-radius:100px}
+.vcontent .progress i{background:linear-gradient(90deg,#008357,#00bf79)}
+.v9 :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea):not(.vfind input,.vcampus select){min-width:0;max-width:100%;border:1px solid var(--border);border-radius:11px;color:var(--ink);background:var(--panel-soft);padding:.73em .85em;font:inherit}
+.v9 option{background:var(--bg);color:var(--ink)}
+.v9 :focus-visible,dialog :focus-visible{outline:3px solid #00ac83;outline-offset:3px}
+.v9 aside :focus-visible{outline-color:#b7ffd0}
+.v9 :is(.primary,.secondary,.danger,.ln button,.tab,.chip),dialog button{border-radius:12px;font-weight:600;min-height:40px}
+.v9 :is(.primary,.ln form button,.ln nav button[aria-pressed=true]),dialog .primary{color:white;background:var(--solid);border:1px solid var(--solid)}
+.v9 :is(.primary,.ln form button):hover{background:#00543c;color:white}
+.v9 button:disabled{opacity:.65;cursor:not-allowed}
+.v9 .vfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px;margin:18px 0}
+.vfield{display:grid;gap:6px;min-width:0;font-weight:600;margin-bottom:.8em}
+.vpreview{display:block;width:100%;height:clamp(155px,21vw,320px);object-fit:cover;border-radius:16px;margin:12px 0}
+.v9 .management nav{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:10px;gap:6px}
+.v9 .management nav button{margin:0}
+.v9 .metrics div{background:linear-gradient(130deg,var(--panel-soft),var(--green-dim));border:1px solid var(--border);overflow-wrap:anywhere}
+.vtable{overflow:auto;max-width:100%}
+.vtable table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.vtable :is(td,th){padding:12px;border-bottom:1px solid var(--border)}
+.vtable th{background:var(--panel-soft)}
+.v9 .ln .answer,.v9 .ln details{padding:1em;background:var(--panel-soft);border-radius:16px;overflow-wrap:anywhere}
+.v9 .ln .answer{border-left:4px solid var(--green)}
+.v9 .ln textarea{min-height:130px}
+.v9 [role=alert]{color:var(--danger)}
+.v9 .empty{color:var(--muted)}
+.venrolled select{margin-bottom:12px}
+.vskeleton,dialog{margin:auto;width:min(92vw,460px);padding:24px}
+.vskeleton i{display:block;height:1em;border-radius:10px;background:var(--green-dim);margin-top:14px}
+.vskeleton i:last-child{width:65%}
+dialog::backdrop{background:#021c31a6;backdrop-filter:blur(5px)}
+dialog .actions{justify-content:flex-end}
+@media(max-width:960px){
+ .v9 .vtop .vmenu{display:flex;margin-right:auto}
+ .v9>aside.shown{padding:18px}
+ .v9 .vtop{gap:.65em}
+ .vcontent .desk-top{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+ .v9 .vtop{gap:.35em}
+ .vtop .vfind{position:static}
+ .vtop .vfind div{width:100%}
+ .v9 .vgreet p{background:var(--panel)}
+ .vinner .vcampus{margin:16px 0 0 auto;max-width:100%;top:auto}
+ .vcrumb{padding:0;min-height:3.8em}
+ .vcontent :is(.two,.account-grid,.lesson-layout,.lab-grid,.study-stats){grid-template-columns:1fr}
+ .v9 .vstats article>div+div{padding-left:4%}
+ .v9 .vcards button{padding:.75em}
+ .vcontent .management nav button{flex:1 0 120px}
+ .vcontent .ln button+button{margin-left:0}
+ .v9 .vpair .vnext{background-size:100% 100%,cover}
+}
+@media print{
+ .v9>aside,.v9 .vtop,.vphoto,.vcampus,.vcrumb{display:none!important}
+ .v9,.v9 main,.vcontent{display:block;background:white;color:black;padding:0}
+}
+
+
+.v9 .vside .vclose{display:none}
+.v9 main:focus{outline:none}
+.v9 .vside nav button{min-height:41px;padding:9px 15px;gap:13px}
+.v9 .vside nav button:hover{text-decoration:none;background-color:#ffffff28}
+.v9 .vside nav button[aria-current]{background:linear-gradient(115deg,#00714b,#008557)}
+.v9 .vside :is(summary,button,a){line-height:1.3}
+.v9 .vside{overscroll-behavior:contain}
+.vcontent .lesson-side .panel{padding:1em}
+.vcontent :is(.unit-list,.lab-resource-columns,.video-links){border-radius:16px;overflow:hidden}
+.vcontent .unit-row{background:var(--panel);padding:16px}
+.vcontent .unit-row:hover,.vcontent .subject-lab-tile:hover{background:var(--green-dim)}
+.vcontent .subject-lab-group{background:var(--panel);padding:1em;border:1px solid var(--border);box-shadow:var(--shadow);border-radius:20px;margin-bottom:1.5em}
+.vcontent .subject-lab-tile{padding:1em;border:1px solid var(--border);background:var(--panel-soft);border-radius:14px}
+.vcontent .lab-filter button,.vcontent .steps button,.vcontent .tag,.vcontent .choices button{border-radius:12px}
+.vcontent .vtutor{margin:1em auto;max-width:900px;padding:clamp(18px,3vw,42px);line-height:1.65;border-top:4px solid var(--green)}
+.vcontent .vtutor h2{font-size:1.75em;color:var(--green)}
+.vcontent .vtutor pre{overflow:auto;padding:1em;border-radius:14px;background:#071825;color:#d5faea}
+.vcontent .vtutor textarea{background:var(--bg);resize:vertical}
+.vcontent .vtutor form{gap:14px}
+.vcontent .vtutor form button{margin-left:auto;padding-inline:24px}
+.v9 .vtop .vuser{gap:.45em}
+.v9 :is(.vtop,.vside) button{min-height:36px}
+.v9 .vtop :is(.vtheme,.vmotion,.vmenu){min-width:28px;justify-content:center}
+.v9 .vfind:focus-within{box-shadow:0 0 0 3px var(--green)}
+.v9 .vfind input:focus{outline:0}
+.v9 .vfind div{max-height:60dvh;overflow:auto}
+.v9 .vfind div button{padding:9px 6px}
+.v9 .vfind div button:hover{background:var(--green-dim);text-decoration:none}
+.v9 .vstats article>div:first-child{padding-right:.5em}
+.v9 .vnext{overflow-wrap:anywhere}
+.v9 .vbrand b{background:#00764b}
+.v9 .vpair .vnext{background-position:center,left 18vw center}
+.v9 .vstats p{flex-wrap:wrap}
+.v9 .vside details button{padding:.5em}
+.v9.paused *,.v9.paused *::before,.v9.paused *::after{animation-play-state:paused}
+@media(max-width:960px){
+ .v9 .vside .vclose{display:block;align-self:end;padding:5px 12px;background:#004036;border-radius:10px}
+ .v9 .vside nav button{min-height:44px}
+}
+@media(max-width:740px){
+ .v9 .vtop .vfind{flex:1;min-width:0}
+ .v9 .vpair .vnext{background-position:center,left 20vw center}
+ .v9 .vtitle h2{font-size:1.3em}
+ .v9 .vcards{gap:10px}
+ .v9 .vgreet p{padding:4px}
+ .v9 .vside{max-width:90vw}
+ .vcontent .unit-row{padding:10px}
+ .vcontent .lesson-content{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .v9 *,.v9 *::after,.v9 *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

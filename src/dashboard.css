@@ -1,0 +1,112 @@
+.v9{color-scheme:light;color:#081d27;background:radial-gradient(ellipse at 84% 90%,#c8efdf,transparent 53%),#f1f8f5;min-height:100dvh;display:grid;grid-template-columns:18.8% minmax(0,1fr);font:clamp(14px,1.07vw,19px)/1.32 "Segoe UI",sans-serif}
+.v9 :where(.vside,.vtop,.vcampus,.vpair,.vcards,.vtitle) button,.v9>aside summary,.v9>aside a{display:flex;align-items:center;gap:.6em;color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:600;text-decoration:none}
+.v9 :where(.vside,.vtop,.vcampus,.vpair,.vcards,.vtitle) button:hover,.v9 summary:hover{filter:brightness(.92);text-decoration:underline}
+.v9 svg{flex:none}
+.v9>aside{position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;gap:1.5em;padding:2em 1.55vw;color:white;background:radial-gradient(ellipse 90% 30% at 100% 100%,#95e8bb,transparent),linear-gradient(150deg,#007659 -10%,#003733 20%,#00574e 64%,#098361 80%,#004d47 90%);isolation:isolate}
+.v9>aside:before,.v9>aside:after{content:"";position:absolute;z-index:-1;width:130%;height:13%;bottom:12%;left:-20%;border-radius:50%;background:linear-gradient(100deg,#b4ffca,#10c27566,transparent);transform:rotate(-16deg);animation:wave 10s ease-in-out infinite alternate}
+.v9>aside:after{bottom:7%;left:-6%;background:linear-gradient(#006352,#00493f00);animation-delay:-6s}
+@keyframes wave{to{translate:0 14px;rotate:5deg}}
+.vbrand{display:flex;gap:.45em;align-items:center;font-size:1.42em;font-weight:700;letter-spacing:-.04em;margin-bottom:.9em}
+.vbrand svg{width:2.3em;height:2.3em;color:#acfb69;fill:#09b877;stroke-width:1.5}
+.vbrand b{font-size:.66em;background:#00a765;padding:.12em .4em;border-radius:.55em}
+.vbrand small{display:block;font-size:.55em;font-weight:400;letter-spacing:0}
+.v9>aside nav{display:grid;gap:.15em}
+.v9>aside nav button,.v9>aside summary{padding:.65em 1em;gap:1.15em;font-size:1.13em;border-radius:.8em}
+.v9>aside nav button[aria-current]{background:linear-gradient(110deg,#00bd80,#00ab75 70%,#4deb8d)}
+.v9>aside nav button:hover{background:#ffffff24}
+.v9>aside details{margin-top:auto;background:#004b4166;border-radius:14px}
+.v9 summary{font-size:1em}
+.v9 main{position:relative;isolation:isolate;padding:1vw 1.65vw 3vw 2.25vw;min-width:0}
+.vphoto{position:absolute;z-index:-2;right:0;top:0;width:66%;height:clamp(310px,24vw,530px);object-fit:cover;mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(transparent,#000 26%,#000 60%,transparent);mask-composite:intersect}
+.v9 main:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:19em;background:radial-gradient(ellipse 34% 75% at 14% -40%,#e1f9ed 74%,#b7eed9 75%,transparent 130%);animation:glow 7s infinite alternate}
+@keyframes glow{to{opacity:.48}}
+.v9.paused *:before,.v9.paused *:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.v9 *:before,.v9 *:after{animation:none!important}}
+.v9 .vtop,.vfind,.vcampus,.vtitle,.vcards span,.vstats article,.vstats p,.vnext>b{display:flex;align-items:center}
+.v9 .vtop{gap:1.5em;justify-content:flex-end;height:2.6em;position:relative;z-index:4}
+.v9 .vmenu{display:none}
+.vfind,.vcampus{background:#ffffffed;border-radius:2em;box-shadow:0 3px 14px #06433617;padding:.55em 1.1em;gap:.6em;font-size:.9em}
+.vfind{width:40%;position:relative}
+.vfind input{width:100%;min-width:0;font:inherit;background:none;border:0;color:inherit;padding:0}
+.vfind kbd{white-space:nowrap;border:1px solid #cbdad6;padding:2px 6px;border-radius:8px}
+.vfind div{position:absolute;top:110%;left:0;background:white;padding:1em;box-shadow:0 8px 24px #0023;border-radius:1em;width:100%}
+.vfind div button{padding:.4em;text-align:left}
+.vuser b{display:grid;place-items:center;background:#009952;color:white;border-radius:100%;width:2em;height:2em;font-size:1.2em}
+.vuser span{max-width:10vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vmotion svg{width:17px}
+.vcampus{position:absolute;right:2vw;top:max(12.4vw,176px);font-size:.82em;max-width:32%;overflow-wrap:anywhere}
+.vcampus select{min-width:0;border:none;background:transparent;color:inherit}
+.vgreet{margin:3vw 0 1.7vw;font-size:1.52em;font-weight:500;text-shadow:0 0 8px white;overflow-wrap:anywhere;max-width:65%}
+.vhome h1,.vhome h2,.vhome p{margin:0;font-family:inherit;font-weight:700;color:inherit;letter-spacing:-.025em}
+.vhome h1{font-size:1.44em;line-height:1.35;font-weight:750}
+.vgreet b,.vtitle button{color:#006d48}
+.vgreet p{font-size:.66em;margin-top:.2em;letter-spacing:0}
+.vgreet:after{content:"";display:block;width:2.25em;height:.24em;background:#009b61;margin-top:.55em;border-radius:1em}
+.vpair,.vcards{display:grid;gap:1.1vw;grid-template-columns:1.36fr 1fr}
+.vpair section,.vcards button{border-radius:1.15em;background:#f9fcf9db;box-shadow:0 9px 22px #00463414;border:1px solid #fffe;padding:1em 1.45em;min-width:0}
+.vpair .vnext{background:linear-gradient(90deg,#005338 10%,#005338 35%,transparent 80%),url(/study.png) right center/65% 100% no-repeat,#005338;color:white;font-size:1.1em;text-shadow:0 1px 4px #00352b}
+.vnext>b{font-size:.84em;color:#fff870;gap:.55em;letter-spacing:.03em}
+.vnext h2{font-size:1.48em;margin:.16em 0 .4em;max-width:78%}
+.vbar{display:block;height:.62em;background:#bed5d1b5;border-radius:2em;flex:1}
+.vbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#007637,#00be56)}
+.vnext .vbar{width:48%;margin:.75em 0 .35em;background:#ffffff55}
+.vnext i{background:#b4ff54}
+.vnext small,.vbrand small{color:inherit;opacity:1}
+.vnext button{margin-top:.8em;border-radius:2em;background:linear-gradient(105deg,#adff70,#68ffb5);color:#004c32;font-size:.9em;padding:.55em 1.55em}
+.vstats>div{font-size:1.18em}
+.vstats article{height:85%;margin-top:.5em}
+.vstats article>div:first-child{width:42%;text-align:center;font-size:.92em}
+.vstats article b{display:grid;place-items:center;width:77%;margin:0 auto .2em;aspect-ratio:1;font-size:2em;border-radius:50%;background:radial-gradient(closest-side,#f6fbf9 81%,transparent 83%),conic-gradient(#00c67c var(--value),#dfeae7 0)}
+.vstats article>div+div{flex:1;border-left:1px solid #bed2cd;padding-left:6%}
+.vstats p{gap:.32em;padding:.75em 0;font-size:.96em}
+.vstats p+p{border-top:1px solid #c6d6d3}
+.vstats svg{color:#008050;margin-right:.45em}
+.vtitle{justify-content:space-between;margin:1.6em 0 .8em}
+.v9 .vtitle button{color:#00724c}
+.vcards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vcards button{display:block;text-align:left;padding:.8em 1.15em 1.1em;font-weight:400}
+.vcards span{justify-content:space-between;gap:1em}
+.vcards svg{color:#007451;background:#bcf4dc;padding:.42em;width:2.9em;height:2.9em;border-radius:.7em}
+.vcards button:nth-child(2) svg:first-child{background:#fff3c7;color:#cd8000}
+.vcards button:nth-child(4) svg:first-child{background:#e9dffc;color:#6e38ca}
+.vcards button:nth-child(5) svg:first-child{background:#d1ebff;color:#1165de}
+.vcards svg+svg{background:white;border-radius:50%;width:1.75em;height:1.75em;padding:.27em}
+.vcards strong{display:block;font-size:1.15em;letter-spacing:-.025em;line-height:1.15;min-height:2.3em;margin:.28em 0}
+.vcards span:last-child{margin-top:.58em}
+@media(max-width:1150px){
+ .v9{grid-template-columns:215px minmax(0,1fr)}
+ .vstats p{flex-wrap:wrap}
+ .vcards{grid-template-columns:repeat(3,1fr)}
+ .vpair{grid-template-columns:1fr 1fr}
+ .v9 .vtop{gap:1em}
+}
+@media(max-width:960px){
+ .v9{display:block}
+ .v9>aside{display:none}
+ .v9>aside.shown{display:flex;position:fixed;inset:0 auto 0 0;width:260px;z-index:10;padding:24px;gap:1em}
+ .v9 .vscrim{position:fixed;inset:0;background:#001a1677;z-index:9}
+ .v9 .vmenu{display:flex;margin-right:auto}
+ .v9 main{padding:16px}
+ .vfind{width:55%}
+ .vpair,.vcards{gap:14px}
+ .vgreet{margin:40px 0 28px}
+}
+@media(max-width:740px){
+ .vpair{grid-template-columns:1fr}
+ .vcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vcards button{padding:.8em}
+ .v9 .vtop{gap:.65em}
+ .vfind{flex:1;min-width:0;padding:.55em}
+ .vuser span,.vuser svg,kbd{display:none}
+ .vphoto{width:100%;height:300px;opacity:.68}
+ .vgreet{max-width:100%;margin:34px 0 60px;text-shadow:0 0 5px white,0 0 12px white;font-size:1.23em}
+ .vgreet p{max-width:70%;font-size:.79em;background:#f3fcf3cf;border-radius:6px}
+ .vcampus{position:relative;top:auto;right:auto;margin:-44px 0 12px auto;width:fit-content;max-width:84%}
+ .v9 main{padding:14px}
+ .v9 .vnext{padding:1.2em}
+ .vstats article{height:auto}
+ .vtitle button{font-size:.88em}
+ .vfind div{width:75vw}
+ .vcards strong{overflow-wrap:anywhere}
+}
+

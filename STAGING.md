@@ -25,6 +25,8 @@ Recheck that SQL Editor is in the **new staging project**, using the project own
 
 Run [staging/verify.sql](staging/verify.sql) in that same project before changing any fixtures. Expect `PASS - four staging policy scopes`. It uses transaction-local claims and rolls back. This checks database permissions separately from network login. The remaining files under staging include synthetic Auth and Storage definitions for local testing only.
 
+The current bundle also includes V9 campus photos and a pre-commit access check for all 14 tables. Use **Run query** as written. The editor may miss RLS enabled by SQL loops. Extra automatic RLS statements are redundant. If a guard fails, stop and inspect the staging configuration. Keep all protections enabled.
+
 ## Connect and launch
 
 The ignored `.env.staging.local` is separate from `.env.local`. A blank template is prepared locally. On another machine create it once with the following command.

@@ -1,0 +1,115 @@
+import {chromium} from 'playwright-core'
+import {mkdir} from 'node:fs/promises'
+import {start} from '../staging/app.mjs'
+import {load} from '../staging/config.mjs'
+import assert from 'node:assert/strict'
+
+const {url,key}=load()
+const server=await start({url,key},0)
+const origin='http://127.0.0.1:'+server.address().port
+const dir='.v8-check/v9'
+await mkdir(dir,{recursive:true})
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
+try{
+ const page=await browser.newPage({reducedMotion:'reduce',serviceWorkers:'block'})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.setDefaultTimeout(6000)
+ await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort())
+ await page.goto(origin)
+ const menu=page.getByRole('button',{name:'Open menu'})
+ async function nav(label){
+  if(await menu.isVisible())await menu.click()
+  await page.locator('aside nav').getByRole('button',{name:label,exact:true}).click()
+ }
+ let theme='light',width=1440
+ async function check(id,capture=true){
+  await page.locator('main').waitFor()
+  await page.evaluate(()=>document.fonts.ready)
+  const bad=await page.evaluate(()=>[...document.querySelectorAll('main,main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,4).map(e=>e.className))
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push([id,width,bad])
+  if(capture)await page.screenshot({path:dir+'/'+theme+'-'+width+'-'+id+'.png',animations:'disabled'})
+ }
+ for(theme of ['light','dark']){
+  await page.setViewportSize({width:1440,height:900})
+  if(theme==='dark'){
+   await page.getByTitle('Toggle theme').click()
+   await page.reload()
+   await page.locator('main').waitFor()
+  }
+  await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme)
+  for(width of [1440,1024,768,390]){
+   await page.setViewportSize({width,height:900})
+   for(const label of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Campus','Study planner','Account & backup','Settings']){
+    await nav(label)
+    await check(label.toLowerCase().replace(/[^a-z]+/g,'-'),width===1440||width===390)
+    if(label==='Courses'){
+     await page.locator('.course-line').nth(1).click()
+     await check('subject',width===1440||width===390)
+     await page.locator('.unit-row').first().click()
+     for(let i=0;i<5;i++){
+      await page.locator('.steps button').nth(i).click()
+      await check('lesson-'+i,width===1440||width===390)
+     }
+    }
+    if(label==='Interactive labs'){
+     const labs=page.locator('.subject-lab-tile')
+     const count=await labs.count()
+     assert.ok(count>=14)
+     for(let i=0;i<count;i++){
+      await labs.nth(i).click()
+      await check('lab-'+i,width===1440||width===390)
+      if(i===6) for(const name of ['Exercises','Theory','Resources']){
+        await page.locator('.steps').getByText(name,{exact:true}).click()
+        await check('lab-'+name.toLowerCase(),width===1440||width===390)
+      }
+      await nav(label)
+     }
+    }
+    if(label==='Math formulas'){
+     await page.getByText('Worked examples',{exact:true}).click()
+     await check('worked-examples',width===1440||width===390)
+    }
+    if(label==='Exam practice'){
+     await page.getByText('Prepare printed mock').click()
+     await check('printed-mock',width===1440||width===390)
+     await page.locator('main select').first().selectOption('comm')
+     await page.getByRole('button',{name:/Start .*question practice/}).click()
+     await check('exam',width===1440||width===390)
+     for(let i=0;i<3;i++){
+      await page.locator('.exam-test .choice').first().click()
+      await page.getByText('Check answer',{exact:true}).click()
+      await page.getByText(i===2?'See results':'Next question',{exact:true}).click()
+     }
+     await check('results',width===1440||width===390)
+    }
+    if(label==='Account & backup'){
+     await page.getByText('Forgot password?').click()
+     await check('recovery',width===1440||width===390)
+     await page.getByText('Already have an account? Sign in').click()
+     await page.getByText('New here? Create an account').click()
+     await check('registration',width===1440||width===390)
+    }
+    if(label==='Settings'){
+     await page.getByText('Reset local progress').click()
+     await page.getByRole('dialog').waitFor()
+     await check('confirmation',width===1440||width===390)
+     await page.keyboard.press('Escape')
+     await page.getByRole('dialog').waitFor({state:'detached'})
+    }
+   }
+   if(width<=768){
+    await menu.click()
+    await page.keyboard.press('Escape')
+    await page.locator('main:not([inert])').waitFor()
+   }
+   await page.keyboard.press('Control+k')
+   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Search curriculum')
+   await page.keyboard.type('matrix')
+   await page.keyboard.press('Escape')
+   assert.equal(await page.locator('main img:not([alt])').count(),0)
+   console.log(theme,width,'navigation complete')
+  }
+ }
+ assert.deepEqual(errors,[])
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

@@ -1,3 +1,7 @@
+import {Intro,Score,Meter,TileIcon} from './Learning.jsx'
+import {GraduationCap,ShieldCheck,Layers,Users,RefreshCw,FileText,BookOpen,Clock} from 'lucide-react'
+import {Photos} from './Photos.jsx'
+import {Tabs,DataTable,Empty,Field,Skeleton,confirmAction} from "./UI.jsx"
 import React, { useState, useEffect } from 'react'
 import { supabase as db } from './supabase.js'
 import Tutor, { ask, MathText } from './Tutor.jsx'
@@ -12,7 +16,7 @@ export const titles = {
 }
 const table = (name) => db.from('ln_' + name)
 const pending =
-  'BIT campus is awaiting the V8 database upgrade. Your study desk and existing account remain available.'
+  'Campus is awaiting the database upgrade. Your study desk and existing account remain available.'
 export async function readCampusRole(client = db) {
   try {
     const { data, error } = await client.rpc('ln_portal_role')
@@ -73,7 +77,7 @@ function Access({ data, uid, save, selected }) {
     <section>
       <h3>Administrator access</h3>
       <p>
-        Use the account UUID shown in BIT campus. Revoke an existing role before
+        Use the account UUID shown in Campus. Revoke an existing role before
         assigning a different one.
       </p>
       <Form
@@ -122,9 +126,7 @@ function Access({ data, uid, save, selected }) {
           | {r.user_id}
           {r.user_id !== uid && (platform || r.role === 'teacher') && (
             <button
-              onClick={() => {
-                if (
-                  window.confirm(
+              onClick={async () => { if (await confirmAction(
                     'Revoke ' +
                       titles[r.role] +
                       ' access for ' +
@@ -163,9 +165,7 @@ function AcademicSetup({ data, save, institution }) {
           }),
         )}
       />
-      <small>
-        Only BIT is open for groups. Other programs are planning records.
-      </small>
+
       {data.programs
         .filter((p) => p.institution === institution)
         .map((p) => (
@@ -189,7 +189,6 @@ function AcademicSetup({ data, save, institution }) {
               .map((t) => (
                 <div key={t.name}>
                   <b>{t.name}</b>
-                  {p.name === 'BIT' && (
                     <Form
                       field="Batch and section"
                       label="Create group"
@@ -202,7 +201,6 @@ function AcademicSetup({ data, save, institution }) {
                         }),
                       )}
                     />
-                  )}
                 </div>
               ))}
           </article>
@@ -233,9 +231,8 @@ export function PlatformDashboard(props) {
               action={save((v) => table('institutions').insert(v))}
             />
           </section>
-          {data.institutions.map((i) => (
-            <AcademicSetup {...props} key={i.name} institution={i.name} />
-          ))}
+          <Photos institutions={data.institutions} refresh={props.run}/>
+          {data.institutions.map(i=><AcademicSetup {...props} key={i.name} institution={i.name}/>)}
         </>
       )}
       {show('System & AI') && (
@@ -483,9 +480,7 @@ function Materials({ subject: s, data, staff, session, save, run }) {
                 </button>
                 {staff && session.user.id === f.owner_id && (
                   <button
-                    onClick={() => {
-                      if (
-                        window.confirm(
+                    onClick={async () => { if (await confirmAction(
                           'Send this document to Gemini? The transcript and classification will be visible to the group.',
                         )
                       )
@@ -535,10 +530,8 @@ function Group(props) {
   const roster = data.members.filter((m) => m.cohort === g.id)
   const status = roster.find((m) => m.student === uid)?.status
   return (
-    <section>
-      <h3>
-        {g.institution} | {g.program} | {g.semester} | {g.name}
-      </h3>
+    <section className="group-card">
+      <header className="shelf"><TileIcon icon={GraduationCap}/><h3>{g.institution} / {g.name}</h3><b className="tag">{g.program} ? {g.semester}</b></header>
       {tab === 'Students' && ['super_admin', 'admin'].includes(data.role) && (
         <Form
           label="Assign teacher"
@@ -593,8 +586,8 @@ function Group(props) {
           <h4>Students ({roster.length})</h4>
           {!roster.length && <p>No applications in this group yet.</p>}
           {roster.map((m) => (
-            <p key={m.student}>
-              {m.registration} | {m.student} | {m.status}
+            <div className="member-line" key={m.student}>
+              <div><strong>{m.registration}</strong><small>{m.student}</small></div><b className="tag">{m.status}</b>
               {Object.entries({
                 verified: 'Approve',
                 rejected: 'Reject',
@@ -617,7 +610,7 @@ function Group(props) {
                     {label}
                   </button>
                 ))}
-            </p>
+            </div>
           ))}
         </>
       )}
@@ -634,7 +627,7 @@ function Group(props) {
       )}
       {(!staff || tab === 'Materials') &&
         data.subjects
-          .filter((s) => s.cohort === g.id)
+          .filter((s) => s.cohort === g.id && (!props.subjectId||props.subjectId===s.id))
           .map((s) => <Materials {...props} key={s.id} subject={s} />)}
     </section>
   )
@@ -740,35 +733,18 @@ function ExportReport({ role }) {
 }
 function Reports({ data }) {
   return (
-    <section>
-      <h3>
-        {data.role === 'super_admin' ? 'Platform analytics' : 'Group reports'}
-      </h3>
-      <p>
-        Students are counted once. Verification totals count memberships across
-        your groups.
-      </p>
-      <ExportReport role={data.role} />
-      <dl className="metrics">
-        {Object.entries(data.report)
-          .filter(([key]) => key !== 'role')
-          .map(([key, value]) => (
-            <div key={key}>
-              <dt>{key}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-      </dl>
-      {data.groups.map((g) => {
-        const roster = data.members.filter((m) => m.cohort === g.id)
-        return (
-          <p key={g.id}>
-            {g.institution} / {g.semester} / {g.name} |{' '}
-            {roster.filter((m) => m.status === 'verified').length} verified of{' '}
-            {roster.length} applications
-          </p>
-        )
-      })}
+    <section className="report">
+      <div className="shelf"><h3><Layers/>{data.role==='super_admin'?'Platform analytics':'Group reports'}</h3><ExportReport role={data.role}/></div>
+      <div className="metrics summary-grid">
+       {Object.entries(data.report).filter(([key])=>key!=='role').map(([key,value])=>
+        <Score key={key} label={key} value={value} icon={({Groups:Layers,Students:Users,Verified:ShieldCheck,Subjects:BookOpen,Materials:FileText})[key]||Clock}/>)}
+      </div>
+      <h3>Enrollment by group</h3>
+      <p>Students are counted once. Verification totals count memberships across your groups.</p>
+      <DataTable headers={['Institution','Program','Semester','Group','Verified','Applications']} rows={data.groups.map(g=>{
+        const roster=data.members.filter(m=>m.cohort===g.id)
+        return [g.id,g.institution,g.program,g.semester,g.name,<div className="verified">{roster.filter(m=>m.status==='verified').length}<Meter value={roster.length?100*roster.filter(m=>m.status==='verified').length/roster.length:0}/></div>,roster.length]
+      })}/>
     </section>
   )
 }
@@ -868,25 +844,11 @@ export function Management({ props, portal }) {
   ]
   return (
     <div className="management">
-      <header>
-        <div>
-          <small>LearnNova / {titles[data.role]}</small>
-          <h1>{dashboardTitle(portal)}</h1>
-        </div>
-        <button onClick={() => run()}>Refresh</button>
-      </header>
-      <nav aria-label="Management">
-        {tabs.map((item) => (
-          <button
-            aria-pressed={tab === item}
-            key={item}
-            onClick={() => choose(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </nav>
-      <fieldset disabled={busy}>
+      <Intro title={dashboardTitle(portal)} subtitle={titles[data.role]+' / '+tab}>
+       <button onClick={()=>run()}><RefreshCw size={17}/>Refresh</button>
+      </Intro>
+      <Tabs label="Management" items={tabs} value={tab} onChange={choose}/>
+      <fieldset className="manage-grid" disabled={busy}>
         {tab === 'Overview' && (
           <>
             <Reports data={data} />
@@ -923,12 +885,12 @@ export function Management({ props, portal }) {
   )
 }
 
-export default function Campus({ session, go, portal = '' }) {
+export default function Campus({ session, go, selection, portal = '' }) {
   return <CampusView key={JSON.stringify([session?.user?.id, session?.user?.is_anonymous, portal])}
-    session={session} go={go} portal={portal} />
+    session={session} go={go} selection={selection} portal={portal} />
 }
 
-function CampusView({ session, go, portal }) {
+function CampusView({ session, go, selection, portal }) {
   const uid = session?.user?.is_anonymous ? null : session?.user?.id
   const [data, set] = useState(null),
     [busy, wait] = useState(false),
@@ -995,19 +957,19 @@ function CampusView({ session, go, portal }) {
   }, [uid, portal])
   if (!uid)
     return (
-      <p className="panel">
-        <button onClick={() => go('account')}>Sign in</button> to access BIT
-        campus.
-      </p>
+      <><Intro title="My campus" subtitle="Find your institution and study group." icon={GraduationCap}/>
+      <div className="focus-row"><section className="spotlight"><h2>Connect your account</h2><p>Sign in to request verification and view your shared materials.</p><button onClick={()=>go('account')}>Sign in</button></section>
+      <section className="panel"><h3><ShieldCheck/>Enrollment</h3><p>Choose a program, semester and batch. After verification, your group's subjects and announcements appear here.</p></section></div></>
     )
   const save = (request) => (values, form) =>
     run(() => check(request(values)), form)
-  const props = { data, save, run, uid, session, busy, staff: !!portal }
+  const props = { data, save, run, uid, session, selection, busy, staff: !!portal }
+  if (!data && !error) return <Skeleton label="Checking campus access"/>
   if (!data)
     return (
       <section className="panel">
         <p aria-live="polite" role={error ? 'alert' : 'status'}>
-          {error || 'Checking campus access...'}
+          {error}
         </p>
         {error && <button onClick={() => run()}>Retry</button>}
       </section>
@@ -1023,17 +985,43 @@ function CampusView({ session, go, portal }) {
     )
   return (
     <fieldset className="ln" disabled={busy}>
-      <h2>BIT campus</h2>
+      <Intro title="My campus" subtitle="Browse groups, announcements and shared materials." icon={GraduationCap}/>
       <p>
         {titles[data.role]} | {uid}
       </p>
       <button onClick={() => run()}>Refresh</button>
       {busy && <p role="status">Refreshing campus...</p>}
       {data.role === 'student' && <Notifications data={data} uid={uid} />}
-      {!data.groups.length && <p>No groups available.</p>}
-      {data.groups.map((g) => (
-        <Group key={g.id} {...props} group={g} />
-      ))}
+      <GroupBrowser {...props}/>
     </fieldset>
   )
+}
+
+function GroupBrowser(props){
+ const {data,selection}=props
+ const initial=data.groups.find(g=>g.id===selection?.group)
+ const keys=['institution','program','semester','id']
+ const [filters,set]=useState(()=>initial?keys.map(k=>initial[k]).concat(selection.subject||''):[])
+ const change=(i,v)=>set([...keys.slice(0,i).map((_,j)=>filters[j]||''),v])
+ let groups=data.groups
+ const menus=keys.map((key,i)=>{
+  const options=new Map(groups.map(g=>[g[key],key==='id'?g.name:g[key]]))
+  if(filters[i])groups=groups.filter(g=>g[key]===filters[i])
+  return <Field key={key} label={['Institution','Program','Semester','Group or batch'][i]}>
+   <select value={filters[i]||''} onChange={e=>change(i,e.target.value)}>
+    <option value="">All</option>{[...options].map(([v,n])=><option key={v} value={v}>{n}</option>)}
+   </select></Field>
+ })
+ const ids=new Set(groups.map(g=>g.id))
+ const subjects=data.subjects.filter(s=>ids.has(s.cohort))
+ return <>
+  <div className="vfilters">{menus}
+   <Field label="Subject"><select value={filters[4]||''} onChange={e=>change(4,e.target.value)}>
+    <option value="">All</option>{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
+   </select></Field>
+  </div>
+  {!groups.length&&<Empty>No matching groups.</Empty>}
+  {groups.filter(g=>!filters[4]||subjects.some(s=>s.id===filters[4]&&s.cohort===g.id)).map(g=>
+   <Group key={g.id} {...props} group={g} subjectId={filters[4]}/>)}
+ </>
 }

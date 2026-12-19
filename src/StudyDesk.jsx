@@ -12,7 +12,7 @@ const courseTopics={
 };
 export function CourseList({p, openSubject, includeFoundation=false}){
   const list=includeFoundation?[foundations,...subjects]:subjects;
-  return <div className="course-list" aria-label="Semester subjects">
+  return <div className="course-list" aria-label="Library subjects">
     <div className="course-list-head" aria-hidden="true"><span>Subject</span><span>Units</span><span>Progress</span><span/></div>
     {list.map(s=>{
       const done=s.units.filter((_,i)=>p.completed[s.id+'-'+(i+1)]).length;
@@ -33,7 +33,7 @@ export default function StudyDesk({p,next,done,totalXP,mastery,openSubject,openL
   const dateLabel=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   return <div className="study-desk">
     <header className="desk-header">
-      <div><p className="desk-context">BIT / Semester I</p><h1>Study desk</h1><p className="desk-greeting">Hello, {p.name||'student'}. What are you working on today?</p></div>
+      <div><p className="desk-context">Independent study</p><h1>Study desk</h1><p className="desk-greeting">Hello, {p.name||'student'}. What are you working on today?</p></div>
       <div className="desk-date"><CalendarDays size={17}/><span>{dateLabel}</span></div>
     </header>
     <div className="desk-top">
@@ -48,8 +48,8 @@ export default function StudyDesk({p,next,done,totalXP,mastery,openSubject,openL
         <div className="resume-bottom">Lesson notes, worked example and written practice</div>
       </section>
       <section className="semester-progress">
-        <h2>Semester progress</h2>
-        <div className="semester-progress-value"><strong>{done}<span> / 39</span></strong><span>{mastery}%</span></div>
+        <h2>Library progress</h2>
+        <div className="semester-progress-value"><strong>{done}<span> / {subjects.reduce((n,s)=>n+s.units.length,0)}</span></strong><span>{mastery}%</span></div>
         <div className="progress" aria-label={mastery+' percent completed'}><i style={{width:mastery+'%'}}/></div>
         <p>Unit introductions completed</p>
         <div className="study-stats">

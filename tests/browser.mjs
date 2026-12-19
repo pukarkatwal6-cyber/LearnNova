@@ -69,7 +69,7 @@ try {
   }
   console.log('Guest direct routes blocked despite forged local role')
   const nav = (name) =>
-    page.locator('nav button').filter({ hasText: name }).click()
+    page.locator('aside nav').getByRole('button',{name,exact:true}).click()
   await page.locator('main h1').first().waitFor()
   const watched = Object.keys(server.watcher.getWatched())
   assert.ok(watched.some((path) => path.endsWith('src')))
@@ -77,6 +77,11 @@ try {
   console.log('Vite watcher excludes .v8-check')
   if (process.env.LEARNNOVA_SCREENSHOT)
     await page.screenshot({ path: '.v8-check/home.png' })
+  assert.equal(await page.locator('.vcards button').count(),5)
+  await page.getByTitle('Pause animations').click()
+  await page.reload()
+  await page.getByTitle('Enable animations').click()
+  await nav('Study desk')
   for (const name of [
     'Courses',
     'Interactive labs',
@@ -86,12 +91,12 @@ try {
     'Revision',
     'Study planner',
     'SUK AI Tutor',
-    'BIT campus',
+    'Campus',
     'Study desk',
   ]) {
     await nav(name)
     const main = page.locator('main')
-    if (name === 'BIT campus') {
+    if (name === 'Campus') {
       await main.getByRole('button', { name: 'Sign in', exact: true }).click()
       await main.locator('input[type=email]').waitFor()
     }
@@ -110,7 +115,7 @@ try {
       return error.message
     }
   })
-  assert.match(message, /awaiting the V8 database upgrade/)
+  assert.match(message, /awaiting the database upgrade/)
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -130,7 +135,7 @@ try {
     await mobile.screenshot({ path: '.v8-check/mobile.png' })
   await assertStudy(mobile)
   await mobile.getByRole('button', { name: 'Open menu' }).tap()
-  await mobile.locator('nav button').filter({ hasText: 'BIT campus' }).tap()
+  await mobile.locator('nav button').filter({ hasText: 'Campus' }).tap()
   await mobile
     .locator('main')
     .getByRole('button', { name: 'Sign in', exact: true })
