@@ -22,4 +22,3 @@ for(const p of await readdir('dist',{recursive:true})){
 }
 if(manuals.size||!total)throw Error('Incomplete release bundle')
 console.log(total,'files checked. Static checks only. Confirm existing paper distribution rights before publishing.')
-
