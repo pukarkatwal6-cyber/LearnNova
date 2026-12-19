@@ -25,7 +25,7 @@ Teacher and Institution Admin intentionally share a route. The teacher had no Ac
 
 ### Release gates still open
 
-1. A current staging archive, private Storage inventory, independent byte copy and approved isolated restore remain unverified. The expected recovery directory was absent. Inspect hosted backup timestamps, recovery objectives and incident audit evidence with the operator.
+1. Staging archive and isolated text recovery verified. See the December 19 evidence below for remaining limitations.
 2. The two migration files still match the hashes below. Obtain staging approval before applying them. Keep V10 flags disabled until hosted publication, cross-tenant and cross-device tests pass. The browser-profile sync test used a local database and simulated transport.
 3. The candidate excludes the unlicensed scan. Earlier snapshots may still distribute it. The academic outline remains provisional. See V10-MISSING.md.
 4. GitHub reports a public, unarchived repository with main as default. The remote main Pages workflow matched the local blob and deploys on main pushes or manual dispatch. Local subpath checks passed. The remote Actions runner, deployment variables, Pages configuration and a same-origin Node host for reports have not been verified. The local build used Node 24 and Actions specifies Node 22. Run CI on the approved candidate before release. No push, merge, workflow dispatch or deployment was performed.
@@ -142,3 +142,13 @@ gh run list --workflow deploy.yml --branch main --limit 1
 ~~~
 
 Pages builds hide CSV export and allow only the four role manual PDFs. The previous scan remains in Git history and the cached origin/main tree. Check the old public URL after authorized replacement. No history rewrite. For full reports use the same-origin Node configuration above. No such hosted target is verified. Do not advertise Pages as the full server edition.
+
+## December 19 staging recovery evidence and approval gate
+
+Archive inventory time 2026-12-19 15:14:57 UTC. PostgreSQL 17.12 archive, 469,303 bytes. The recomputed SHA-256 matched the private inventory, isolated rehearsal and Storage manifests. All 1,165 entries were owned by the current user with no foreign allow rules or reparse points. The root ACL was protected. No rehearsal PID file remained. Matching local hashes establish consistency, not independent authenticity or off-machine durability.
+
+The archive lists 51 public, auth and storage table data entries, including Auth users and identities. The existing isolated text rehearsal reported 216 rows across 51 tables. One bucket contained zero objects. Storage inventory and export agree. No object bytes existed to restore. The schema decoded with 39 public policies, 15 public foreign keys and four extensions. The rehearsal did not restore typed tables, sequence state, constraints, extensions, functions, ownership, grants or RLS behavior from the hosted archive. Cluster-wide roles and Supabase service configuration require separate recovery. No Auth login or session recovery was proven. Keep the private archive and follow the Auth precautions above in the release runbook.
+
+The snapshot contains the required user and group primary keys, group and membership columns, Auth UID and account, role, staff and admin helpers. No conflicting V10 table, function or explicit index names were found. The two reviewed script hashes are unchanged. Evidence supports consideration of these additive staging transactions only. Full disaster recovery and production readiness remain open.
+
+Await explicit staging approval. Recheck target identity, schema drift, role grants and baseline counts before writing. Stop on drift or conflicts. Apply curriculum first with error-stop and bounded lock waits. Check new objects, RLS, grants and existing records before practice. Abort any failing open transaction. If curriculum commits and practice fails, leave curriculum in place with both flags off. After any committed failure, stop testing, disable exposure, retain all data and review a separately approved corrective migration. Flags alone do not revoke database grants. For unexpected access, contain affected RPC or table grants under explicit authorization. Do not drop tables, replay the archive over staging or reset Auth.

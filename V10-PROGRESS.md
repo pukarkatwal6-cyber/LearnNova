@@ -105,4 +105,8 @@ V10-MATRIX.md maps 37 candidate units from pages 12–23 to the local catalog. S
 
 - 61 automated tests passed, zero failed. npm audit reported zero vulnerabilities. The role file passed user-only ACL and Git exclusion checks. Registry validation covered 285 records. Visual navigation passed in light and dark modes. Node and static Pages builds passed the 74-file artifact check.
 - Removed the unverified math scan from public assets and preserved it privately on this workstation. Pages shows the CSV hosting limitation. Offline SUK remains enabled. PR verification is separate from the main deployment workflow.
-- Synthetic PostgreSQL 19 rehearsal passed both migrations, schema restore and a separate 24-table, 45-row text round trip. Storage fixture checks passed. No current hosted backup, object copy, full hosted recovery, migration approval or post-migration role and device results yet. See V10-RELEASE.md for operator steps. Hold release.
+- Synthetic PostgreSQL 19 rehearsal passed both migrations, schema restore and a separate 24-table, 45-row text round trip. Storage fixture checks passed. See the subsequent recovery verification below for the updated gate. See V10-RELEASE.md for operator steps. Hold release.
+
+## Staging archive verified after operator capture
+
+Local SHA-256, ACLs, schema prerequisites and recovery evidence passed inspection. 51 tables, 216 rows, one bucket, zero objects. The rehearsal covered text rows only. Full managed schema and Auth recovery remain unproven. See V10-RELEASE.md. Staging approval pending.
