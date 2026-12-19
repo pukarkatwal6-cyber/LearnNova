@@ -120,11 +120,8 @@ try{
     if(label==='Exam practice'){
      if(width===1440){
       await page.evaluate(()=>{window.blocks=[];document.addEventListener('securitypolicyviolation',e=>window.blocks.push(e.effectiveDirective))})
-      const pdf=page.waitForResponse(res=>res.url().endsWith('.pdf')&&res.ok())
-      await page.getByText('Preview here').click()
-      assert.match((await pdf).headers()['content-type'],/application\/pdf/)
-      await page.locator('iframe.past-pdf').waitFor()
-      await page.getByText('Hide preview').click()
+      await page.getByText(/Distribution permission is pending/).waitFor()
+      assert.equal(await page.locator('.past-paper iframe,.past-paper a').count(),0)
       assert.deepEqual(await page.evaluate(()=>window.blocks),[])
      }
      await page.getByText('Prepare printed mock').click()

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:net'
 import assert from 'node:assert/strict'
+import {rehearse} from './rehearse.mjs'
 import {inspect} from './inventory.mjs'
 import { bundle } from './bundle.mjs'
 
@@ -71,6 +72,8 @@ try {
   assert.match(original.replaceAll('\r',''), /^4\n[1-9]\d*\n[1-9]\d*\n\w+\nstudent\|Demo learner\nDemo calculus\n2\|0$/)
   run('pg_dump', ['-Fc', '-f', file, 'fixture'])
   const manifest=await inspect(file,bin)
+  writeFileSync(file+'.inventory.json',JSON.stringify(manifest),{flag:'wx'})
+  await rehearse(file)
   assert.ok(manifest.objects.some(x=>x.name==='synthetic/fixture.txt'))
   run('pg_restore', ['--exit-on-error', '--single-transaction', '-d', 'recovered', file])
   assert.equal(verify('recovered'), original)

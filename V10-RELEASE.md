@@ -27,7 +27,7 @@ Teacher and Institution Admin intentionally share a route. The teacher had no Ac
 
 1. A current staging archive, private Storage inventory, independent byte copy and approved isolated restore remain unverified. The expected recovery directory was absent. Inspect hosted backup timestamps, recovery objectives and incident audit evidence with the operator.
 2. The two migration files still match the hashes below. Obtain staging approval before applying them. Keep V10 flags disabled until hosted publication, cross-tenant and cross-device tests pass. The browser-profile sync test used a local database and simulated transport.
-3. Confirm permission to distribute the tracked public/resources/bit-math-i-past-papers.pdf before a public build. The academic outline remains provisional. See V10-MISSING.md.
+3. The candidate excludes the unlicensed scan. Earlier snapshots may still distribute it. The academic outline remains provisional. See V10-MISSING.md.
 4. GitHub reports a public, unarchived repository with main as default. The remote main Pages workflow matched the local blob and deploys on main pushes or manual dispatch. Local subpath checks passed. The remote Actions runner, deployment variables, Pages configuration and a same-origin Node host for reports have not been verified. The local build used Node 24 and Actions specifies Node 22. Run CI on the approved candidate before release. No push, merge, workflow dispatch or deployment was performed.
 
 ## Offline tutor in staging
@@ -97,3 +97,48 @@ Courses → subject → Supplementary practice offers five families per course. 
 
 Materials → group → Curriculum draft studio accepts standard lessons. Leave exact answers empty for a reflection or separate alternatives with a vertical bar. Treat downloaded drafts as confidential because they can include answer keys. Validate, save a revision, refresh and submit for review. Students use Load assigned courses after publication. Repeated correct answers over time are practice evidence. A reviewed mastery model, full syllabus coverage, teacher progress reporting for new checks, complete cross-device testing, human accessibility validation and provider eligibility remain open.
 
+
+## December 19 release candidate
+
+**Hold hosted changes.** Earlier smoke checks covered the four recovered accounts on the existing schema. They do not establish V10 hosted permissions. Offline SUK remains local guidance. External generation stays disabled.
+
+### Operator recovery gate
+
+Download the staging database CA to Downloads as learnnova-staging.crt. In Windows PowerShell from the repository root run
+
+~~~powershell
+powershell.exe -NoProfile -File .\staging\backup.ps1 -Certificate "$env:USERPROFILE\Downloads\learnnova-staging.crt"
+~~~
+
+Confirm the direct staging hostname independently against Connect. Use only the masked database password prompt and, if required, the masked current staging secret key prompt. Never paste a URI. Retain the private recovery folder on encrypted storage. Its ACL limits access but does not encrypt it. Preserve the archive, inventory, isolated cluster evidence and object manifest together. Keep all recovery material outside Git. Record only UTC time, counts and pass/fail in shared evidence.
+
+The read-only dump uses TLS hostname verification. The utility decodes the archive and rechecks its SHA-256. An isolated loopback cluster round-trips public, auth and storage COPY rows as text and compares bytes. This demonstrates data extraction and reinsertion only. It does not validate managed extensions, original constraints, grants, policies, sequences or service startup. The separate synthetic restore tests schema and policies on fixtures. Require a compatible isolated schema restore before claiming full recovery. Storage export reads each inventoried object twice and compares SHA-256 with numbered local files and restored copies. Zero objects means no file recovery was exercised. Quiesce uploads and repeat if objects change. A local copy does not prove a hosted re-upload.
+
+Treat Auth rows as highly sensitive. Preserving IDs, password hashes where present and identity records does not recover provider credentials, signing keys, redirect configuration, SMTP, MFA operation or valid sessions. Do not replay sessions. Verify identity links and fresh authentication in an approved isolated recovery environment. See [Supabase backup scope](https://supabase.com/docs/guides/platform/backups).
+
+### Migration decision
+
+The unchanged scripts passed sequential synthetic application on PostgreSQL 19. Before approval compare the hosted schema with V9 campus, check helper signatures and existing grants, confirm no conflicting V10 tables or functions and preserve a fresh recovery point. Both scripts create new objects and use separate transactions. Neither is idempotent. The curriculum migration adds six RLS tables with scoped RPCs and can prevent deletion of referenced groups. Practice adds one RLS table and an invoker summary. Deleting an Auth user later would cascade to their new evidence and practice rows. Neither migration backfills or replaces existing progress. Stop on any failure. A failed second transaction leaves the first committed. Disable both flags and retain new data if rolling back the app.
+
+After recovery evidence and preflight, request explicit approval for staging only, naming database/v10-curriculum.sql followed by database/v10-practice.sql and their recorded hashes. Compare before/after user IDs, memberships, progress and policy scope. Exercise each role and cross-institution denial. Use two separate devices on the same test learner, record a practice attempt and published lesson check, verify distinct sessions converge after reload and offline replay, and confirm no duplicate credit or other-user visibility.
+
+### Commands for later approval only
+
+Run from the verified candidate. Check GitHub Pages uses Actions and both public Supabase repository variables point to the intended approved target. The default branch workflow must contain the release checks before dispatch. Check the candidate SHA in the Actions run. Each remote action requires approval.
+
+~~~powershell
+git status -sb
+git rev-parse HEAD
+git push -u origin learnnova-v10
+gh pr create --base main --head learnnova-v10 --title "LearnNova V10" --body "See V10-RELEASE.md for verification and recovery gates."
+gh pr checks learnnova-v10 --watch
+~~~
+
+The verification workflow runs on pull requests to main. Confirm it passes before merge. A merge to main triggers Pages deployment, so require both merge and deployment approval before running
+
+~~~powershell
+gh pr merge learnnova-v10 --merge --match-head-commit (git rev-parse HEAD)
+gh run list --workflow deploy.yml --branch main --limit 1
+~~~
+
+Pages builds hide CSV export and allow only the four role manual PDFs. The previous scan remains in Git history and the cached origin/main tree. Check the old public URL after authorized replacement. No history rewrite. For full reports use the same-origin Node configuration above. No such hosted target is verified. Do not advertise Pages as the full server edition.

@@ -1,20 +1,13 @@
 import {MathText} from './Tutor.jsx'
 import {equations} from './equations.js'
 import React,{useMemo,useState} from 'react';
-import {BookOpen,ChevronRight,Download,FileText,ExternalLink,Printer,Search,Copy,Check} from 'lucide-react';
+import {BookOpen,ChevronRight,Printer,Search,Copy,Check} from 'lucide-react';
 import {formulaGroups,formulaCount,findFormulas} from './formulas.js';
 import {useSaved} from './Workspaces.jsx'
 import {Jump,Meter,Intro} from './Learning.jsx'
 import {Calculator,Layers,Target,ListChecks,Play} from 'lucide-react'
-const pdf=import.meta.env.BASE_URL+'resources/bit-math-i-past-papers.pdf';
 export function PastPapers(){
- const [expanded,Expand]=useState(false);
- return <section className="past-paper panel">
-  <div className="pdf-info"><div className="pdf-symbol"><FileText size={31}/><span>PDF</span></div><div><span className="resource-meta">Mathematics I · Uploaded collection</span><h2>BIT First Semester — Past Questions</h2><p>Original all-year question collection · 28 pages · 8.2 MB</p></div></div>
-  <div className="actions"><a className="primary" href={pdf} target="_blank" rel="noopener noreferrer"><BookOpen size={17}/> Open PDF <ExternalLink size={14}/></a><a className="secondary" href={pdf} download="BIT_Mathematics_I_Past_Questions.pdf"><Download size={17}/> Download</a><button className="secondary" onClick={()=>Expand(v=>!v)}>{expanded?'Hide preview':'Preview here'}</button></div>
-  <p className="resource-note">Use the PDF to attempt questions on paper. Open it in your browser to print selected pages. The collection is preserved as supplied; individual years and solutions have not been indexed.</p>
-  {expanded&&<iframe className="past-pdf" src={pdf} title="Original mathematics past question collection"/>}
- </section>
+ return <section className="past-paper panel"><h2>Mathematics I past papers</h2><p>Distribution permission is pending. Use the practice questions and printed mock below for revision.</p></section>
 }
 export function FormulaLibrary({openLesson,go,uid}){
  const [query,Q]=useState(''),[topic,T]=useState('math-8'),[copied,C]=useState('');

@@ -14,3 +14,6 @@ backend/local-data.json
 *.dump
 *.sql.gz
 *.pgpass
+
+.private-resources/
+LearnNova-Recovery-*/

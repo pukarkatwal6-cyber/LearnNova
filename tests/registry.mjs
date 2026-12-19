@@ -30,7 +30,7 @@ for(const {id} of subjects){
 }
 add('c','BCA exercise list',pdf,'Pages 22–23, BCA heading',supp,[],['Programming exercises, no confirmed BIT mapping'])
 add('it','Seven practical areas',pdf,'Pages 13–14','Provisional',[],['Windows','DOS','documents','spreadsheets','presentation','internet','hardware'])
-add('math','Mathematics paper collection','public/resources/bit-math-i-past-papers.pdf','User-supplied scan, duplicate at .v8-check/resources/bit-math-i-past-papers.pdf',review)
+add('math','Mathematics paper collection',null,'Private scan withheld pending distribution rights',review)
 for(const s of subjects)for(const link of examSources)
  add(s.id,link.title,'src/curriculum.js',link.url,review,[],[],'Index link only. Paper rights unknown.')
 for(const l of lessons){

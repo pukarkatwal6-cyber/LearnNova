@@ -631,6 +631,7 @@ function Directory({ selected, pick }) {
 }
 function ExportReport({ role }) {
   const [error, report] = useState('')
+  if (import.meta.env.VITE_STATIC_PAGES === 'true') return <small>CSV export requires the school?s server edition.</small>
   async function download() {
     report('')
     try {

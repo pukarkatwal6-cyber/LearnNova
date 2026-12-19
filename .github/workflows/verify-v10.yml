@@ -1,5 +1,7 @@
 name: Verify V10 preview
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

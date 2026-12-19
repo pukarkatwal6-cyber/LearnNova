@@ -100,3 +100,9 @@ V10-MATRIX.md maps 37 candidate units from pages 12–23 to the local catalog. S
 - IT pages 12–14 describe nine units and seven lab areas. Audit Windows, DOS, documents, spreadsheets, presentations, communication and hardware separately. Storage overlaps it-2. The trends lesson title is misleading for this edition. No direct hardware unit.
 - Society and ethics pages 19–20 need comparative theory and case rubrics beyond one privacy scenario. Communication pages 17–18 need observed speaking, reading and genre-specific writing rubrics beyond a rewriting activity.
 - Project I on page 24 is a separate course outside the five requested subjects. Confirm scope before adding it.
+
+## 2026-12-19 release candidate verification
+
+- 61 automated tests passed, zero failed. npm audit reported zero vulnerabilities. The role file passed user-only ACL and Git exclusion checks. Registry validation covered 285 records. Visual navigation passed in light and dark modes. Node and static Pages builds passed the 74-file artifact check.
+- Removed the unverified math scan from public assets and preserved it privately on this workstation. Pages shows the CSV hosting limitation. Offline SUK remains enabled. PR verification is separate from the main deployment workflow.
+- Synthetic PostgreSQL 19 rehearsal passed both migrations, schema restore and a separate 24-table, 45-row text round trip. Storage fixture checks passed. No current hosted backup, object copy, full hosted recovery, migration approval or post-migration role and device results yet. See V10-RELEASE.md for operator steps. Hold release.

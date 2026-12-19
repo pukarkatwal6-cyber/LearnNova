@@ -9,9 +9,8 @@ test('reference covers all eight math units plus foundations with navigable less
  assert.ok(findFormulas('determinant','math-8')[0].items.length);
  assert.equal(findFormulas('nonexistent question').length,0);
 });
-test('user supplied PDF packaged unchanged in expected path',async()=>{
- const bytes=await readFile(new URL('../public/resources/bit-math-i-past-papers.pdf',import.meta.url));
- assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.equal(bytes.length,8572744);
+test('unlicensed scan stays outside public assets',async()=>{
+ await assert.rejects(readFile(new URL('../public/resources/bit-math-i-past-papers.pdf',import.meta.url)),{code:'ENOENT'});
 });
 test('Offline SUK coexists with formula and exam pages',async()=>{
  const app=await readFile(new URL('../src/main.jsx',import.meta.url),'utf8');
