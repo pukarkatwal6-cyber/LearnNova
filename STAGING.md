@@ -60,3 +60,20 @@ Use npm run stage to build and serve the local staging application. The hosted c
 With the trusted local staging server running at 127.0.0.1:4178, run npm run test:hosted. This uses separate temporary browser contexts, checks the verified server role and authorized UI, then tests a forbidden portal. No account creation, data edits, AI calls or screenshot collection are part of that check. Missing fields yield a nonzero result. Delete the local credentials file when you no longer need it.
 
 The synthetic browser suites remain separate. Run npm run test:visual and npm run test:portals before npm run manuals. The manuals are public static files with synthetic data. Do not substitute screenshots of real accounts. Rebuild staging after regenerating manuals. Run node tests/gallery.mjs to refresh the local screenshot index.
+
+## Final staging checks
+
+Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare the embedded guide images with fresh local captures. Use synthetic data for published guides.
+
+### Rotate compromised staging passwords immediately
+
+1. Verify the Supabase dashboard project reference against the local staging URL and confirm each test account and role. Stop if the project or identity is uncertain. Review Auth logs for unexpected activity.
+2. Use a trusted administrator session and the staging Auth password reset flow for each test identity, starting with the owner. Generate independent random passwords in a password manager. Revoke all sessions for each affected identity. [Supabase sign-out guidance](https://supabase.com/docs/guides/auth/signout) explains why issued access tokens can remain valid until expiry. Monitor through that window.
+3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
+4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
+
+### Gemini preflight
+
+Keep tutor and scanner disabled until live testing is authorized. In the ignored .env.staging.local file configure STAGING_GEMINI_API_KEY with a separate server-only [Gemini API key](https://ai.google.dev/gemini-api/docs/api-key) restricted to the Generative Language API. Set STAGING_SUK_MODEL to a bare model ID supporting JSON responses, text, images and PDF input. Set provider quotas and budget alerts. Never use a VITE_ prefix for secrets.
+
+Run `node staging/ai-readiness.mjs` to check local settings without contacting Google. Restart `npm run stage` after configuration changes. Once approved, use Super Admin controls to enable one feature at a time. Test a synthetic tutor prompt, a sample image and a non-sensitive PDF. Verify response rendering, role limits and usage accounting. Disable the feature on failure and keep provider errors and keys private.

@@ -1,3 +1,13 @@
+import {inflateSync} from 'node:zlib'
+function pictures(pdf){
+ const source=pdf.toString('latin1')
+ return [...source.matchAll(/\/Subtype \/Image\s+\/Width 1440\s+\/Height 900[^]*?\/Length (\d+)>>\s*stream\r?\n/g)].map(match=>{
+  const start=match.index+match[0].length
+  const pixels=inflateSync(pdf.subarray(start,start+Number(match[1])))
+  assert.equal(pixels.length,1440*900*3)
+  return pixels
+ })
+}
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -45,7 +55,18 @@ try{
   await page.screenshot({path:'.v8-check/'+id+'-proof.png'})
   const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true,tagged:true})
   assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,chapters.length)
-  await writeFile('public/manuals/'+id+'.pdf',pdf)
+  const path='public/manuals/'+id+'.pdf'
+  if(process.argv.includes('--compare')){
+   const old=pictures(await readFile(path)),fresh=pictures(pdf)
+   assert.equal(old.length,chapters.length)
+   assert.equal(fresh.length,old.length)
+   for(const [i,image] of fresh.entries()){
+    let changed=0
+    for(let n=0;n<image.length;n+=3)if(Math.max(...[0,1,2].map(k=>Math.abs(image[n+k]-old[i][n+k])))>16)changed++
+    if(changed)console.log(id,chapters[i][0],(100*changed/1296000).toFixed(2)+'% pixels differ')
+    assert.ok(changed<12960,'Review changed screenshot '+chapters[i][0])
+   }
+  }else await writeFile(path,pdf)
   console.log(id,chapters.length,'pages verified')
  }
 }finally{await browser.close()}

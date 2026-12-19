@@ -40,6 +40,33 @@ try{
     const response=await verified
     step='server role'
     if(!response.ok()||await response.json()!==expected)throw Error()
+    const inspect=async name=>{
+     step=name
+     for(const theme of ['dark','light']){
+      if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)
+       await page.getByTitle('Toggle theme').click()
+      await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme)
+      for(const width of [390,768,1440]){
+       await page.setViewportSize({width,height:900})
+       if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!!document.querySelector('main .vtop')))throw Error()
+      }
+     }
+    }
+    await page.locator('.welcome').waitFor()
+    await page.getByText('Get started',{exact:true}).click()
+    await page.locator('.guide-steps').waitFor()
+    await inspect('onboarding')
+    await page.locator('.help-link').click()
+    const guide=await page.locator('.guide-layout a[href$=".pdf"]').getAttribute('href')
+    if(guide!=='/manuals/'+expected+'.pdf')throw Error()
+    await inspect('help')
+    for(const name of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Study planner','Account & backup','Settings','Campus']){
+     step=name
+     await page.locator('aside nav').getByRole('button',{name,exact:true}).click()
+     await page.locator('aside nav [aria-current]').waitFor()
+     if(name==='Campus')await page.locator('.vfilters').waitFor()
+     await inspect(name)
+    }
     step='authorized view'
     if(role==='student'){
      await page.locator('.portal-link').waitFor({state:'detached'})
@@ -50,6 +77,13 @@ try{
      await page.locator('.management .metrics').waitFor()
      const tabs=await page.locator('.management nav').innerText()
      if(tabs.includes('Users & roles')!==(role==='owner')||tabs.includes('Academics')!==(role!=='teacher'))throw Error()
+    }
+    if(role!=='student'){
+     const nav=page.locator('.management nav button')
+     for(const tab of await nav.allTextContents()){
+      await page.locator('.management nav').getByRole('button',{name:tab,exact:true}).click()
+      await inspect(tab)
+     }
     }
     step='route isolation'
     await page.goto(origin+'/#/'+(role==='owner'?'admin':'super-admin'))

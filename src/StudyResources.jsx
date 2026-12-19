@@ -13,7 +13,7 @@ export function PastPapers(){
   <div className="pdf-info"><div className="pdf-symbol"><FileText size={31}/><span>PDF</span></div><div><span className="resource-meta">Mathematics I · Uploaded collection</span><h2>BIT First Semester — Past Questions</h2><p>Original all-year question collection · 28 pages · 8.2 MB</p></div></div>
   <div className="actions"><a className="primary" href={pdf} target="_blank" rel="noopener noreferrer"><BookOpen size={17}/> Open PDF <ExternalLink size={14}/></a><a className="secondary" href={pdf} download="BIT_Mathematics_I_Past_Questions.pdf"><Download size={17}/> Download</a><button className="secondary" onClick={()=>Expand(v=>!v)}>{expanded?'Hide preview':'Preview here'}</button></div>
   <p className="resource-note">Use the PDF to attempt questions on paper. Open it in your browser to print selected pages. The collection is preserved as supplied; individual years and solutions have not been indexed.</p>
-  {expanded&&<object className="past-pdf" data={pdf} type="application/pdf" aria-label="Original mathematics past question collection"><p>Your browser cannot display the embedded PDF. <a href={pdf} target="_blank" rel="noopener noreferrer">Open the original PDF</a>.</p></object>}
+  {expanded&&<iframe className="past-pdf" src={pdf} title="Original mathematics past question collection"/>}
  </section>
 }
 export function FormulaLibrary({openLesson,go,uid}){

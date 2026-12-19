@@ -64,6 +64,10 @@ try{
      assert.ok(count>=14)
      for(let i=0;i<count;i++){
       await labs.nth(i).click()
+      if(width===1024){
+       await page.getByRole('button',{name:'Mark complete',exact:true}).click()
+       await page.getByText('Undo completion',{exact:true}).click()
+      }
       await check('lab-'+i,width===1440||width===390)
       if(i===6) for(const name of ['Exercises','Theory','Resources']){
         await page.locator('.steps').getByText(name,{exact:true}).click()
@@ -73,10 +77,22 @@ try{
      }
     }
     if(label==='Math formulas'){
+     await page.getByLabel('Search formulas').fill('determinant')
+     assert.ok(await page.locator('.formula-entry').count()>0)
+     await page.locator('.outline button').filter({hasText:'Matrix algebra'}).click()
      await page.getByText('Worked examples',{exact:true}).click()
      await check('worked-examples',width===1440||width===390)
     }
     if(label==='Exam practice'){
+     if(width===1440){
+      await page.evaluate(()=>{window.blocks=[];document.addEventListener('securitypolicyviolation',e=>window.blocks.push(e.effectiveDirective))})
+      const pdf=page.waitForResponse(res=>res.url().endsWith('.pdf')&&res.ok())
+      await page.getByText('Preview here').click()
+      assert.match((await pdf).headers()['content-type'],/application\/pdf/)
+      await page.locator('iframe.past-pdf').waitFor()
+      await page.getByText('Hide preview').click()
+      assert.deepEqual(await page.evaluate(()=>window.blocks),[])
+     }
      await page.getByText('Prepare printed mock').click()
      await check('printed-mock',width===1440||width===390)
      await page.locator('main select').first().selectOption('comm')
