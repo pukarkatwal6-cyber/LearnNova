@@ -1,15 +1,12 @@
 // Interactive Windows operator tool. No credentials in arguments, browser or output.
-import {createInterface} from 'node:readline/promises'
-import {Writable} from 'node:stream'
+import {terminal,InputError} from './recovery-input.mjs'
+import {recover} from './recovery-flow.mjs'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {randomUUID} from 'node:crypto'
 import {readFileSync,renameSync,openSync,writeFileSync,closeSync,fsyncSync,lstatSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {createClient} from '@supabase/supabase-js'
 import {load} from './config.mjs'
-import {accounts} from './bundle.mjs'
-import {roleFields} from './role-fields.mjs'
-import {rotateOne} from './rotation.mjs'
 
 const file='.env.staging.roles.local'
 const read=()=>readFileSync(file,'utf8')
@@ -34,25 +31,20 @@ function save(raw,next){
  check(read()===next)
 }
 
-let phase='terminal and staging safeguards',input,role='',status
-async function hidden(prompt){
- process.stdout.write(prompt+' (hidden) ')
- const value=await input.question('')
- process.stdout.write('\n')
- return value
-}
+let phase='terminal and staging safeguards',input,status
 try{
  process.chdir(fileURLToPath(new URL('../',import.meta.url)))
- check(process.platform==='win32'&&process.stdin.isTTY&&process.stdout.isTTY&&process.argv.length===2)
- check(!process.env.DEBUG&&!process.env.PWDEBUG&&!process.env.NODE_DEBUG&&!process.env.NODE_OPTIONS&&process.env.NODE_TLS_REJECT_UNAUTHORIZED!=='0')
- local('check-local')
+ if(process.platform!=='win32'||process.argv.length!==2)throw new InputError('Run node staging/recover-accounts.mjs in an interactive Windows terminal with no arguments.')
+ if(process.env.DEBUG||process.env.PWDEBUG||process.env.NODE_DEBUG||process.env.NODE_OPTIONS||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')
+  throw new InputError('Debug output or unsafe runtime settings detected. Use a clean Windows terminal.')
+ phase='staging configuration'
  const {url,key}=load()
- const original=Object.values(roleFields(read()))
- input=createInterface({input:process.stdin,output:new Writable({write(_c,_e,done){done()}}),terminal:true,historySize:0})
- input.on('SIGINT',()=>{input.close();process.exitCode=1})
- console.log('Staging only. All entries hidden. Use a private terminal and password manager. Ctrl+C cancels.')
- phase='staging project confirmation'
- check(await hidden('Project reference from the staging dashboard:')===new URL(url).hostname.split('.')[0])
+ phase='private role-file check'
+ local('check-local')
+ input=terminal()
+ console.log('Staging recovery. Reference, mode and final confirmation are visible. All other entries are masked.')
+ console.log('Paste one field at a time with Ctrl+Shift+V or right-click, then Enter. Ctrl+C cancels.')
+ console.log('rotate changes a password after confirmation. verify checks an already changed password. skip leaves the account untouched.')
  const options={auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
   global:{fetch:async(resource,init)=>{
    const address=new URL(typeof resource==='string'?resource:resource.url||resource)
@@ -61,35 +53,18 @@ try{
    status=response.status
    return response
   }}}
- let admin
- console.log('Use rotate for a confirmed administrator change or verify for a password already changed in the dashboard.')
- console.log('Choose skip for an already completed account. Skipping prevents an automatic hosted run.')
- let count=0
- for(role of accounts){
-  phase='mode selection'
-  status=undefined
-  const mode=await hidden(role+' — type rotate, verify or skip:')
-  if(mode==='skip')continue
-  check(['rotate','verify'].includes(mode))
-  if(mode==='rotate'&&!admin){
-   phase='administrator client'
-   const secret=await hidden('Existing staging server secret key (never a personal token or database password):')
-   check(/^sb_secret_[\w-]+$/.test(secret))
+ const complete=await recover({ask:input.ask,log:line=>console.log(line),url,read,save,
+  stage:name=>{phase=name;status=undefined},
+  makeAdmin(secret){
    const api=createClient(url,secret,options).auth.admin
-   admin={
+   return {
     async identity(id){const {data,error}=await api.getUserById(id);check(!error);return data.user},
     async update(id,password){const {data,error}=await api.updateUserById(id,{password});check(!error);return data.user}
    }
-  }
-  phase='private input'
-  const uid=(await hidden(role+' user UUID from Authentication > Users:')).trim().toLowerCase()
-  const password=await hidden('New unique 24–64 character password saved in your manager (letters and digits recommended):')
-  check(!original.includes(password)&&password===await hidden('Repeat the new password:'))
-  const client=createClient(url,key,options)
-  await rotateOne({role,uid,password,raw:read(),admin:mode==='rotate'?admin:null,
-   stage:name=>{phase=name;status=undefined},
-   confirm:async r=>(await hidden('Existing staging identity matched. Type ROTATE '+r+' to change only this password:'))==='ROTATE '+r,
-   auth:{
+  },
+  makeAuth(){
+   const client=createClient(url,key,options)
+   return {
     async login(email,password){
      const {data,error}=await client.auth.signInWithPassword({email,password})
      check(!error&&data.session)
@@ -101,18 +76,28 @@ try{
       method:'POST',headers:{apikey:key,Authorization:'Bearer '+session.access_token}})
      check(response.ok)
     }
-   },save})
-  count++
-  console.log(role,'fresh login, role, global logout and protected file update verified',new Date().toISOString())
- }
+   }
+  }
+ })
  input.close()
- if(count===accounts.length){
+ input=null
+ if(complete){
   phase='hosted verification'
   console.log('Running fresh V10 authentication and access tests.')
   const result=spawnSync(process.execPath,['tests/hosted-v9.mjs'],{stdio:'inherit',windowsHide:true})
   check(result.status===0)
  }else console.log('Partial run. Finish all four roles before running npm.cmd run test:hosted.')
-}catch{
- console.error('Stopped:',role,phase,status?'HTTP '+status:'','— no secret details logged. Review Auth events before retrying.')
+}catch(error){
+ const help={
+  'staging configuration':'Check .env.staging.local and production exclusion in .env.local.',
+  'private role-file check':'Run powershell.exe -NoProfile -File .\\staging\\check-local.ps1 to check file permissions and formatting.',
+  'protected local save':'Close stale editor tabs. Check the hosted audit event before using verify.',
+  'staging identity lookup':'Confirm the staging UUID and administrator access. No update requested for this role.',
+  'fresh sign-in':'Sign-in failed. Check the password-change audit event before retrying.',
+  'global session revocation':'Global logout unconfirmed. Review the session in staging before continuing.',
+  'server role':'Check the server role assignment privately. No role was changed.'
+ }
+ const detail=error instanceof InputError?error.message:help[phase.split(' / ').at(-1)]||'Check the stage above. Review Auth events before retrying a change.'
+ console.error('Stopped at',phase,status?'HTTP '+status:'',detail)
  process.exitCode=1
 }finally{input?.close()}

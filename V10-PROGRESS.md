@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Windows recovery prompts after 4b9ab8c
+
+The configured reference loads once and production exclusion passed. The original prompt required a byte-identical raw reference. The historical exit cause at the owner UUID could not be reconstructed. The new flow validates each field immediately and the operator can retry input before authorization. Windows PowerShell pseudo-terminal rehearsal passed with four synthetic accounts including malformed reference and UUID recovery. Simulated input checks cover Windows newlines, bracketed paste, masking, Ctrl+C, mismatches and explicit confirmation. The actual clipboard was not read. All 57 tests passed. No live recovery or hosted sign-in performed. Real staging incident and backup holds remain in force.
+
 ## Account recovery after 4beb55b
 
 All four staging passwords require fresh rotation. Do not test the exposed credentials. STAGING.md documents the interactive, staging-only operator workflow for identity checks, explicit per-role confirmation, fresh authentication, global logout, protected file replacement and hosted retest. 53 local tests passed. Build and 75-file release scan passed. Windows synthetic file replacement retained one private access rule. Hosted rotation, audit evidence, session expiry and fresh hosted results still require operator verification. Keep recovery and migration holds in place.
