@@ -52,3 +52,11 @@ Use separate private browser profiles at `http://127.0.0.1:4178/`. Use Account &
 3. Student opens BIT campus. Verify Alpha announcements, read status, Demo calculus and no South only content. Both management routes must deny access. Request Gamma verification with a synthetic registration. Admin verifies it, then tests suspension. Disable enrollment and verify a fresh request is refused.
 4. Teacher uploads a harmless synthetic PDF or image to Alpha. Check download as the verified student. Suspend that membership and check a new download, transcript read and question request are refused. Refresh after role changes. Restore the test membership if needed.
 5. Follow [deployment and AI controls](DEPLOYMENT.md) only when authorized. Run the same checks in a second browser. Save results separately from automated tests. Never use production accounts for this checklist.
+
+## V9 staging sign-in and guides
+
+Use npm run stage to build and serve the local staging application. The hosted check uses the existing four staging accounts above. Keep passwords out of .env.local, .env.staging.local, chat and command history. The dedicated file .env.staging.roles.local is ignored by Git. Restrict it to your Windows account and fill STAGING_STUDENT_PASSWORD, STAGING_TEACHER_PASSWORD, STAGING_ADMIN_PASSWORD and STAGING_OWNER_PASSWORD using an editor. Leave unavailable entries empty.
+
+With the trusted local staging server running at 127.0.0.1:4178, run npm run test:hosted. This uses separate temporary browser contexts, checks the verified server role and authorized UI, then tests a forbidden portal. No account creation, data edits, AI calls or screenshot collection are part of that check. Missing fields yield a nonzero result. Delete the local credentials file when you no longer need it.
+
+The synthetic browser suites remain separate. Run npm run test:visual and npm run test:portals before npm run manuals. The manuals are public static files with synthetic data. Do not substitute screenshots of real accounts. Rebuild staging after regenerating manuals. Run node tests/gallery.mjs to refresh the local screenshot index.
