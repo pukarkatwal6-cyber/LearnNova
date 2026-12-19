@@ -2,13 +2,17 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
-## Current milestone after 14b8662
+## Phase 2 rehearsal after 83cc63f
+
+36 automated tests passed. tests/versions-v10.sql is a synthetic read-only edition and lesson policy experiment loaded by tests/versions-v10.test.js only. No staging installer change. Verified one active edition per group, four-role visibility, denial of direct edits, anonymous denial and suspension. This is not the normalized publication schema. Next model scoped draft revisions and audited approval, compare cohort snapshots against shared edition assignments, and test rollback and cross-version progress locally. Keep publication disabled.
+
+## Previous milestone after 14b8662
 
 Phase 1 is provisional. Phase 2 has a design and local draft format. Independent work from phases 3?6 and 8 includes five supplementary exercises, session retries, rubric self-review and local staff draft exchange. See V10-ARCHITECTURE.md for workflows, remaining phases and acceptance gates. V10-REGISTRY.json contains 285 records including missing evidence. The earlier BCA list remains supplementary and seven math units remain provisional. No hosted changes, migration, password rotation or publication. Existing V9 manuals do not yet cover these additions.
 
 Local verification passed 35 tests, build, browser, portal and visual suites, plus registry and matrix drift checks. Visual practice tests cover five subjects, both themes and four widths. Staff fixture tests open the studio and reject an incomplete lesson. Import round trips and malformed records are tested at the data layer. Exercise variants repeat and rubric feedback is ungraded. Staff drafts require a local download before leaving.
 
-Resume with git status -sb and git log -1 --oneline. Verify the branch before editing. Run node tests/registry.mjs --check and node tests/academic-audit.mjs --check. Next add synthetic version and cohort isolation tests before implementing the additive schema locally. Do not publish unreviewed material. Review V10-MISSING.md with instructors. Run npm test, npm run build, npm run test:browser, npm run test:portals and npm run test:visual after changes. Rerun hosted checks only after rotation.
+Resume with git status -sb and git log -1 --oneline. Verify the branch before editing. Run node tests/registry.mjs --check and node tests/academic-audit.mjs --check. Do not publish unreviewed material. Review V10-MISSING.md with instructors. Run npm test, npm run build, npm run test:browser, npm run test:portals and npm run test:visual after changes. Rerun hosted checks only after rotation.
 
 ## Phase 1 update after fa8f435
 
