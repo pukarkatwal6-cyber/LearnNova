@@ -115,4 +115,7 @@ test('HTTP endpoint fails closed without a provider key', async (t) => {
     { method: 'POST' },
   )
   assert.equal(r.status, 503)
+  const {error}=await r.json()
+  assert.match(error,/offline study library/)
+  assert.doesNotMatch(error,/GEMINI_API_KEY|SUK_MODEL/)
 })

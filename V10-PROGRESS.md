@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Offline tutor after 1c76650
+
+Staging health HTTP 200. Staging Supabase exclusion checks passed. No populated provider secret or model field was detected. No credentials displayed. Staging now runs the local lesson library with live provider access disabled. No live provider request made. Restart instructions in V10-RELEASE.md. All 43 bundled lessons retrievable by title. 47 automated tests, build, browser, synthetic portals, visual suite at four widths in both themes and registry/matrix checks passed. Offline visual searches sent zero tutor API requests. No production config or database changes. Four working logins reported by user. Rotation, revocation and staging recovery evidence remain unconfirmed.
+
 ## Five-subject preview after 498329f
 
 46 automated tests passed. Production build, browser, simulated portal and visual suites (two themes, four widths), registry and matrix checks passed. Local dist scan across 75 files found no selected secret markers or staging revoke control. Added a fourth family per subject, bounded duplicate reduction, missed-topic suggestions and offline SUK guidance. Live provider remains on hold. V10-RELEASE.md covers operator actions, rollout and rollback. No staging migration requested, staging access and recovery evidence outstanding. Preserve unrelated tatus.

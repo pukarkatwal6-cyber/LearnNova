@@ -2,6 +2,12 @@
 
 Target 19 December 2026, 22:00 Nepal. Base 4cbb4a3 on learnnova-v10. Hold production. Verify redistribution rights for the already tracked public/resources/bit-math-i-past-papers.pdf before any public build is released. Use git log -1 --oneline for the current local candidate. No hosted evidence has been collected in this continuation.
 
+## Offline tutor in staging
+
+Restart the existing local staging launcher after a code change. Stop only that launcher with Ctrl+C, run npm.cmd run stage, and reload the page. Open SUK AI Tutor, choose a course and search for a term such as diagonal matrix in Mathematics. The library ranks the bundled lesson titles, topics and teaching material on this device. It shows the closest lesson, worked steps, Nepali notes where available, a practice task and optional hints. No prompt is sent from this search. The app must already be loaded. This does not provide a fully offline installation.
+
+The staging launcher deliberately disables live provider access. Scanned-document tutoring is unavailable. A successful health response only confirms the local web server. It does not verify any external provider. Keep the incident and backup gates below even if all four logins succeed.
+
 ## Staging incident checklist
 
 1. Use a trusted device and private browser. Compare the project in the dashboard with STAGING_PROJECT_REF privately. Inspect Authentication users and Auth logs before changes. If an identity or recent activity is unexpected, involve the project owner immediately. Never use a production session. The synthetic addresses in staging/bundle.mjs use example.com and cannot receive normal reset mail.

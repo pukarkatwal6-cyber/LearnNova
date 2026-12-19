@@ -5,7 +5,7 @@ import {load} from '../staging/config.mjs'
 import assert from 'node:assert/strict'
 
 const {url,key}=load()
-const server=await start({url,key},0)
+const server=await start({url,key,offlineStudy:true},0)
 const origin='http://127.0.0.1:'+server.address().port
 const dir='.v8-check/v9'
 await mkdir(dir,{recursive:true})
@@ -13,6 +13,8 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrom
 try{
  const page=await browser.newPage({reducedMotion:'reduce',serviceWorkers:'block'})
  const errors=[]
+ let requests=0
+ page.on('request',req=>{if(req.url().includes('/api/suk'))requests++})
  page.on('pageerror',e=>errors.push(e.message))
  page.setDefaultTimeout(6000)
  await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort())
@@ -48,6 +50,16 @@ try{
      await page.getByText('Get started',{exact:true}).click()
      await check('welcome',true)
      await nav('Home')
+    }
+    if(label==='SUK AI Tutor'){
+     await page.getByText('Offline study library',{exact:true}).waitFor()
+     await page.getByLabel('Course',{exact:true}).selectOption('math')
+     await page.getByLabel('Find a topic').fill('What is a diagonal matrix?')
+     await page.getByRole('button',{name:'Search lessons'}).click()
+     await page.getByText('Closest lesson · Matrix algebra').waitFor()
+     await page.getByText('Compare your solution',{exact:true}).click()
+     await check('offline-example',false)
+     assert.equal(requests,0)
     }
     if(label==='Courses'){
      for(let i=0;i<5;i++){

@@ -72,6 +72,10 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
 4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
 
+### Offline learning in staging
+
+The local staging command uses the bundled study library. Restart the staging process after updating the source. Check SUK AI Tutor with a course topic and use Compare your solution for self-review. The browser test enforces zero tutor requests during this search. The local health route does not verify a provider connection.
+
 ### AI release hold
 
 Keep live tutor and scanner disabled. [Google's age requirements](https://ai.google.dev/gemini-api/terms) restrict API users and applications likely to be accessed by minors. Configuration checks do not establish eligibility. Keep secrets out of browser environments, logs and source control. Use offline fixtures for regression testing.

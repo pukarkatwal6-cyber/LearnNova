@@ -77,7 +77,7 @@ export async function suk(req, res) {
   if (!url || !key || !configured(GEMINI_API_KEY, SUK_MODEL))
     return fail(
       503,
-      'Server setup incomplete. Check Supabase, GEMINI_API_KEY and SUK_MODEL.',
+      'Online tutoring is unavailable. Use the offline study library.',
     )
   const token = req.get('Authorization')
   if (!token?.startsWith('Bearer ')) return fail(401, 'Sign in first.')
