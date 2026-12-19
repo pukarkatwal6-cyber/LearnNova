@@ -9,11 +9,12 @@ import {load} from './config.mjs'
 
 const check=value=>{if(!value)throw Error('Stopped')}
 const ownerOnly=process.argv[2]==='--verify-owner'
+const singleRole=process.argv[2]==='--role'?process.argv[3]:null
 const probeOnly=process.argv[2]==='--check-save'
 let phase='terminal and staging safeguards',input,status
 try{
  process.chdir(fileURLToPath(new URL('../',import.meta.url)))
- if(process.platform!=='win32'||!(process.argv.length===2||process.argv.length===3&&(ownerOnly||probeOnly)))throw new InputError('Run node staging/recover-accounts.mjs in an interactive Windows terminal with no arguments, --check-save or --verify-owner.')
+ if(process.platform!=='win32'||!(process.argv.length===2||process.argv.length===3&&(ownerOnly||probeOnly)||process.argv.length===4&&['student','teacher','admin'].includes(singleRole)))throw new InputError('Run node staging/recover-accounts.mjs in an interactive Windows terminal with --role student, --role teacher, --role admin, --check-save or --verify-owner.')
  if(process.env.DEBUG||process.env.PWDEBUG||process.env.NODE_DEBUG||process.env.NODE_OPTIONS||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')
   throw new InputError('Debug output or unsafe runtime settings detected. Use a clean Windows terminal.')
  phase='staging configuration'
@@ -25,7 +26,8 @@ try{
  input=terminal()
  console.log('Staging recovery. Reference, mode and final confirmation are visible. All other entries are masked.')
  console.log('Paste one field at a time with Ctrl+Shift+V or right-click, then Enter. Ctrl+C cancels.')
- if(ownerOnly)console.log('Owner verification only. No password updates, admin key or other account checks. A successful login is followed by global logout and local save.')
+ if(singleRole)console.log('Selected role only:',singleRole,'. Use rotate only after the compromised staging secret has been retired. Use verify to finish a previously changed password.')
+ else if(ownerOnly)console.log('Owner verification only. No password updates, admin key or other account checks. A successful login is followed by global logout and local save.')
  else console.log('rotate changes a password after confirmation. verify checks an already changed password. skip leaves the account untouched.')
  const options={auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
   global:{fetch:async(resource,init)=>{
@@ -35,7 +37,7 @@ try{
    status=response.status
    return response
   }}}
- const complete=await recover({ownerOnly,ask:input.ask,log:line=>console.log(line),url,read,save,
+ const complete=await recover({ownerOnly,singleRole,ask:input.ask,log:line=>console.log(line),url,read,save,
   stage:name=>{phase=name;status=undefined},
   makeAdmin(secret){
    const api=createClient(url,secret,options).auth.admin
@@ -63,7 +65,8 @@ try{
  })
  input.close()
  input=null
- if(ownerOnly)console.log('Owner verified and saved. No other role was contacted.')
+ if(singleRole)console.log(singleRole,complete?'verified and saved.':'skipped.','No other account was contacted.')
+ else if(ownerOnly)console.log('Owner verified and saved. No other role was contacted.')
  else if(complete){
   phase='hosted verification'
   console.log('Running fresh V10 authentication and access tests.')

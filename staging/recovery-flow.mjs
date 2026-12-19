@@ -9,7 +9,9 @@ export function reference(value){
  return match?.[1]||match?.[2]
 }
 
-export async function recover({ownerOnly=false,ask,log,stage,url,read,save,makeAdmin,makeAuth}){
+export async function recover({ownerOnly=false,singleRole=null,ask,log,stage,url,read,save,makeAdmin,makeAuth}){
+ if(singleRole!==null&&(ownerOnly||!['student','teacher','admin'].includes(singleRole)))
+  throw new InputError('Select only student, teacher or admin for single-account recovery.')
  const original=Object.values(roleFields(read()))
  const expected=new URL(url).hostname.split('.')[0]
  let admin,count=0
@@ -28,7 +30,7 @@ export async function recover({ownerOnly=false,ask,log,stage,url,read,save,makeA
   break
  }
  log('Staging reference matched. Production excluded.')
- for(const role of ownerOnly?['owner']:accounts){
+ for(const role of ownerOnly?['owner']:singleRole?[singleRole]:accounts){
   const at=name=>stage(role+' / '+name)
   at('mode selection')
   const mode=ownerOnly?'verify':(await field(role+' mode [rotate / verify / skip]:',
@@ -71,5 +73,5 @@ export async function recover({ownerOnly=false,ask,log,stage,url,read,save,makeA
   count++
   log(role+' fresh login, role, global logout and protected file update verified.')
  }
- return count===accounts.length
+ return singleRole?count===1:count===accounts.length
 }

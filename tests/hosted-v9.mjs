@@ -120,9 +120,25 @@ try{
       await inspect(tab)
      }
     }
-    step='route isolation'
-    await page.goto(origin+'/#/'+(role==='owner'?'admin':'super-admin'))
-    await page.getByRole('heading',{name:'Access denied'}).waitFor()
+    // Check access at the database boundary as well as the navigation layer.
+    const denied=role==='student'?['admin','super-admin']:[role==='owner'?'admin':'super-admin']
+    for(const portal of denied){
+     step='report permission '+portal
+     const authorization=await response.request().headerValue('authorization')
+     if(!authorization?.startsWith('Bearer '))throw Error()
+     const report=await context.request.post(url+'/rest/v1/rpc/ln_report',{
+      headers:{apikey:settings.key,authorization},data:{portal},maxRedirects:0,timeout:15000
+     })
+     if(report.status()!==403||(await report.json()).code!=='42501')throw Error()
+     await report.dispose()
+     step='route isolation '+portal
+     await page.goto(origin+'/#/study')
+     await page.locator('main .portal').waitFor({state:'detached'})
+     await page.goto(origin+'/#/'+portal)
+     await page.getByRole('heading',{name:'Access denied'}).waitFor()
+     if(await page.locator('.management').count())throw Error()
+    }
+    console.log(role+' denied disallowed report and UI routes: '+denied.length)
     console.log(role+' hosted authentication, scope and wrong-route denial passed')
    }catch{process.exitCode=1;console.log(role+' failed at '+(step==='authentication transport'&&!attempted?'sign-in submission or project mismatch':step))}
    finally{
