@@ -4,13 +4,21 @@ import {readFile} from 'node:fs/promises'
 import {fixture} from '../staging/fixture.mjs'
 import {email} from '../staging/bundle.mjs'
 
-test('incremental V9 campus migration retains academic and private object boundaries', async t=>{
+for(const path of ['database/v9-campus.sql','staging/v9-campus-policies.sql'])
+test(path+' retains academic and private object boundaries', async t=>{
  const {db,as}=await fixture()
  t.after(()=>db.close())
  const run=sql=>db.exec(sql)
  const rows=async sql=>(await db.query(sql)).rows
  await run("grant update,delete on storage.objects to authenticated; create policy broad on storage.objects for all to authenticated using(true) with check(true)")
- await run(await readFile('database/v9-campus.sql','utf8'))
+ const sql=await readFile(path,'utf8')
+ if(path.startsWith('staging/')){
+  assert.doesNotMatch(sql,/insert into storage|alter owner|grant .* on (table|storage)/i)
+  await run(sql)
+  assert.deepEqual(await rows("select id from storage.buckets where id='ln-campus'"),[])
+  await assert.rejects(run(sql),/Unexpected campus/)
+  await run('rollback;')
+ }else await run(sql)
  await run(await readFile('staging/check-access.sql','utf8'))
  const photo='campus/'+crypto.randomUUID()+'.jpg'
  const insert="insert into storage.objects values ('ln-campus','"+photo+"')"

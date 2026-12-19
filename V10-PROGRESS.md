@@ -126,3 +126,7 @@ Corrected the earlier constraint interpretation using inline archive definitions
 17 of 18 live checks passed. The combined ddl_access test conflates direct bucket insertion and table ownership with the ability to create policies. The archive shows postgres owns both public tables and supabase_storage_admin owns both Storage tables. Run node staging/inspect-campus.mjs --ddl-only to separate the predicates and check for explicit supautils policy delegation. A hidden or missing setting does not establish denial. No privilege or ownership changes.
 
 Pending approval, split bucket creation out of the original script. Verify public DDL and policy authority first. Apply reviewed constraints, helpers and object policies transactionally before creating the private bucket through the Storage dashboard or API. Verify settings and RLS before use. Stop for unresolved policy authority. The bucket operation is separate from SQL rollback.
+
+## Campus approval candidate
+
+Focused results confirm delegated Storage policy management. Corrected the diagnostic to support delegation. Local ownership, delegation and denial predicates passed. Original and split campus tests passed with 62 total regression passes. See V10-RELEASE.md for the split SQL and private bucket approval gate. No hosted writes.
