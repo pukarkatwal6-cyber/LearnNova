@@ -16,6 +16,12 @@ function add(id,name,path,source,status,units=[],topics=[],rights='Unconfirmed. 
 }
 const pdf='external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf'
 for(const {id} of subjects){
+ const [name,lesson]={
+  math:['Two by two determinant','math-8'],c:['Loop tracing','c-5'],it:['Binary storage conversions','it-2'],
+  soc:['Data sharing dilemma','soc-6'],comm:['Feedback request','comm-3']
+ }[id]
+ add(id,name,'src/practiceEngine.js','Original V10 exercise',supp,
+  bitOutline[id].flatMap((u,i)=>u[2].includes(lesson)?[i+1]:[]),[name])
  const outline=bitOutline[id]
  for(const [i,[page,title,,scope]] of outline.entries())
   add(id,title,pdf,'User-supplied scan, PDF page '+page,'Provisional',[i+1],[scope])

@@ -11,6 +11,22 @@
   "records": [
     {
       "subject": "Mathematics I",
+      "name": "Two by two determinant",
+      "path": "src/practiceEngine.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Original V10 exercise",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1
+      ],
+      "topics": [
+        "Two by two determinant"
+      ]
+    },
+    {
+      "subject": "Mathematics I",
       "name": "Matrix algebra",
       "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
       "program": "Kasturi College, Nepal / BIT / semester 1",
@@ -168,6 +184,22 @@
       "rights": "Unconfirmed. No redistribution assumed.",
       "units": [],
       "topics": []
+    },
+    {
+      "subject": "Computer Programming I",
+      "name": "Loop tracing",
+      "path": "src/practiceEngine.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Original V10 exercise",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        5
+      ],
+      "topics": [
+        "Loop tracing"
+      ]
     },
     {
       "subject": "Computer Programming I",
@@ -395,6 +427,24 @@
     },
     {
       "subject": "Fundamentals of Information Technology",
+      "name": "Binary storage conversions",
+      "path": "src/practiceEngine.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Original V10 exercise",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        1,
+        2,
+        3
+      ],
+      "topics": [
+        "Binary storage conversions"
+      ]
+    },
+    {
+      "subject": "Fundamentals of Information Technology",
       "name": "Introduction to computers",
       "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
       "program": "Kasturi College, Nepal / BIT / semester 1",
@@ -587,6 +637,22 @@
     },
     {
       "subject": "Society & Ethics in IT",
+      "name": "Data sharing dilemma",
+      "path": "src/practiceEngine.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Original V10 exercise",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        6
+      ],
+      "topics": [
+        "Data sharing dilemma"
+      ]
+    },
+    {
+      "subject": "Society & Ethics in IT",
       "name": "Introduction to sociology",
       "path": "external:Documents/BIT ALL COURSE TILL NOW SEM !/BIT NEW COURSE.pdf",
       "program": "Kasturi College, Nepal / BIT / semester 1",
@@ -744,6 +810,22 @@
       "rights": "Unconfirmed. No redistribution assumed.",
       "units": [],
       "topics": []
+    },
+    {
+      "subject": "Technical Communication",
+      "name": "Feedback request",
+      "path": "src/practiceEngine.js",
+      "program": "Kasturi College, Nepal / BIT / semester 1",
+      "version": null,
+      "source": "Original V10 exercise",
+      "status": "Supplementary",
+      "rights": "Unconfirmed. No redistribution assumed.",
+      "units": [
+        3
+      ],
+      "topics": [
+        "Feedback request"
+      ]
     },
     {
       "subject": "Technical Communication",

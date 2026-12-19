@@ -52,7 +52,7 @@ try{
     if(label==='Courses'){
      for(let i=0;i<5;i++){
       await page.locator('.course-line').nth(i).click()
-      const guide=page.locator('.course-guide')
+      const guide=page.locator('.course-guide').first()
       await guide.locator('summary').first().click()
       await guide.locator('.guide-unit > summary').first().click()
       const first=guide.locator('.guide-check').first()
@@ -62,6 +62,14 @@ try{
       await check('guide-'+i,width===1440||width===390)
       await first.getByRole('button',{name:'Try again'}).click()
       assert.equal(await first.locator('input:checked').count(),0)
+      await guide.locator('summary').first().click()
+      await page.getByText('Supplementary practice',{exact:true}).click()
+      const practice=page.locator('.course-guide').last()
+      await practice.getByRole('textbox').fill(i<3?['6','5','1/16'][i]:'A draft for self-review')
+      await practice.getByRole('button',{name:i<3?'Check response':'Review against rubric'}).click()
+      await practice.getByRole('heading',{name:i<3?'Correct':'Self-review · ungraded',exact:true}).waitFor()
+      await check('exercise-'+i,width===1440||width===390)
+      await practice.getByRole('button',{name:'Next exercise'}).click()
       await nav('Courses')
      }
      await page.locator('.course-line').nth(1).click()

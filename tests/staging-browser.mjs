@@ -173,6 +173,18 @@ try {
           await panel.getByRole('button',{name:tab,exact:true}).click()
           await panel.locator('fieldset').first().waitFor()
           await capture(tab.toLowerCase().replace(/[^a-z]+/g,'-'))
+          if(tab==='Materials'){
+            const group=panel.locator('select').first()
+            await group.selectOption({index:1})
+            const studio=panel.locator('.course-guide')
+            await studio.locator('summary').click()
+            await studio.getByRole('button',{name:'Add draft lesson'}).click()
+            await studio.getByRole('button',{name:'Validate draft'}).click()
+            await studio.getByText(/Check educationLevel/).waitFor()
+            await capture('draft-studio')
+            await group.selectOption({index:0})
+            assert.equal(await studio.count(),0)
+          }
           if(role==='owner'&&tab==='Academics'){
            await panel.locator('input[type=file]').setInputFiles('public/campus.png')
            await panel.locator('img[src^="blob:"]').waitFor()

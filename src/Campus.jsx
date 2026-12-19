@@ -1,6 +1,7 @@
 import {Intro,Score,Meter,TileIcon} from './Learning.jsx'
 import {GraduationCap,ShieldCheck,Layers,Users,RefreshCw,FileText,BookOpen,Clock} from 'lucide-react'
 import {Photos} from './Photos.jsx'
+import DraftStudio from './DraftStudio.jsx'
 import {Tabs,DataTable,Empty,Field,Skeleton,confirmAction} from "./UI.jsx"
 import React, { useState, useEffect } from 'react'
 import { supabase as db } from './supabase.js'
@@ -873,6 +874,7 @@ export function Management({ props, portal }) {
               </select>
             </label>
             {!data.groups.length && <p>No authorized groups.</p>}
+            {tab==='Materials' && group && data.groups.filter(g=>g.id===group).map(g=><DraftStudio key={g.id} group={g}/>)}
             {data.groups
               .filter((g) => !group || group === g.id)
               .map((g) => (
