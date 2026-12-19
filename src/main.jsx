@@ -1,3 +1,4 @@
+import {Guide} from './Guide.jsx'
 import {Frame,Dashboard} from './Dashboard.jsx';
 import Tutor from './Tutor.jsx';
 import Campus,{readCampusRole,portalFor,dashboardTitle,titles} from './Campus.jsx';
@@ -130,7 +131,8 @@ function App({session,recover,recovery}){
  const current=getLesson(lid)||next;
  const currentSubject=allSubjects.find(s=>s.id===sid);
  const heading=page==='subject'?currentSubject.short:page==='lesson'?current.subjectName:page==='lab'?'Interactive labs':nav.find(n=>n[0]===page)?.[1]||(page==='account'?'Account & backup':'Settings');
- const frame={session,p,P,go,lesson,subject,destination,dashboardTitle,nav,page,heading,portal,toast,localSaved};
+ const role=access?.role||(!uid?'guest':null)
+ const frame={role,session,p,P,go,lesson,subject,destination,dashboardTitle,nav,page,heading,portal,toast,localSaved};
  if(portal){
   const checking=uid&&!session?.user?.is_anonymous&&!access
   return <Frame {...frame}><div className="ln portal">
@@ -141,7 +143,8 @@ function App({session,recover,recovery}){
   </div></Frame>
  }
  return <Frame {...frame}>
- {page==="home"&&<Dashboard {...{session,p,P,go,lesson,subject,done,next,localSaved}}/>}
+ {["help","welcome"].includes(page)&&<Guide {...{role,go,destination}} manual={page==="help"}/>}
+ {page==="home"&&<Dashboard {...{role,session,p,P,go,lesson,subject,done,next,localSaved}}/>}
  {page==="suk"&&<Tutor go={go} session={session} lesson={lesson}/>}
  {page==="campus"&&<Campus session={session} go={go} selection={selection}/>}
  {page==='desk'&&<StudyDesk p={p} next={next} done={done} totalXP={totalXP} mastery={mastery} openSubject={subject} openLesson={lesson} go={go}/>}

@@ -1,3 +1,4 @@
+import {Welcome} from './Guide.jsx'
 import {HomeRail} from './Workspaces.jsx'
 import {CourseGrid} from './Learning.jsx'
 import {Sun,Moon,Settings} from "lucide-react"
@@ -79,7 +80,7 @@ export function Frame({session,p,P,go:navigate,lesson,nav,page,portal,heading,de
  const key='ln-motion-'+(user?.id||'guest')
  const [paused,pause]=useState(()=>{try{return localStorage.getItem(key)==='off'}catch{return false}})
  function motion(){pause(!paused);try{localStorage.setItem(key,paused?'on':'off')}catch{}}
- return <div className={'v9 route-'+(portal||page)+' '+(home?'vhome':'vinner')+(paused?' paused':'')} onKeyDown={e=>{if(e.key==='Escape'&&open){toggle(false);requestAnimationFrame(()=>document.querySelector('.vmenu')?.focus())}}}>
+ return <div className={'v9 route-'+(portal||page)+' '+(home?'vhome':'vinner')+(paused?' paused':'')} onKeyDown={e=>{if(e.key==='Escape'&&open){toggle(false);requestAnimationFrame(()=>{if(document.activeElement===document.body||document.activeElement.closest('.vside'))document.querySelector('.vmenu')?.focus()})}}}>
   {open&&<button className="vscrim" aria-label="Close menu" onClick={()=>toggle(false)}/>}
   <aside id="navigation" className={open?'vside shown':'vside'}>
    <button className="vclose" onClick={()=>toggle(false)}>Close menu</button><div className="vbrand"><svg viewBox="0 0 64 58" aria-hidden="true"><path d="M3 18v30q16-3 29 7 13-10 29-7V18" fill="#006950" stroke="#ceff55" strokeWidth="4"/><path d="M9 10q15 0 21 12v26Q22 40 9 41zm46 4q-15 0-21 10v24q8-8 21-7z"/><path fill="#e0ff45" d="M32 22Q30 6 51 2 49 17 32 22"/></svg><div>LearnNova <b>V9</b><small>University Learning Platform</small></div></div>
@@ -92,10 +93,7 @@ export function Frame({session,p,P,go:navigate,lesson,nav,page,portal,heading,de
     <button aria-current={!portal&&page==='settings'?'page':undefined} onClick={()=>go('settings')}><Settings size={21}/>Settings</button>
    </nav>
    {destination&&<a className="portal-link" href={'#/'+destination}>{dashboardTitle(destination)}</a>}
-   <details><summary><CircleHelp/>Help &amp; Support</summary>
-    <p>Choose Courses to browse units. Open Profile for sign-in and backups.</p>
-    <button onClick={()=>go('settings')}>Settings &amp; export</button>
-   </details>
+   <button className="help-link" onClick={()=>go("help")}><CircleHelp/>Help &amp; Support</button>
   </aside>
   <main inert={open?true:undefined} tabIndex={-1} id="workspace">
 
@@ -108,14 +106,14 @@ export function Frame({session,p,P,go:navigate,lesson,nav,page,portal,heading,de
     <button aria-label="Open profile" className="vuser" onClick={()=>go('account')}><b>{name[0].toUpperCase()} </b><span>{name}</span><ChevronDown size={18}/></button>
    </header>
    {!home&& !["lesson","lab","formulas"].includes(page)&&<CampusPhoto key={portal} user={user} go={go} home={home} portal={portal}/>}
-   {!home&&<div className="vcrumb"><button className="text-btn" onClick={()=>go('home')}>LearnNova</button><ChevronRight size={16}/>{!portal&&["subjects","subject","lesson"].includes(page)&&<><button className="text-btn" onClick={()=>go("subjects")}>Learn</button><ChevronRight size={16}/></>}<strong>{portal?'Management':heading}</strong></div>}
+   {!home&&<div className="vcrumb"><button className="text-btn" onClick={()=>go('home')}>LearnNova</button><ChevronRight size={16}/>{!portal&&["subjects","subject","lesson"].includes(page)&&<><button className="text-btn" onClick={()=>go("subjects")}>Learn</button><ChevronRight size={16}/></>}<strong>{portal?'Management':page==='help'?'Help':page==='welcome'?'Introduction':heading}</strong></div>}
    {!localSaved&&<Notice error>Browser storage unavailable. Export a backup in Settings.</Notice>}
    {home ?children:<div className="vcontent">{children}</div>}
    {toast&&<div role="status" className="toast">{toast}</div>}
   </main>
  </div>
 }
-export function Dashboard({session,p,P,go,lesson,subject,done,next}){
+export function Dashboard({role,session,p,P,go,lesson,subject,done,next}){
  const user=session?.user, meta=user?.user_metadata
  const name=String((p.name!=='Learner'&&p.name)||meta?.full_name||meta?.name||user?.email?.split('@')[0]||'Learner').trim()||'Learner'
  const hour=new Date().getHours()
@@ -130,6 +128,7 @@ export function Dashboard({session,p,P,go,lesson,subject,done,next}){
     <p>Continue your learning, practise new concepts and get help from SUK AI.</p>
    </div>
    <CampusPhoto user={user} go={go} home/>
+   {role&&<Welcome key={role} uid={user?.id} role={role} go={go}/>}
    <div className="home-grid"><div><div className="vpair">
     <section className="vnext">
      <b><Play size={18}/> {p.completed[next.id]?'REVIEW':'CONTINUE LEARNING'}</b>
@@ -147,7 +146,7 @@ export function Dashboard({session,p,P,go,lesson,subject,done,next}){
     </section>
    </div>
    <Enrolled user={user} go={go}/>
-   <div className="vtitle"><h2>My subjects</h2><button onClick={()=>go('subjects')}>View All Subjects <ArrowRight/></button></div>
+   <div className="vtitle"><h2>{user?"Study library":"My subjects"}</h2><button onClick={()=>go('subjects')}>View All Subjects <ArrowRight/></button></div>
    <CourseGrid p={p} openSubject={subject} list={courses}/></div><HomeRail {...{p,P,go,user}}/></div>
  </>
 }

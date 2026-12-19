@@ -8,6 +8,8 @@
     "start": "node backend/web.js",
     "stage:prepare": "node staging/bundle.mjs",
     "stage": "node staging/app.mjs",
+    "manuals": "node tests/manuals.mjs",
+    "test:hosted": "node tests/hosted-v9.mjs",
     "test:visual": "node tests/visual-v9.mjs",
     "test:portals": "node tests/staging-browser.mjs",
     "test:recovery": "node staging/recovery.mjs",

@@ -20,6 +20,7 @@ try{
  const menu=page.getByRole('button',{name:'Open menu'})
  async function nav(label){
   if(await menu.isVisible())await menu.click()
+  if(label==='Help'){await page.locator('.help-link').click();return}
   await page.locator('aside nav').getByRole('button',{name:label,exact:true}).click()
  }
  let theme='light',width=1440
@@ -40,9 +41,14 @@ try{
   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme)
   for(width of [1440,1024,768,390]){
    await page.setViewportSize({width,height:900})
-   for(const label of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Campus','Study planner','Account & backup','Settings']){
+   for(const label of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Campus','Study planner','Account & backup','Settings','Help']){
     await nav(label)
     await check(label.toLowerCase().replace(/[^a-z]+/g,'-'),width===1440||width===390)
+    if(label==='Home'&&await page.locator('.welcome').count()){
+     await page.getByText('Get started',{exact:true}).click()
+     await check('welcome',true)
+     await nav('Home')
+    }
     if(label==='Courses'){
      await page.locator('.course-line').nth(1).click()
      await check('subject',width===1440||width===390)

@@ -844,7 +844,7 @@ export function Management({ props, portal }) {
   ]
   return (
     <div className="management">
-      <Intro title={dashboardTitle(portal)} subtitle={titles[data.role]+' / '+tab}>
+      <Intro title={data.role==='teacher'?'Teacher Dashboard':dashboardTitle(portal)} subtitle={titles[data.role]+' / '+tab}>
        <button onClick={()=>run()}><RefreshCw size={17}/>Refresh</button>
       </Intro>
       <Tabs label="Management" items={tabs} value={tab} onChange={choose}/>
