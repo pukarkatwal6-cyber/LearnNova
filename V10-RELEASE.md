@@ -1,6 +1,34 @@
 # LearnNova V10 preview readiness
 
-Target 19 December 2026, 22:00 Nepal. Base 4cbb4a3 on learnnova-v10. Hold production. Verify redistribution rights for the already tracked public/resources/bit-math-i-past-papers.pdf before any public build is released. Use git log -1 --oneline for the current local candidate. No hosted evidence has been collected in this continuation.
+Target 19 December 2026, 22:00 Nepal. Local release candidate 7972a06 on learnnova-v10. Production remains on hold. The staging operator reports all four account recoveries complete and the exposed secret retired. No additional rotation is required for this verification.
+
+## Final staging verification on December 19
+
+The local V10 build connected to the existing hosted staging Supabase project. Each role used a separate browser context. The test checked the server role, dashboard, role-specific navigation, onboarding, help manual and logout. Each disallowed portal was tested in the browser and with the authenticated read-only ln_report function. All five report denials returned HTTP 403 and PostgreSQL code 42501.
+
+| Account | Allowed dashboard | Denied portals | Result |
+|---|---|---|---|
+| Student | Student study and campus | Admin and Super Admin | Passed and signed out |
+| Teacher | Teacher dashboard on shared admin route | Super Admin | Passed and signed out |
+| Institution Admin | Admin dashboard including Academics | Super Admin | Passed and signed out |
+| Owner | Super Admin dashboard including Users & roles | Admin | Passed and signed out |
+
+Teacher and Institution Admin intentionally share a route. The teacher had no Academics or platform role controls. These checks establish the tested permissions. They do not prove every tenant or private Storage policy in the hosted project. Hosted testing did not write coursework, change passwords or apply migrations.
+
+### Local checks
+
+- 60 automated tests passed both in the workspace and after a clean npm ci in an isolated copy without local environment files. The clean install reported an esbuild postinstall policy warning. Both builds succeeded.
+- Browser, synthetic four-role and three-profile progress recovery suites passed. Visual tests passed at 390, 768, 1024 and 1440 pixels in both themes. All 28 illustrated manual pages passed comparison. The 285-record registry and academic matrix checks passed.
+- Both production build smoke tests passed at / and /LearnNova/. Run node tests/production-smoke.mjs after npm.cmd run build. Checks cover all five offline course searches, four manuals, private route denials and the disabled online tutor endpoint. External provider calls remain disabled.
+- The Windows protected-save test passed. Role fields were distinct, Git-ignored and user-only. The leftover ignored temporary sibling was empty. npm audit reported zero known vulnerabilities. The 75-file bundle check passed. The local exact-value and marker scan found no matches in 226 candidate source/build files or the outgoing text patch history checked against the local origin/main reference. Static scans cannot rule out every possible secret.
+- The existing pre-V8 archive passed its checksum and partial in-memory restore. A separate synthetic PostgreSQL restore passed with the two proposed V10 scripts, policy checks, membership and progress. Synthetic file-copy comparison tests passed. Neither test establishes current hosted recovery.
+
+### Release gates still open
+
+1. A current staging archive, private Storage inventory, independent byte copy and approved isolated restore remain unverified. The expected recovery directory was absent. Inspect hosted backup timestamps, recovery objectives and incident audit evidence with the operator.
+2. The two migration files still match the hashes below. Obtain staging approval before applying them. Keep V10 flags disabled until hosted publication, cross-tenant and cross-device tests pass. The browser-profile sync test used a local database and simulated transport.
+3. Confirm permission to distribute the tracked public/resources/bit-math-i-past-papers.pdf before a public build. The academic outline remains provisional. See V10-MISSING.md.
+4. GitHub reports a public, unarchived repository with main as default. The remote main Pages workflow matched the local blob and deploys on main pushes or manual dispatch. Local subpath checks passed. The remote Actions runner, deployment variables, Pages configuration and a same-origin Node host for reports have not been verified. The local build used Node 24 and Actions specifies Node 22. Run CI on the approved candidate before release. No push, merge, workflow dispatch or deployment was performed.
 
 ## Offline tutor in staging
 
@@ -8,7 +36,7 @@ Restart the existing local staging launcher after a code change. Stop only that 
 
 The staging launcher deliberately disables live provider access. Scanned-document tutoring is unavailable. A successful health response only confirms the local web server. It does not verify any external provider. Keep the incident and backup gates below even if all four logins succeed.
 
-## Staging incident checklist
+## Incident reference for future use only
 
 1. Use a trusted device and private browser. Compare the project in the dashboard with STAGING_PROJECT_REF privately. Inspect Authentication users and Auth logs before changes. If an identity or recent activity is unexpected, involve the project owner immediately. Never use a production session. The synthetic addresses in staging/bundle.mjs use example.com and cannot receive normal reset mail.
 2. Run npm.cmd run stage in the project folder. Visit http://127.0.0.1:4178/ in a fresh private profile. Use Account & backup. Confirm the signed-in email for each identity in order, owner, admin, teacher and student. If the previous password is unavailable, have the authorized project administrator use [Supabase's server-side recovery method](https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid) against the verified staging user UUID. Never place an administrative key in the browser.
@@ -65,7 +93,7 @@ The optional verify-v10 workflow runs manually with read-only repository access.
 
 ## Preview use and limitations
 
-Courses → subject → Supplementary practice offers five families per course. C covers loops, division, arrays pointer offsets and passing values. Mathematics covers determinants, dot products, derivatives area and polar radius. IT covers storage, transfer time, addressing bottlenecks and database keys. Society covers ethics, theoretical lenses, participation inclusion and causal inference. Communication covers email, reading strategies, agreement oral briefing and action minutes. Guided mode exposes examples. Study guidance opens offline SUK context. A reflection never earns an automatic grade. Templates can repeat. Use V10-MISSING.md for required evidence.
+Courses → subject → Supplementary practice offers five families per course. C covers loops, division, arrays, pointer offsets and passing values. Mathematics covers determinants, dot products, derivatives, area and polar radius. IT covers storage, transfer time, addressing, bottlenecks and database keys. Society covers ethics, theoretical lenses, participation, inclusion and causal inference. Communication covers email, reading strategies, agreement, oral briefing and action minutes. Guided mode exposes examples. Study guidance opens offline SUK context. A reflection never earns an automatic grade. Templates can repeat. Use V10-MISSING.md for required evidence.
 
 Materials → group → Curriculum draft studio accepts standard lessons. Leave exact answers empty for a reflection or separate alternatives with a vertical bar. Treat downloaded drafts as confidential because they can include answer keys. Validate, save a revision, refresh and submit for review. Students use Load assigned courses after publication. Repeated correct answers over time are practice evidence. A reviewed mastery model, full syllabus coverage, teacher progress reporting for new checks, complete cross-device testing, human accessibility validation and provider eligibility remain open.
 

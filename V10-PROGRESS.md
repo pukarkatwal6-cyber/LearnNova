@@ -2,6 +2,18 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Final staging verification of 7972a06 — December 19, 2026
+
+All four recovered accounts passed hosted login, expected role, dashboard, wrong-route denial and test-session logout. All five disallowed report requests returned HTTP 403 with SQLSTATE 42501. Recovery and prior key retirement were confirmed by the operator. No further password changes were performed. Earlier incident entries below are historical.
+
+60 automated tests passed in both normal and clean builds. Browser, portal, visual, manual comparison, local three-profile recovery, Windows ACL, synthetic database recovery, registry, matrix and release smoke checks passed. No npm advisories or detected secret matches. GitHub main Pages workflow matched the local copy. Read V10-RELEASE.md for scope and release gates.
+
+Hold production. No verified current staging backup, independent Storage copy or approved isolated restore. Neither migration was executed remotely. Hosted V10 publication, cross-device evidence, production hosting and academic distribution clearance are still pending. No push, merge or deploy.
+
+## Single-role recovery after 5ee4aa1
+
+Owner recovery confirmed by the operator. Further privileged operations are on hold pending confirmation that the previously exposed staging server key has been retired. Added a single-account selector. Seven focused offline tests passed, including preservation of the Owner and all unselected fields. No new hosted requests.
+
 ## Protected owner save after 8b2141f
 
 The reported owner stage follows the accepted password update, fresh sign-in, verified owner role and global logout. Windows ACL copying reproduced access denied (5) on an empty file. The original role file remained user-only and passed an exclusive-open check. New files are created with a protected current-user-only DACL. The local preflight and separate Windows fixture passed, including intentional locking and stale-content refusal. 58 tests passed and the static release scan passed. Owner-only verification is available without a second rotation. Hosted audit confirmation, operator recovery, subsequent roles and backup gates still pending. No hosted accounts contacted during this fix.

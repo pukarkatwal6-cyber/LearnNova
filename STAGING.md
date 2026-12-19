@@ -72,6 +72,16 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 3. Verify `git check-ignore .env.staging.roles.local` and the file's user-only ACL before editing locally. Update STAGING_OWNER_PASSWORD, STAGING_ADMIN_PASSWORD, STAGING_TEACHER_PASSWORD and STAGING_STUDENT_PASSWORD for the matching identities. Keep secrets out of commands, logs, screenshots and commits.
 4. Run `npm run test:hosted` with staging running. Confirm all four positive and negative access checks and review Auth logs again. Record only the rotation time, role and result.
 
+### Recovery history and future incident reference
+
+The operator has completed all four recoveries. The December 19 hosted suite passed. Do not repeat recovery as a routine verification step. Use npm.cmd run test:hosted for read-only access checks and test-session sign-out. See V10-RELEASE.md for results.
+
+### Resume after Owner recovery
+
+Keep the verified Owner password unchanged. Before any further privileged staging action, confirm in the staging dashboard that the compromised secret has been retired. A replacement alone is insufficient. Consult [Supabase key rotation guidance](https://supabase.com/docs/guides/security/rotate-leaked-api-keys) if it is still listed or its type is uncertain.
+
+After incident clearance, use the single-role option of staging/recover-accounts.mjs for one account at a time. The allowed role arguments are student, teacher and admin. Each selected run validates the identity before any change and stops after that role. The Owner role is excluded. Complete the separate four-role hosted suite only after all three remaining accounts have been secured.
+
 ### Recover four exposed staging passwords
 
 Use a trusted private Windows terminal. Close the role file in every editor first to prevent stale saves. Restrict any leaked screenshots, review staging Auth logs and confirm the project, user IDs and expected test identities. Use the existing administrator session with MFA where available. Never post values, private logs or screenshots.
