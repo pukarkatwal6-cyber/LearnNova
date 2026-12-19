@@ -12,7 +12,9 @@ try{
  const ca=join(process.env.USERPROFILE,'Downloads','learnnova-staging.crt')
  readFileSync(ca)
  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(PG|PSQL)/i.test(k)))
- const sql=readFileSync('staging/inspect-campus.sql','utf8')
+ const ddl=process.argv[2]==='--ddl-only'
+ if(process.argv.length!==(ddl?3:2))throw Error()
+ const sql=readFileSync(ddl?'staging/inspect-campus-ddl.sql':'staging/inspect-campus.sql','utf8')
  stage='masked input'
  io=terminal()
  const pw=await io.ask('Staging database password',true)
@@ -34,9 +36,13 @@ try{
  stage='report validation'
  const result=JSON.parse(r.stdout)
  const keys=Object.keys(result)
- if(keys.length!==18||!keys.every(k=>/^[a-z_]+$/.test(k)&&typeof result[k]==='boolean'))throw Error()
+ if(keys.length!==(ddl?9:18)||!keys.every(k=>/^[a-z_]+$/.test(k)&&typeof result[k]==='boolean'))throw Error()
+ if(ddl){
+  for(const k of keys)console.log(k,result[k])
+ }else{
  const failed=keys.filter(k=>!result[k])
  console.log('Read-only checks passed',keys.length-failed.length,'of',keys.length)
  if(failed.length){console.log('Review required',failed.join(', '));process.exitCode=1}
+ }
 }catch{console.error('Stopped during '+stage+'. No private details logged.');process.exitCode=1}
 finally{io?.close()}
