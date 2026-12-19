@@ -91,7 +91,7 @@ try {
     'Math formulas',
     'Revision',
     'Study planner',
-    'SUK AI Tutor',
+    'SUK Study Assistant',
     'Campus',
     'Study desk',
   ]) {

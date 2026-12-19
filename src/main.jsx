@@ -20,7 +20,7 @@ import './theme.css';
 import './rooms.css';
 import {confirmAction,Skeleton} from './UI.jsx';
 const official=lessons.filter(l=>l.subject!=='foundation');
-const nav=[['home','Home',House],['desk','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK AI Tutor',Sparkles],['campus','Campus',GraduationCap],['planner','Study planner',CalendarDays]];
+const nav=[['home','Home',House],['desk','Study desk',LayoutDashboard],['subjects','Courses',BookOpen],['labs','Interactive labs',FlaskConical],['notebook','Written practice',NotebookPen],['exam','Exam practice',GraduationCap],['formulas','Math formulas',Calculator],['revision','Revision',Brain],['suk','SUK Study Assistant',Sparkles],['campus','Campus',GraduationCap],['planner','Study planner',CalendarDays]];
 const stages=['Understand','Explore','Worked example','Try it','On paper'];
 class RenderBoundary extends React.Component {
  state={failed:false}

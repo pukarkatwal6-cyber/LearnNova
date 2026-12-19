@@ -2,6 +2,14 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Release preparation after 7840c5b
+
+SUK Study Assistant now searches written lessons locally in both staging and release builds. No external tutor or scanner controls. Both app servers reject the former endpoint. 25 practice families across five courses. Rebuilt four illustrated manuals, 28 pages, from synthetic screens and reviewed all page layouts.
+
+48 automated tests passed. Browser, synthetic roles, all four visual widths and two themes, build, manual comparison, registry and matrix, legacy backup check, local archive/file comparison fixtures and npm audit passed. Three independent browser profiles using a local PostgreSQL fixture and simulated transport recovered a missed exercise, corrected it and verified both events. Hosted role tests and device sync remain pending. New manual CI workflow only verifies and does not deploy.
+
+Role file checks confirmed four separate fields, user-only ACL and Git ignore. The owner still needs to confirm rotation, global revocation and Auth log review for each staging identity. No verified current hosted backup or Storage restore. See V10-RELEASE.md for commands, permission boundaries and reviewed migration hashes. No hosted changes. Keep production on hold.
+
 ## Offline tutor after 1c76650
 
 Staging health HTTP 200. Staging Supabase exclusion checks passed. No populated provider secret or model field was detected. No credentials displayed. Staging now runs the local lesson library with live provider access disabled. No live provider request made. Restart instructions in V10-RELEASE.md. All 43 bundled lessons retrievable by title. 47 automated tests, build, browser, synthetic portals, visual suite at four widths in both themes and registry/matrix checks passed. Offline visual searches sent zero tutor API requests. No production config or database changes. Four working logins reported by user. Rotation, revocation and staging recovery evidence remain unconfirmed.

@@ -22,6 +22,7 @@ test('deployable server excludes development routes and suppresses error details
     assert.equal((await request('/api/progress',{method})).status,404)
   assert.equal((await request('/api/health')).status,200)
   assert.equal((await request('/api/management/admin/report.csv')).status,401)
+  assert.equal((await request('/api/suk',{method:'POST'})).status,410)
   const invalid = await request('/api/suk',{method:'POST',headers:{'Content-Type':'application/json'},body:'{private'})
   assert.equal(invalid.status,400)
   assert.doesNotMatch(await invalid.text(),/private|stack/i)

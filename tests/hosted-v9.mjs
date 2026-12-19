@@ -60,7 +60,7 @@ try{
     const guide=await page.locator('.guide-layout a[href$=".pdf"]').getAttribute('href')
     if(guide!=='/manuals/'+expected+'.pdf')throw Error()
     await inspect('help')
-    for(const name of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Study planner','Account & backup','Settings','Campus']){
+    for(const name of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK Study Assistant','Study planner','Account & backup','Settings','Campus']){
      step=name
      await page.locator('aside nav').getByRole('button',{name,exact:true}).click()
      await page.locator('aside nav [aria-current]').waitFor()

@@ -74,7 +74,7 @@ Run `node tests/manuals.mjs --compare` after `npm run test:visual` to compare th
 
 ### Offline learning in staging
 
-The local staging command uses the bundled study library. Restart the staging process after updating the source. Check SUK AI Tutor with a course topic and use Compare your solution for self-review. The browser test enforces zero tutor requests during this search. The local health route does not verify a provider connection.
+The local staging command uses the bundled study library. Restart the staging process after updating the source. Check SUK Study Assistant with a course topic and use Compare your solution for self-review. The browser test enforces zero tutor requests during this search. The local health route does not verify a provider connection.
 
 ### AI release hold
 

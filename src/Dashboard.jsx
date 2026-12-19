@@ -125,7 +125,7 @@ export function Dashboard({role,session,p,P,go,lesson,subject,done,next}){
    <div className="vgreet">
     <h1>Good {hour<12?'morning':hour<18?'afternoon':'evening'}{name==='Guest'?'':', '+name.split(' ')[0]} 👋</h1>
     Welcome to <b>LearnNova V9</b>
-    <p>Continue your learning, practise new concepts and get help from SUK AI.</p>
+    <p>Continue your learning, practise new concepts and search lessons with SUK offline.</p>
    </div>
    <CampusPhoto user={user} go={go} home/>
    {role&&<Welcome key={role} uid={user?.id} role={role} go={go}/>}

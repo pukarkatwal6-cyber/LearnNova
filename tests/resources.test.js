@@ -13,7 +13,7 @@ test('user supplied PDF packaged unchanged in expected path',async()=>{
  const bytes=await readFile(new URL('../public/resources/bit-math-i-past-papers.pdf',import.meta.url));
  assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.equal(bytes.length,8572744);
 });
-test('SUK AI coexists with formula and exam pages',async()=>{
+test('Offline SUK coexists with formula and exam pages',async()=>{
  const app=await readFile(new URL('../src/main.jsx',import.meta.url),'utf8');
  const resources=await readFile(new URL('../src/StudyResources.jsx',import.meta.url),'utf8');
  const backend=await readFile(new URL('../backend/server.js',import.meta.url),'utf8');
@@ -21,7 +21,7 @@ test('SUK AI coexists with formula and exam pages',async()=>{
  assert.match(app,/Math formulas/);
  assert.match(app,/<PastPapers\/>/);
  assert.match(resources,/export function FormulaLibrary/);
- assert.match(app,/SUK AI Tutor/);
+ assert.match(app,/SUK Study Assistant/);
  assert.match(backend,/api\/suk/);
  assert.doesNotMatch(app+resources+desk,/GEMINI_API_KEY/);
 });

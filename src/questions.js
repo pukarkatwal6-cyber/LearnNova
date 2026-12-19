@@ -113,6 +113,37 @@ add('comm','Briefing an audience',(i,a,b,hard)=>{
  example:'“Today’s tutorial moves to Room 4. Follow the blue signs before 10. Which room will you go to?” The last question reveals misunderstandings.',
  solution:'For '+topic+', explain what changed, when it takes effect, and what listeners should do next. Ask someone to repeat the next step. Written self-review cannot assess delivery.'}
 })
+add('c','Passing values',(i,a,b,hard)=>number(
+ 'int change(int n) { return n + '+b+'; }\nint x = '+a+';\n'+(hard?'x = change(x);\n':'')+'change(x);\nWhat is x now?',
+ hard?a+b:a,'Trace assignments to x separately from the local parameter n.',
+ 'The function receives a copy. '+(hard?'The assignment stores '+(a+b)+'. ':'')+'The final call discards the return value, leaving x at '+(hard?a+b:a)+'.',
+ 'If x is 4, calling square(x) leaves x at 4. Writing x = square(x) stores 16 when square returns n*n.',hard?a+2*b:a+b))
+add('math','Polar coordinates',(i,a,b,hard)=>number(
+ 'A point has Cartesian coordinates ('+(hard?-3:3)*a+', '+4*a+'). Find the nonnegative polar radius.',
+ 5*a,'The distance to the origin is independent of quadrant.',
+ 'Square both coordinates. Their sum is '+25*a*a+'. Its nonnegative square root is '+5*a+'.',
+ 'For (−5, 12), r² = 25 + 144 = 169. The radius is 13. The sign of x matters when choosing the angle.',25*a*a))
+add('it','Database keys',(i,a,b,hard)=>{
+ const j=i%3
+ return choice('A registration table contains '+a+' rows. '+['A learner can take many courses and each course has many learners. Only one row per learner and course is allowed.','Each learner can register only once. Many learners share a course.','Each course has one representative. A learner may represent many courses.'][j]+(hard?' Names may repeat.':'')+' Which is the minimal key?',
+ ['Learner ID plus course ID','Learner ID','Course ID'],j,'Check uniqueness first. Then remove any unnecessary column.',
+ ['Neither field alone identifies a registration. The pair does.','Learner ID already identifies a row. Adding course ID would be redundant.','The one-representative rule makes course ID unique.'][j],
+ 'A timetable with one class per room and time slot uses both fields. Room alone repeats across the day, and time alone repeats across rooms.',Math.floor(i/2))
+})
+add('soc','Evidence and causation',(i,a,b,hard)=>{
+ const change=['a peer forum','free Wi-Fi','a mentoring scheme','a digital library'][i%4]
+ return {prompt:'A class recorded '+a+' submissions before introducing '+change+' and '+(a+b)+' afterwards. Evaluate the claim that the change caused the increase.'+(hard?' Design a comparison that avoids excluding learners.':''),
+ criteria:['Distinguish a count from a participation rate','Identify a plausible alternative explanation','Propose a fair comparison and protect identities'],
+ example:'If submissions rise from 20 to 30 while enrolment doubles from 40 to 80, participation can fall from 50% to 37.5% even as the count rises.',
+ solution:'The observed increase is '+b+'. Compare enrolment, deadlines and assignment difficulty before attributing the change to '+change+'. Use aggregated trends from comparable classes and acknowledge remaining uncertainty.'}
+})
+add('comm','Action minutes',(i,a,b,hard)=>{
+ const action=['check the projector','circulate the agenda','book a seminar room','proofread the handout'][i%4]
+ return {prompt:'A committee of '+a+' members agreed that the coordinator will '+action+' within '+b+' days of the meeting. Write the action minute.'+(hard?' A second proposal was deferred. Record its status separately.':''),
+ criteria:['Separate decisions from discussion','Identify the responsible role and task','Preserve the deadline without inventing a date'],
+ example:'The committee approved the workshop. The secretary will send invitations within three days of the meeting. This gives the next meeting a specific item to check.',
+ solution:'The committee agreed that the coordinator will '+action+' within '+b+' days of the meeting.'+(hard?' The committee deferred the second proposal.':'')}
+})
 export function nextSeed(subject,family,level,recent,current){
  const prompt=i=>question(subject,family,level,i).prompt
  const seen=new Set([prompt(current),...recent.slice(0,10).map(e=>prompt(e.seed))])

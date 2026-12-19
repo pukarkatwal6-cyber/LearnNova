@@ -5,7 +5,7 @@ import {load} from '../staging/config.mjs'
 import assert from 'node:assert/strict'
 
 const {url,key}=load()
-const server=await start({url,key,offlineStudy:true},0)
+const server=await start({url,key},0)
 const origin='http://127.0.0.1:'+server.address().port
 const dir='.v8-check/v9'
 await mkdir(dir,{recursive:true})
@@ -43,7 +43,7 @@ try{
   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme)
   for(width of [1440,1024,768,390]){
    await page.setViewportSize({width,height:900})
-   for(const label of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK AI Tutor','Campus','Study planner','Account & backup','Settings','Help']){
+   for(const label of ['Home','Study desk','Courses','Interactive labs','Written practice','Exam practice','Math formulas','Revision','SUK Study Assistant','Campus','Study planner','Account & backup','Settings','Help']){
     await nav(label)
     await check(label.toLowerCase().replace(/[^a-z]+/g,'-'),width===1440||width===390)
     if(label==='Home'&&await page.locator('.welcome').count()){
@@ -51,7 +51,7 @@ try{
      await check('welcome',true)
      await nav('Home')
     }
-    if(label==='SUK AI Tutor'){
+    if(label==='SUK Study Assistant'){
      await page.getByText('Offline study library',{exact:true}).waitFor()
      await page.getByLabel('Course',{exact:true}).selectOption('math')
      await page.getByLabel('Find a topic').fill('What is a diagonal matrix?')

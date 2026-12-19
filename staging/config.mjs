@@ -18,5 +18,5 @@ export function load() {
   const read = file => parseEnv(readFileSync(file, 'utf8'))
   const input = read('.env.staging.local')
   const settings = config(input, read('.env.local'))
-  return { ...settings, aiKey: input.STAGING_GEMINI_API_KEY || '', model: input.STAGING_SUK_MODEL || '' }
+  return settings
 }

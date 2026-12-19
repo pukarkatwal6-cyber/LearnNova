@@ -98,9 +98,9 @@ test('math, escaped text and guest navigation targets', async (t) => {
   const doc = renderToStaticMarkup(
     createElement(Tutor, { session: {}, documentId: 'doc' }),
   )
-  assert.match(doc, /matching excerpts/)
-  assert.doesNotMatch(doc, /name="subject"/)
-  for (const Page of [Tutor, Campus])
+  assert.match(doc, /Offline study library/)
+  assert.doesNotMatch(doc, /api\/suk|Gemini|Ask SUK AI/)
+  for (const Page of [Campus])
     assert.match(renderToStaticMarkup(createElement(Page, {})), /Sign in/)
 })
 test('HTTP endpoint fails closed without a provider key', async (t) => {

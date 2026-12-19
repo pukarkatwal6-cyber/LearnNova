@@ -1,5 +1,4 @@
 import {reportHandler} from './reports.js';
-import {suk} from './suk.js';
 import express from 'express';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +9,7 @@ const app=express();
 app.disable('x-powered-by');
 app.use(express.json({limit:'256kb'}));
 // Local development API only. Do not expose this server publicly: no user auth.
-app.post('/api/suk',suk);
+app.post('/api/suk', (_req,res)=>res.status(410).json({error:'Use the offline study library.'}))
 app.get('/api/management/:portal/report.csv',reportHandler());
 app.get('/api/health',(_req,res)=>res.json({status:'ok',version:'1.0.0',mode:'local'}));
 app.get('/api/curriculum',(_req,res)=>res.json({subjects,foundations,examSources}));

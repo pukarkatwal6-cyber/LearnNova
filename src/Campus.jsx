@@ -5,7 +5,7 @@ import DraftStudio from './DraftStudio.jsx'
 import {Tabs,DataTable,Empty,Field,Skeleton,confirmAction} from "./UI.jsx"
 import React, { useState, useEffect } from 'react'
 import { supabase as db } from './supabase.js'
-import Tutor, { ask, MathText } from './Tutor.jsx'
+import { MathText } from './Tutor.jsx'
 import './campus.css'
 import { campusRows } from './campusRows.js'
 
@@ -261,62 +261,8 @@ export function PlatformDashboard(props) {
               </label>
             </Form>
           )}
-          <h3>SUK AI controls</h3>
-          <p>
-            Daily allowance per account, per feature, in UTC. Counts include
-            authorized attempts that fail at the provider.
-          </p>
-          {settings && (
-            <Form
-              key={JSON.stringify(settings)}
-              label="Save AI settings"
-              action={save((v) =>
-                table('settings')
-                  .update({
-                    tutor: !!v.tutor,
-                    scanner: !!v.scanner,
-                    daily_limit: Number(v.daily_limit),
-                    platform_daily_limit: Number(v.platform_daily_limit),
-                  })
-                  .eq('singleton', true)
-                  .select()
-                  .single(),
-              )}
-            >
-              <label>
-                <input
-                  name="tutor"
-                  type="checkbox"
-                  defaultChecked={settings.tutor}
-                />{' '}
-                Tutor
-              </label>
-              <label>
-                <input
-                  name="scanner"
-                  type="checkbox"
-                  defaultChecked={settings.scanner}
-                />{' '}
-                Scanner
-              </label>
-              <label>
-                Daily requests{' '}
-                <input
-                  name="daily_limit"
-                  type="number"
-                  min="1"
-                  max="500"
-                  required
-                  defaultValue={settings.daily_limit}
-                />
-              </label>
-              <label>
-                Platform requests per UTC day across both features
-                <input name="platform_daily_limit" type="number" min="1" max="100000"
-                  required defaultValue={settings.platform_daily_limit} />
-              </label>
-            </Form>
-          )}
+          <h3>Offline study assistant</h3>
+          <p>External tutoring and scanning are disabled. Usage below is historical.</p>
           <details>
             <summary>Usage | latest 100 account totals</summary>
             {data.usage.map((u) => (
@@ -479,18 +425,6 @@ function Materials({ subject: s, data, staff, session, save, run }) {
                 >
                   Download | {f.title}
                 </button>
-                {staff && session.user.id === f.owner_id && (
-                  <button
-                    onClick={async () => { if (await confirmAction(
-                          'Send this document to Gemini? The transcript and classification will be visible to the group.',
-                        )
-                      )
-                        run(() => ask({ resource: f.id }))
-                    }}
-                  >
-                    SUK AI Scanner
-                  </button>
-                )}
                 {f.category && (
                   <ScanDetails file={f} session={session} />
                 )}
@@ -520,7 +454,7 @@ function ScanDetails({ file, session }) {
         scan.error ? <p role="alert">Transcript unavailable. Close and reopen to retry.</p> :
         <>
           <MathText text={scan.transcript || ''} />
-          <Tutor documentId={file.id} session={session} />
+
         </>)}
     </details>
   )

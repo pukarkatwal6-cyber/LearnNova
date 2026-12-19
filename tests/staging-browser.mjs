@@ -9,14 +9,17 @@ const fake = 'https://learnnovafixturetest.supabase.co'
 const { db, as } = await fixture()
 await db.exec('grant delete on storage.objects to authenticated')
 await db.exec(await readFile('database/v9-campus.sql','utf8'))
+await db.exec(await readFile('database/v10-practice.sql','utf8'))
+process.env.LN_STAGE_PRACTICE='true'
 await mkdir('.v8-check/v9',{recursive:true})
 let server, browser
 try {
   server = await start({url: fake, key: 'sb_publishable_fixture'}, 0)
   const origin = 'http://127.0.0.1:' + server.address().port
   browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || 'chrome'})
-  for (const role of accounts) {
-    const user = await as(email(role))
+  for (const role of [...accounts,'deviceA','deviceB','deviceC']) {
+    const device=role.startsWith('device')
+    const user = await as(email(device?'student':role))
     const page = await browser.newPage({serviceWorkers:'block'})
     page.setDefaultTimeout(7000)
     async function capture(name){
@@ -37,11 +40,7 @@ try {
     await page.route('**/*', async route => {
       const req = route.request()
       const url = new URL(req.url())
-      if(url.origin===origin&&url.pathname==='/api/suk'){
-        if(req.headers().authorization!=='Bearer '+token)errors.push('missing tutor auth')
-        if(req.postDataJSON().question==='Unavailable')return route.fulfill({status:403,json:{error:'Tutor unavailable for this account.'}})
-        return route.fulfill({json:{answer:'A diagonal matrix has zeros outside the main diagonal.',sources:[{id:'math-8',title:'Matrix algebra'}]}})
-      }
+      if(url.pathname==='/api/suk')errors.push('Unexpected tutor request')
       if (url.origin === origin) return route.continue()
       if (url.origin !== fake) return route.abort()
       const respond = (json, status=200, headers={}) => route.fulfill({
@@ -88,6 +87,19 @@ try {
       if (path === '/auth/v1/user') return respond(user)
       if (path === '/rest/v1/rpc/ln_my_campuses')
         return respond((await db.query('select * from ln_my_campuses()')).rows)
+      if(path==='/rest/v1/ln_practice_events'){
+        if(req.method()==='POST'){
+          assert.equal(req.headers().prefer.includes('resolution=ignore-duplicates'),true)
+          for(const e of req.postDataJSON()){
+            await db.query('insert into ln_practice_events(student,id,subject,family,level,seed,result,occurred) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(student,id) do nothing',[e.student,e.id,e.subject,e.family,e.level,e.seed,e.result,e.occurred])
+          }
+          return respond([])
+        }
+        assert.equal(url.searchParams.get('student'),'eq.'+user.id)
+        const cursor=url.searchParams.get('id')?.slice(3)||null
+        const subject=url.searchParams.get('subject').slice(3)
+        return respond((await db.query('select * from ln_practice_events where subject=$1 and ($2::uuid is null or id>$2) order by id limit 250',[subject,cursor])).rows)
+      }
       if (path === '/rest/v1/student_progress')
         return respond([{progress:{completed:{'c-1':1700000000000}},updated_at:new Date().toISOString()}])
       if (path === '/rest/v1/rpc/ln_portal_role')
@@ -121,6 +133,26 @@ try {
       await password.waitFor({state:'detached'})
       await page.locator('.welcome').waitFor()
       await page.getByText('Get started',{exact:true}).click()
+      if(device){
+        await page.locator('aside nav [aria-label="Courses"]').click()
+        await page.locator('.course-line').first().click()
+        await page.getByText('Supplementary practice',{exact:true}).click()
+        const panel=page.locator('.course-guide').last()
+        await panel.getByText(/Synced/).waitFor()
+        if(role==='deviceB')await panel.getByText(/Practice history .1. · 1 to retry/).waitFor()
+        if(role==='deviceC'){
+          await panel.getByText(/Practice history .2. · 0 to retry/).waitFor()
+          assert.equal((await db.query('select * from ln_practice_events')).rows.length,2)
+          console.log('Independent browser profiles recovered a miss and a corrected retry using local PostgreSQL')
+        }else{
+          await panel.getByRole('textbox').fill(role==='deviceA'?'99':'6')
+          await panel.getByRole('button',{name:'Check response'}).click()
+          await panel.getByText(/Sync pending/).waitFor()
+          await panel.getByText(/Synced/).waitFor()
+        }
+        assert.deepEqual(errors,[])
+        continue
+      }
       await capture('introduction')
       await page.locator('.help-link').click()
       await page.locator('.guide-steps').waitFor()
@@ -130,16 +162,12 @@ try {
         await page.getByText('1 / 39',{exact:true}).waitFor()
         await page.getByLabel('Academic group').waitFor()
         await capture('dashboard')
-        await page.locator('aside nav [aria-label="SUK AI Tutor"]').click()
+        await page.locator('aside nav [aria-label="SUK Study Assistant"]').click()
+        await page.getByLabel('Find a topic').fill('diagonal matrix')
+        await page.getByRole('button',{name:'Search lessons'}).click()
+        await page.getByText('Closest lesson · Matrix algebra').waitFor()
         await capture('tutor')
-        const question=page.getByLabel('Question',{exact:true})
-        const ask=page.getByRole('button',{name:'Ask SUK AI'})
-        await question.fill('Unavailable')
-        await ask.click()
-        await page.getByText('Tutor unavailable for this account.').waitFor()
-        await question.fill('What is a diagonal matrix?')
-        await ask.click()
-        await page.locator('.answer').getByText('Matrix algebra').click()
+        await page.getByRole('button',{name:'Matrix algebra',exact:true}).click()
         await page.locator('.lesson-panel').waitFor()
         await page.locator('aside nav button').filter({hasText:'Home'}).click()
         await page.locator('.venrolled .vcards button').first().click()

@@ -4,7 +4,7 @@ Target 19 December 2026, 22:00 Nepal. Base 4cbb4a3 on learnnova-v10. Hold produc
 
 ## Offline tutor in staging
 
-Restart the existing local staging launcher after a code change. Stop only that launcher with Ctrl+C, run npm.cmd run stage, and reload the page. Open SUK AI Tutor, choose a course and search for a term such as diagonal matrix in Mathematics. The library ranks the bundled lesson titles, topics and teaching material on this device. It shows the closest lesson, worked steps, Nepali notes where available, a practice task and optional hints. No prompt is sent from this search. The app must already be loaded. This does not provide a fully offline installation.
+Restart the existing local staging launcher after a code change. Stop only that launcher with Ctrl+C, run npm.cmd run stage, and reload the page. Open SUK Study Assistant, choose a course and search for a term such as diagonal matrix in Mathematics. The library ranks the bundled lesson titles, topics and teaching material on this device. It shows the closest lesson, worked steps, Nepali notes where available, a practice task and optional hints. No prompt is sent from this search. The app must already be loaded. This does not provide a fully offline installation.
 
 The staging launcher deliberately disables live provider access. Scanned-document tutoring is unavailable. A successful health response only confirms the local web server. It does not verify any external provider. Keep the incident and backup gates below even if all four logins succeed.
 
@@ -32,6 +32,27 @@ The helper creates a fresh user-only directory below LOCALAPPDATA, runs pg_dump 
 
 For each bucket compare object counts, names, sizes and versions against an independently protected file copy. Verify byte checksums at source and recovery destination. Do not interpret ETags as guaranteed file hashes. With explicit approval only, restore into a separate isolated compatible target with outbound integrations disabled. Reconcile user IDs, membership, progress, evidence counts, policies, grants, audit and file access. Record elapsed time, discrepancies and sign-off. Synthetic recovery and the old pre-V8 archive do not satisfy this gate.
 
+## Evidence and approval record
+
+Run powershell.exe -NoProfile -File .\staging\check-local.ps1 after editing the role file. This confirms local structure only. Record successful global logout and log review for each account separately. Wait through the access-token expiry window before declaring containment.
+
+Use the approved Storage export process to copy each private bucket and its original object names to an encrypted directory outside this repository. Do not make a bucket public. Include one subdirectory per bucket. Obtain separate permission for a clean restore target. After isolated recovery, export the restored objects into another fresh directory. Compare them locally with the following command, substituting private local paths.
+
+~~~powershell
+node staging/verify-files.mjs "C:\private\staging.backup" "C:\private\source" "C:\private\recovered"
+~~~
+
+It checks the archive digest and compares SHA-256 for every object listed in the adjacent inventory. It cannot prove source authenticity, detect extra objects, or verify hosted access controls. Review bucket counts, object versions, policies and additional objects separately. Unsupported paths or mismatches require private review. If there are zero objects, verify empty buckets and policies independently.
+
+Record the approved staging project alias, PostgreSQL version, UTC backup and restore times, archive digest, verified object counts, elapsed recovery time, access checks and reviewer. Never include keys or user data. Check Get-FileHash database/v10-*.sql against the reviewed working files. Line-ending conversions change these digests.
+
+- v10-curriculum.sql SHA-256 930A218112D7F2E824CDE5B9F7C344FD08CF5C5258F7185BFC206E8B59953A19
+- v10-practice.sql SHA-256 671086C140D276D7B7BC171A1A5344FD75DBC07808A30D88D2B95DAD04A2A50D
+
+Only after the evidence is verified, approval may be scoped as follows. “I approve applying the two reviewed V10 SQL files with the recorded hashes to the confirmed staging project only, curriculum first and practice second. Stop on any error. No production, deployment or Git operations.” A restore rehearsal needs its own explicit target approval. This text grants no permission by itself.
+
+The optional verify-v10 workflow runs manually with read-only repository access. It never publishes. Run node tests/release-check.mjs after building. Review the existing main-triggered Pages deployment workflow separately before any merge.
+
 ## Migration and deployment sequence
 
 - Confirm incident closure, backups, isolated recovery evidence, current schema, PostgreSQL 15+ and V9 campus prerequisites. Inventory existing tables first. Scripts are single-application transactions. Obtain explicit staging approval. Do not run the fresh-project installer on existing staging.
@@ -44,7 +65,7 @@ For each bucket compare object counts, names, sizes and versions against an inde
 
 ## Preview use and limitations
 
-Courses → subject → Supplementary practice offers four families per course. C covers loops, division, arrays and pointer offsets. Mathematics covers determinants, dot products, derivatives and area. IT covers storage, transfer time, addressing and bottlenecks. Society covers ethics, theoretical lenses, participation and inclusion. Communication covers email, reading strategies, agreement and oral briefing. Guided mode exposes examples. Study guidance opens offline SUK context. A reflection never earns an automatic grade. Templates can repeat. Use V10-MISSING.md for required evidence.
+Courses → subject → Supplementary practice offers five families per course. C covers loops, division, arrays pointer offsets and passing values. Mathematics covers determinants, dot products, derivatives area and polar radius. IT covers storage, transfer time, addressing bottlenecks and database keys. Society covers ethics, theoretical lenses, participation inclusion and causal inference. Communication covers email, reading strategies, agreement oral briefing and action minutes. Guided mode exposes examples. Study guidance opens offline SUK context. A reflection never earns an automatic grade. Templates can repeat. Use V10-MISSING.md for required evidence.
 
 Materials → group → Curriculum draft studio accepts standard lessons. Leave exact answers empty for a reflection or separate alternatives with a vertical bar. Treat downloaded drafts as confidential because they can include answer keys. Validate, save a revision, refresh and submit for review. Students use Load assigned courses after publication. Repeated correct answers over time are practice evidence. A reviewed mastery model, full syllabus coverage, teacher progress reporting for new checks, complete cross-device testing, human accessibility validation and provider eligibility remain open.
 

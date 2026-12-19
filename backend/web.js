@@ -1,6 +1,5 @@
 import express from 'express'
 import { reportHandler } from './reports.js'
-import { suk } from './suk.js'
 import { pathToFileURL } from 'node:url'
 
 // Same-origin staging and production. No local backup routes or project files.
@@ -15,7 +14,7 @@ export function web(directory) {
   })
   app.use('/api', (_req,res,next) => { res.set('Cache-Control','no-store'); next() })
   app.get('/api/health', (_req,res) => res.json({status:'ok'}))
-  app.post('/api/suk', express.json({limit:'32kb'}), suk)
+  app.post('/api/suk', express.json({limit:'32kb'}), (_req,res)=>res.status(410).json({error:'Use the offline study library.'}))
   app.get('/api/management/:portal/report.csv',reportHandler())
   app.use('/api', (_req,res) => res.sendStatus(404))
   app.use(express.static(directory, {dotfiles:'deny'}))
