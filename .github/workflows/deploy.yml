@@ -21,11 +21,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - name: Validate public configuration and build Pages
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_V10_CURRICULUM: ${{ vars.VITE_V10_CURRICULUM || 'false' }}
+          VITE_V10_PRACTICE: ${{ vars.VITE_V10_PRACTICE || 'false' }}
           VITE_STATIC_PAGES: "true"
+        run: |
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto'
+          const {VITE_SUPABASE_URL:url,VITE_SUPABASE_PUBLISHABLE_KEY:key,VITE_V10_CURRICULUM:c,VITE_V10_PRACTICE:p}=process.env
+          if (!/^https:\/\/[a-z0-9]{20}\.supabase\.co\/?$/.test(url) ||
+              !/^sb_publishable_[\w-]+$/.test(key) || ![c,p].every(x=>['true','false'].includes(x)) ||
+              createHash('sha256').update(new URL(url).origin).digest('hex')==='3e1c2965e408f8421080f9e7950210bb77d503b0f87f2ecb7a0f253bc2b940ba')
+            throw Error('Check Pages public configuration and exclude staging')
+          JS
+          npm run build
       - run: node tests/release-check.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

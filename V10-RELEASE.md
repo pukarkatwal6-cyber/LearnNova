@@ -1,4 +1,22 @@
-# LearnNova V10 preview readiness
+# LearnNova V10 release readiness
+
+## Release candidate after hosted V10 verification
+
+Current status supersedes the historical gates below. Staging passed. Production and remote Git changes remain on hold.
+
+- Verified the protected post-campus recovery evidence, matching hashes, 51 tables, 217 rows, two private buckets, zero objects and both migration commit and verification markers. The isolated recovery remains a text data rehearsal.
+- Student, teacher, institution admin and owner passed hosted sign-in, dashboard, role scope and logout. Five disallowed report and dashboard routes were denied. The synthetic publication passed teacher submission, separate admin approval, student reading, duplicate submission protection and retirement. Test records remain in staging.
+- Two hosted learner sessions converged on practice history. The retry recommendation cleared after correction. Staff could not read learner events. Two isolated Chrome profiles on one machine also passed offline entry, reconnect and correction propagation. Separate physical devices were not exercised.
+- Regression passed 65 of 65. npm audit reported zero vulnerabilities. Registry contained 285 entries. Both 74-file builds passed artifact, manual, five-course offline SUK and browser checks at root and /LearnNova/. Scans of tracked files and build output found no matching private configuration values. No external Gemini client was enabled.
+- Local ZIPs and SHA256SUMS are in .v8-check/release-758b790c outside Git. Each ZIP entry was compared against its source. pages.zip is the static build. node-static.zip contains only assets for the Node host. Deploying the Node edition also requires the reviewed server code and dependencies. dist currently holds the Pages build.
+
+### Deployment gates
+
+First obtain approval to push learnnova-v10 and open a PR to main only. Verify remote Actions, the Pages source and both public Supabase variables. The repository is public. Earlier history retains the withheld scan. Neither a push nor a PR authorizes a merge. Merging main triggers Pages deployment.
+
+The Pages workflow excludes the pinned staging origin. VITE_V10_CURRICULUM and VITE_V10_PRACTICE default to false. Keep both off until separate production approval, recovery, schema and permissions verification. Full hosted V10 requires confirmed production prerequisites. Pages cannot serve the private CSV backend. Verify an approved same-origin Node host before offering exports. Obtain separate explicit merge and deployment approval for the exact reviewed commit.
+
+## Historical verification notes
 
 Target 19 December 2026, 22:00 Nepal. Local release candidate 7972a06 on learnnova-v10. Production remains on hold. The staging operator reports all four account recoveries complete and the exposed secret retired. No additional rotation is required for this verification.
 

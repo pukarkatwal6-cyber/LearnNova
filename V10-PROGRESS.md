@@ -1,5 +1,7 @@
 # LearnNova V10 checkpoint
 
+Hosted V10 passed verification after both migrations. All four roles passed, including five denied routes. Curriculum publication, retirement, practice history and offline reconnect passed on staging. 65 tests passed with zero audit findings. See V10-RELEASE.md for artifact paths and outstanding production approvals. Earlier entries are historical.
+
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
 ## Final staging verification of 7972a06 — December 19, 2026
