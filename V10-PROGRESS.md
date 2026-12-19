@@ -130,3 +130,7 @@ Pending approval, split bucket creation out of the original script. Verify publi
 ## Campus approval candidate
 
 Focused results confirm delegated Storage policy management. Corrected the diagnostic to support delegation. Local ownership, delegation and denial predicates passed. Original and split campus tests passed with 62 total regression passes. See V10-RELEASE.md for the split SQL and private bucket approval gate. No hosted writes.
+
+## Staging execution preparation
+
+V9 and V10 approved for staging. The operator must enter private values locally. No hosted result recorded yet. Synthetic native PostgreSQL passed campus SQL, postchecks, simulated bucket and both V10 transactions. Mock Storage request matched private settings. Local tests 65 passed. Dependency audit zero vulnerabilities. Role ACL, build, 74 artifacts, root and Pages subpath smoke checks passed. Release remains on hold.
