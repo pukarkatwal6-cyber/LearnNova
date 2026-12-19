@@ -116,3 +116,7 @@ Local SHA-256, ACLs, schema prerequisites and recovery evidence passed inspectio
 The earlier compatibility check missed the V9 campus prerequisite. This finding supersedes the earlier readiness assessment. The archive has ln-v8 but lacks ln-campus, campus_private and both photo RPCs. The live staging owner role control passed. Both photo RPCs returned HTTP 404 with PGRST202. The test session signed out. TLS passed but direct SQL requires a private password prompt. Neither approved V10 transaction began.
 
 Next inspect the live group program constraint, institution photo constraint and data compatibility, program/semester foreign key, Storage policies and partial installation state using read-only SQL. Reconcile any differences with database/v9-campus.sql before seeking separate approval. Do not apply it blindly. It drops a group constraint, replaces a photo constraint and adds a private bucket, functions and Storage policies. Refresh recovery evidence after any prerequisite changes and repeat the live gate before V10. Local release smoke passed at root and Pages subpath, 74 artifacts passed checks and role file ACLs passed. Hosted V10 tests remain blocked.
+
+## V9 campus diagnostic prepared
+
+Corrected the earlier constraint interpretation using inline archive definitions. Tested the 18-check read-only probe before and after the original campus SQL on a fresh synthetic fixture. Live password entry and a separate campus migration decision are pending. See V10-RELEASE.md. No hosted writes.
