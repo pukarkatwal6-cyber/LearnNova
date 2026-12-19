@@ -1,3 +1,4 @@
+import {supabase} from './supabase.js'
 import React,{useState} from 'react'
 import {blankDraft,dimensions,lessonFields,validateDraft} from './academicDraft.js'
 
@@ -7,6 +8,26 @@ export default function DraftStudio({group}){
  const [index,select]=useState(0)
  const [message,say]=useState('')
  const [preview,show]=useState(null)
+ const online=supabase&&import.meta.env.VITE_V10_CURRICULUM==='true'
+ const [rows,list]=useState([])
+ const [busy,lock]=useState(false)
+ async function sync(step,target){
+  lock(true)
+  try{
+   if(step){
+    const note=step==='approved'?window.prompt('Document academic approval and redistribution rights. Leave blank to cancel.'):null
+    if(step==='approved'&&!note?.trim())return
+    if(['published','retired'].includes(step)&&!window.confirm('Change the active curriculum for this group?'))return
+    const result=await supabase.rpc('ln_revision_step',{gid:group.id,step,target,doc:step==='draft'?preview:null,note})
+    if(result.error)return say('Change declined. Check your role and refresh revisions.')
+   }
+   const result=await supabase.from('ln_revisions').select('*').eq('cohort',group.id).order('created_at',{ascending:false})
+   if(result.error)return say('Could not refresh. Check revisions before retrying.')
+   list(result.data)
+   say('Revisions refreshed.')
+  }catch{say('Connection interrupted. Refresh before retrying.')}
+  finally{lock(false)}
+ }
  const current=draft.lessons[index]
  function change(next){set(next);show(null);say('')}
  function update(item){change({...draft,lessons:draft.lessons.map((l,i)=>i===index?item:l)})}
@@ -37,7 +58,22 @@ export default function DraftStudio({group}){
  return <details className="panel course-guide">
   <summary>Curriculum draft studio</summary>
   <p>{group.institution} / {group.program} / {group.semester} / {group.name}</p>
-  <p>Local only. Download before changing tabs or groups. No publication or student information.</p>
+  {online?<fieldset disabled={busy}>
+   <legend>Group revisions</legend>
+   <button type="button" onClick={()=>sync()}>Refresh revisions</button>
+   {preview&&<button type="button" onClick={()=>sync('draft')}>Save new revision</button>}
+   {rows.map(r=><section key={r.id}>
+    <strong>{r.subject} / {r.document.version} / #{r.revision} / {r.state}</strong>
+    <button type="button" onClick={()=>{
+     if(window.confirm('Replace editor contents with this revision?')){
+      try{change(validateDraft(JSON.stringify(r.document),group));select(0)}
+      catch{say('Unsupported revision.')}
+     }
+    }}>Open for review or correction</button>
+    {({draft:['review'],review:['approved'],approved:['published'],published:['retired'],retired:['published']}[r.state]||[]).map(step=>
+     <button type="button" key={step} onClick={()=>sync(step,r.id)}>Move to {step}</button>)}
+   </section>)}
+  </fieldset>:<p>Local only. Download before changing tabs or groups. No publication or student information.</p>}
   <label>Import draft JSON<input type="file" accept=".json" onChange={read}/></label>
   {dimensions.map(k=><label key={k}>{label(k)}<input maxLength={4000} value={draft[k]} onChange={e=>change({...draft,[k]:e.target.value})}/></label>)}
   <button type="button" disabled={draft.lessons.length>=100} onClick={add}>Add draft lesson</button>

@@ -2,6 +2,10 @@
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.
 
+## Curriculum revisions after 48bbce1
+
+Baseline 36 passing, registry and matrix unchanged. Optional database/v10-curriculum.sql after V9 campus, outside installers. Local synthetic test covers two immutable revisions, teacher submission, independent admin approval with evidence, replacement, rollback, private assessment fields and suspension. Set VITE_V10_CURRICULUM=true only after approved migration and release review. Validate then save, refresh to open or fork. JSON remains optional backup. Group and normalized subject name identify the stream. Renaming creates another stream. Hierarchy is embedded in ordered lesson paths. Shared editions, normalized concept IDs, prerequisites, automated rights verification and review feedback remain open. No hosted changes.
+
 ## Phase 2 rehearsal after 83cc63f
 
 36 automated tests passed. tests/versions-v10.sql is a synthetic read-only edition and lesson policy experiment loaded by tests/versions-v10.test.js only. No staging installer change. Verified one active edition per group, four-role visibility, denial of direct edits, anonymous denial and suspension. This is not the normalized publication schema. Next model scoped draft revisions and audited approval, compare cohort snapshots against shared edition assignments, and test rollback and cross-version progress locally. Keep publication disabled.
