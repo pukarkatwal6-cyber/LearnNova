@@ -1,5 +1,11 @@
 # LearnNova V10 checkpoint
 
+## 20 December 2026 - Production database verified
+
+17 protected ledger markers matched the rehearsal. All eight phases committed and passed their gates. Production Auth settings responded, seven anonymous access checks denied, and the local flags-on Pages build passed the 74-file release check. A personal production login remains unverified. First-owner assignment approved and awaiting private execution. Both GitHub V10 variables verified true. No merge or deployment. PR #1 remains at 00bb8f0. The old mathematics scan is still live and separately present in Git history. See V10-RELEASE.md for the release decisions.
+
+## Earlier records
+
 Hosted V10 passed verification after both migrations. All four roles passed, including five denied routes. Curriculum publication, retirement, practice history and offline reconnect passed on staging. 65 tests passed with zero audit findings. See V10-RELEASE.md for artifact paths and outstanding production approvals. Earlier entries are historical.
 
 Branch learnnova-v10 starts at verified V9 a55b087. Run git log -1 --oneline on this branch for the latest local checkpoint. Leave the unrelated untracked tatus untouched.

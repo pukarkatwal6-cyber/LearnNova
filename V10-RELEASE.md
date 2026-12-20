@@ -1,5 +1,27 @@
 # LearnNova V10 release readiness
 
+## Production database complete - 20 December 2026
+
+This section supersedes the older release gates. PR #1 remains open at 00bb8f0 against main d6a9f79. CI passed. The release notes are a separate documentation-only change. Do not rerun Base, V10, recovery or staging setup.
+
+The protected ledger ended at V10_VERIFIED on 2026-12-20 at 05:18:56 UTC. Its 17 markers match the backup-bound rehearsal. Base committed the scoped progress grant correction, four V8 phases, V9 and campus policies. Two separate commits verified curriculum and practice. The final gates checked the original user, identity and progress fingerprints, progress privileges and owner policy, RLS on 20 application tables, scoped V10 grants, 15 Storage policies and unchanged policy definitions. Private ln-v8 is limited to 10 MiB for PDF, JPEG and PNG. Private ln-campus is limited to 5 MiB for JPEG, PNG and WebP. No administrator was assigned.
+
+Production Auth returned 200 with email enabled. Anonymous zero-row reads were denied on all seven checked protected tables. The authenticated read and upsert contract passed on restored records. A real production user login, cross-device behavior and Storage transfers have not been exercised. Before promotion, sign in privately with the intended existing confirmed account on the current site, check its account ID and existing progress without saving changes, then sign out. Do not share credentials or screenshots.
+
+### Separate decisions
+
+1. One first-owner assignment is approved for the verified existing account only. The private launcher checks the dashboard UUID against a fresh production sign-in and a confirmed active email. It checks the existing role and initial report denial. The transaction locks role changes, rejects conflicting assignments, inserts one institution-free Super Admin and verifies other role rows remain unchanged. Use its post-commit access and progress checks before release. Do not use the older upsert procedure or repeat an uncertain commit.
+2. VITE_V10_CURRICULUM and VITE_V10_PRACTICE were set to true and read back. Neither a workflow nor a deployment started. The production public variables match. Vite will bake the flags into the next approved Pages build. The local flags-on build passed all 74 artifact checks. Keep VITE_STATIC_PAGES=true, CSV off, offline SUK on and Gemini off. Do not upload the older flags-off ZIP.
+3. Require explicit approval to merge PR #1 at the reviewed SHA and deploy Pages together. A main push triggers deployment. Recheck branch tips, CI and flags before merge. Smoke-test login, old progress, private access and sync after release. If needed disable flags and rebuild an approved PDF-free revision. Preserve committed data.
+
+### Mathematics scan
+
+Current Pages still served the unverified PDF with HTTP 200 at inspection. The PR removes it and its links. Only the four role manuals remain in the candidate. After deployment confirm the old path returns 404 or 410 and no cached page offers it. If launch is delayed, obtain separate approval for a narrowly scoped removal-only change and deployment from main.
+
+The scan is also in public Git history starting at d6a9f79. Site removal does not remove earlier Git objects, copies, forks or caches. Preserve evidence privately, verify redistribution rights and assess host removal options. Any history rewrite, force push or external takedown request requires its own approval. No cleanup of public history has been performed.
+
+## Earlier records
+
 ## Release candidate after hosted V10 verification
 
 Current status supersedes the historical gates below. Staging passed. Production and remote Git changes remain on hold.
