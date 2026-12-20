@@ -7,7 +7,7 @@ const object = x=>x!==null && typeof x==='object' && !Array.isArray(x);
 const string = (x,max)=>typeof x==='string'?x.slice(0,max):'';
 const time = x=>typeof x==='number' && Number.isFinite(x) && x>0;
 export const storageKey = uid=>uid?'learnnova-v1-user-'+uid:'learnnova-v1';
-export const newProgress = uid=>({...fresh(),name:uid?'Learner':'Pukar'});
+export const newProgress = uid=>({...fresh(),name:uid?'Learner':'Guest'});
 export function normalizeProgress(value,uid){
  if(!object(value)) throw new Error('Invalid progress data');
  const base=newProgress(uid);
@@ -19,7 +19,7 @@ export function normalizeProgress(value,uid){
  }
  base.tasks=Array.isArray(value.tasks)?value.tasks.filter(t=>object(t)&&time(t.id)&&typeof t.title==='string'&&typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&Number.isFinite(t.minutes)&&t.minutes>=5&&t.minutes<=120).map(t=>({id:t.id,title:string(t.title,1000),date:t.date,minutes:t.minutes,done:t.done===true})):[];
  base.custom=Array.isArray(value.custom)?value.custom.filter(q=>object(q)&&time(q.id)&&subjectIds.has(q.subject)&&typeof q.year==='string'&&typeof q.text==='string').map(q=>({id:q.id,subject:q.subject,year:string(q.year,1000),text:string(q.text,30000)})):[];
- if(typeof value.name==='string') base.name=string(value.name,30);
+ if(typeof value.name==='string') base.name=!uid&&value.name==='Pukar'?'Guest':string(value.name,30);
  if(['dark','light'].includes(value.theme)) base.theme=value.theme;
  if(['en','mixed'].includes(value.lang)) base.lang=value.lang;
  if(lessonIds.has(value.last)) base.last=value.last;

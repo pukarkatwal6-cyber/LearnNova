@@ -16,7 +16,7 @@ test('normalizes defaults, validates lesson IDs and removes malformed records',(
  assert.deepEqual(p.completed,{'math-8':123});
  assert.equal(p.mistakes['math-1'].count,2);
  assert.equal(p.tasks.length,1);
- assert.equal(p.theme,'dark');
+ assert.equal(p.theme,'light');
  assert.throws(()=>normalizeProgress([],'student-a'),/Invalid progress/);
 });
 test('cloud backup saves only the signed-in user progress, and restores it by user id',async()=>{

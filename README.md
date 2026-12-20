@@ -2,6 +2,10 @@
 
 A personal interactive learning studio for the five BIT Semester I subjects. The curriculum is based on the student's supplied syllabus outline: 39 official units and four extra mathematics foundation lessons. Each unit currently contains an **introductory** original lesson, a worked example, one knowledge check and an original written exercise; detailed subtopic courses and full solutions for authentic past examinations are future work.
 
+## V8 release guides
+
+Start with [isolated staging](STAGING.md), [portal administration](ADMIN.md), [migration checks](V8.md) and [production, AI and recovery](DEPLOYMENT.md). Use Node 24. Run npm run test:portals to exercise the four roles with simulated network services. The production entry point is npm start, serving dist and the authenticated AI and reporting endpoints on a single origin. The optional local backup API described below is for private development only.
+
 ## Run in VS Code on Windows
 
 1. Extract the ZIP into a new folder. Open the folder containing **package.json** in VS Code (File → Open Folder).
@@ -90,3 +94,9 @@ storage keys are unchanged, so updating the interface does not erase progress.
 - Before making a repository or website publicly accessible, remove the provided past-paper PDF unless you have permission to redistribute it.
 - If deploying from the source on a different host, configure the same public Vite variables and redirect URLs there.
 - Real email confirmation and authenticated database writes must be tested using your own Supabase project and account. The included automated tests cover progress validation, separate local stores and simulated database reads/writes, not the live Supabase service.
+
+## V8 local checks
+
+Use Node 24. Run `npm ci` on a fresh checkout, then `npm test`, `npm run build` and `npm run test:browser` with Chrome installed. The browser smoke test runs on loopback and blocks external browser requests. The PostgreSQL fixture runs in memory with simulated Auth and Storage. See [V8 staging and recovery](V8.md) and [portal access checks](ADMIN.md).
+
+Use `.env.example` as a list of names. Preserve existing `.env.local`. Only the two public Supabase values belong in browser configuration. Supply the provider key and bare model ID separately to the API process using ignored `.env.server` or server environment variables. Restart the API after changes.

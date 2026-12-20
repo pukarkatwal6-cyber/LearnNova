@@ -5,3 +5,15 @@ node_modules/
 dist/
 *.log
 backend/local-data.json
+
+.v8-check/
+
+# Keep database archives and local exports out of source control
+*.backup
+*.backup.inventory.json
+*.dump
+*.sql.gz
+*.pgpass
+
+.private-resources/
+LearnNova-Recovery-*/
